@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entry alerts for your runners — RunCalendar</title>
+<meta name="description" content="Organisers: add one link to your website while registration is closed, and your runners receive a reminder on the morning it opens. Free.">
+<link rel="canonical" href="https://runcalendar.com/entry-alerts/">
+<link rel="icon" href="/assets/appicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/appicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RunCalendar">
+<meta property="og:title" content="Entry alerts for your runners — RunCalendar">
+<meta property="og:description" content="Organisers: add one link to your website while registration is closed, and your runners receive a reminder on the morning it opens. Free.">
+<meta property="og:url" content="https://runcalendar.com/entry-alerts/">
+<meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared.css">
+<style>
+/* Design/website_organiser_kit_mock.html (owner: "Build as drawn", 30 Nov 2026) */
+.finder label{margin-top:0;}
+.results{list-style:none; margin-top:8px; border:1px solid var(--hairline); border-radius:12px; overflow:hidden; display:none;}
+.results li{padding:11px 14px; border-top:1px solid var(--hairline); cursor:pointer;}
+.results li:first-child{border-top:0;} .results li:hover,.results li:focus{background:var(--surface); outline:none;}
+.results b{display:block; font-size:14.5px; font-weight:800;} .results span{display:block; font-size:12.5px; color:var(--secondary); font-weight:600; margin-top:2px;}
+.results .none{cursor:default; font-size:13.5px; color:var(--muted);}
+.found{display:none; border:1px solid #BFE4D6; background:var(--greenTint); border-radius:14px; padding:16px 18px; margin-top:16px;}
+.found .n{font-size:17px; font-weight:800;} .found .m{font-size:13.5px; font-weight:600; color:var(--secondary); margin-top:3px;}
+.found .st{font-size:13px; font-weight:700; color:var(--greenDeep); margin-top:4px;} .found .st.n0{color:var(--muted);}
+.copyrow{display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;}
+.copyrow .url{flex:1; min-width:220px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:10px 12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.copy{font-family:inherit; cursor:pointer; background:var(--green); color:#fff; font-weight:700; font-size:13px; padding:10px 14px; border-radius:99px; border:1px solid var(--green); white-space:nowrap;}
+.copy.o{background:#fff; color:var(--greenDeep); border-color:#BFE4D6;}
+.preview{margin-top:16px; background:#fff; border:1px solid var(--hairline); border-radius:12px; padding:18px 16px; text-align:center;}
+.preview .cap{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;}
+.content a.in{color:var(--green); font-weight:700; text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navin">
+  <a class="brand" href="/"><div class="mark"></div>RunCalendar</a>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+</div></nav>
+
+<div class="pagehead wrap">
+  <h1>Your runners,<br><span class="g">told the morning it opens.</span></h1>
+  <p class="sub">Add one link to your website while registration is closed. Runners who follow it receive a reminder on their phone on the morning registration opens. It is free for you and for them.</p>
+</div>
+
+<div class="content">
+  <div class="card finder">
+    <label for="q">Find your race</label>
+    <input type="text" id="q" placeholder="Race name or town…" autocomplete="off">
+    <div class="hint">Search by race name or town. Not listed? <a class="in" href="/add-event/">Add your event ›</a></div>
+    <ul class="results" id="results"></ul>
+    <div class="found" id="found">
+      <div class="n" id="f_n"></div>
+      <div class="m" id="f_m"></div>
+      <div class="st" id="f_st"></div>
+      <div class="copyrow"><div class="url" id="f_url"></div><button class="copy" type="button" id="c_link">Copy link</button><button class="copy o" type="button" id="c_code">Copy button code</button></div>
+      <div class="preview"><div class="cap">The button on your website</div><div id="f_prev"></div></div>
+    </div>
+    <div class="hint" id="f_dates" style="display:none; margin-top:12px;">Is the opening date missing or wrong? <a class="in" id="f_claim" href="/claim/">Tell us your dates ›</a></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p><b>You add the link.</b> Place it on your website, in your newsletter or in a social post, wherever you currently say that registration opens soon.</p>
+  <p><b>Your runner saves the race.</b> The link opens your race’s page on runcalendar.com. One tap saves it in the RunCalendar app. No account is needed.</p>
+  <p><b>They hear that morning.</b> At 8 am on the day registration opens, their phone reminds them. A second reminder follows three days before registration closes.</p>
+
+  <h2>Good to know</h2>
+  <p><b>Runners enter on your website.</b> RunCalendar does not sell entries or take a fee. The reminder sends your runners to you.</p>
+  <p><b>It is free.</b> There is no charge for the link, the reminder or your listing.</p>
+  <p><b>The reminder needs your opening date.</b> If you have announced the date, we most likely hold it already. If you have not, send it to us when you do and every runner who saved your race is covered. <a class="in" href="/claim/">Tell us your dates ›</a></p>
+  <p><b>RunCalendar is an iPhone app.</b> Runners on other phones can still read your race’s page, with its dates and course, on runcalendar.com.</p>
+</div>
+
+<footer><div class="wrap fin">
+  <div>© 2026 RunCalendar · Net Project Limited</div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var REST='https://rteqvslwxgsgvccrgtzg.supabase.co/rest/v1';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw';
+  var H={'Authorization':'Bearer '+ANON,'apikey':ANON};
+  var $=function(id){return document.getElementById(id);};
+  var q=$('q'), list=$('results'), found=$('found'), timer=null, seq=0, rows=[], cur=null;
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function fmt(s){ var d=new Date(s+'T00:00:00Z'); return DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear(); }
+  function monthYear(s){ var d=new Date(s+'T00:00:00Z'); return ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()]+' '+d.getUTCFullYear(); }
+  function place(e){ var iso=(e.country||{}).iso_code, c=e.city_name||'';
+    var r=(iso==='US'||iso==='AU'||iso==='CA')&&e.state_code ? e.state_code.split('-').pop() : (e.state_name&&e.state_name.toLowerCase()!==c.toLowerCase()?e.state_name:'');
+    var p=c&&r?c+', '+r:(c||r); if(iso!=='US'&&(e.country||{}).name) p+=(p?' · ':'')+e.country.name; return p; }
+  function when(e){ return e.next_date_confirmed===false ? monthYear(e.next_event_date) : fmt(e.next_event_date); }
+  function reg(e){ var iso=(e.country||{}).iso_code; return iso==='US'||iso==='CA'; }
+  function status(e){
+    var ed=(e.event_editions||[])[0]||{}, r=reg(e), N=r?'Registration':'Entries', s=r?'s':'', t=today();
+    if(ed.sold_out||ed.registration_state==='sold_out') return ['Sold out',true];
+    if(ed.registration_opens&&ed.registration_opens>=t&&(!ed.registration_state||ed.registration_state==='not_yet_open')) return [N+' open'+s+' '+fmt(ed.registration_opens),false];
+    if(ed.registration_state==='open') return [N+(r?' is':' are')+' open'+(ed.registration_closes&&ed.registration_closes>=t?' · close'+s+' '+fmt(ed.registration_closes):''),false];
+    if(ed.registration_state==='closed') return [N+' closed',true];
+    return ['We do not hold an opening date yet',true];
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function link(e){ return 'https://runcalendar.com/race/'+e.slug+'/?from=organiser'; }
+  function code(e){
+    var word=reg(e)?'registration opens':'entries open';
+    return '<a href="'+link(e)+'" style="display:inline-block;background:#019669;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;font-weight:700;font-size:16px;line-height:22px;padding:13px 20px;border-radius:14px;text-decoration:none">'
+      +'<img src="https://runcalendar.com/assets/appicon-64.png" alt="" width="22" height="22" style="vertical-align:middle;border-radius:6px;margin-right:10px;border:0">Get told the morning '+word+'</a>'
+      +'<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:12px;color:#6B6B66;margin-top:8px">A free reminder from RunCalendar · iPhone</div>';
+  }
+  function show(e){
+    cur=e; list.style.display='none'; q.value=e.display_name||e.name;
+    $('f_n').textContent=e.display_name||e.name;
+    $('f_m').textContent=[when(e),place(e)].filter(Boolean).join(' · ');
+    var st=status(e); $('f_st').textContent=st[0]; $('f_st').className='st'+(st[1]?' n0':'');
+    $('f_url').textContent=link(e); $('f_prev').innerHTML=code(e);
+    $('f_claim').href='/claim/?event='+e.id; $('f_dates').style.display='block'; found.style.display='block';
+  }
+  function render(){
+    list.innerHTML='';
+    if(!rows.length){ list.innerHTML='<li class="none">No race found under that name. Try the town, or <a class="in" href="/add-event/">add your event ›</a></li>'; }
+    rows.forEach(function(e,i){ var li=document.createElement('li'); li.tabIndex=0;
+      li.innerHTML='<b>'+esc(e.display_name||e.name)+'</b><span>'+esc([when(e),place(e)].filter(Boolean).join(' · '))+'</span>';
+      li.addEventListener('click',function(){show(e);}); li.addEventListener('keydown',function(ev){ if(ev.key==='Enter') show(e); });
+      list.appendChild(li); });
+    list.style.display='block';
+  }
+  function search(){
+    var words=q.value.replace(/[,()*%\\"]/g,' ').trim().split(/\s+/).filter(function(w){return w.length>1;}).slice(0,5);
+    if(q.value.trim().length<3||!words.length){ list.style.display='none'; return; }
+    var mine=++seq, t=today();
+    // every word must be in the name or the town; the app's visibility rule; biggest races first
+    var and=words.map(function(w){ w=encodeURIComponent(w); return 'or(display_name.ilike.*'+w+'*,name.ilike.*'+w+'*,city_name.ilike.*'+w+'*)'; }).join(',');
+    var url=REST+'/events?select=id,slug,name,display_name,city_name,state_code,state_name,next_event_date,next_date_confirmed,tier,country:countries!country_id(name,iso_code),'
+      +'event_editions(event_date,registration_opens,registration_closes,registration_state,sold_out)'
+      +'&status=eq.published&or=(tier.eq.core,tier.eq.local,tier.is.null)&next_event_date=gte.'+t+'&and=('+and+')'
+      +'&event_editions.event_date=gte.'+t+'&event_editions.order=event_date&event_editions.limit=1&order=tier.asc.nullslast,next_event_date&limit=60';
+    fetch(url,{headers:H}).then(function(r){return r.json();}).then(function(j){ if(mine!==seq) return;
+        // "erie" is also inside "series": races where the typed words START a word lead, then the bigger race, then the sooner
+        var res=words.map(function(w){ return new RegExp('(^|[^a-z0-9])'+w.toLowerCase().replace(/[^a-z0-9]/g,'.')); });
+        var score=function(e){ var hay=((e.display_name||'')+' '+e.name+' '+(e.city_name||'')).toLowerCase(); return res.filter(function(re){return re.test(hay);}).length; };
+        var tier=function(e){ return e.tier==='core'?0:e.tier==='local'?1:2; };
+        rows=(Array.isArray(j)?j:[]).map(function(e){ return [score(e),e]; })
+          .sort(function(a,b){ return b[0]-a[0] || tier(a[1])-tier(b[1]) || (a[1].next_event_date<b[1].next_event_date?-1:1); })
+          .slice(0,8).map(function(x){return x[1];});
+        render(); })
+      .catch(function(){ if(mine===seq){ rows=[]; render(); } });
+  }
+  q.addEventListener('input',function(){ clearTimeout(timer); found.style.display='none'; $('f_dates').style.display='none'; timer=setTimeout(search,300); });
+  function copy(btn,text,label){
+    var done=function(){ btn.textContent='Copied'; setTimeout(function(){btn.textContent=label;},1600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallback(); }); } else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(_){ } document.body.removeChild(ta); }
+  }
+  $('c_link').addEventListener('click',function(){ if(cur) copy(this,link(cur),'Copy link'); });
+  $('c_code').addEventListener('click',function(){ if(cur) copy(this,code(cur),'Copy button code'); });
+  // A link we send can arrive with the race chosen: /entry-alerts/?race=<slug>
+  var pre=new URLSearchParams(location.search).get('race');
+  if(pre&&/^[a-z0-9-]{2,120}$/.test(pre)){ q.value=pre.replace(/-/g,' '); 
+    fetch(REST+'/events?slug=eq.'+pre+'&status=eq.published&select=id,slug,name,display_name,city_name,state_code,state_name,next_event_date,next_date_confirmed,tier,country:countries!country_id(name,iso_code),event_editions(event_date,registration_opens,registration_closes,registration_state,sold_out)&event_editions.event_date=gte.'+today()+'&event_editions.order=event_date&event_editions.limit=1',{headers:H})
+      .then(function(r){return r.json();}).then(function(j){ if(Array.isArray(j)&&j[0]) show(j[0]); }).catch(function(){}); }
+})();
+</script>
+</body>
+</html>

@@ -367,7 +367,7 @@ def head(title, desc, canonical, lang="en", ld=None, og_image=None, noindex=Fals
 
 FOOT = """<footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
-  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
 </body></html>
 """
@@ -945,7 +945,7 @@ def main():
                 f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
                 for u in urls: f.write(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n")
                 f.write("</urlset>\n")
-        static = ["/", "/about/", "/contact/", "/add-event/", "/claim/", "/photos/", "/privacy/", "/terms/", "/photo-terms/", "/collections/"]
+        static = ["/", "/about/", "/contact/", "/add-event/", "/claim/", "/entry-alerts/", "/photos/", "/privacy/", "/terms/", "/photo-terms/", "/collections/"]
         coll_pages = []
         for dirpath, _, files in os.walk(os.path.join(ROOT, "collections")):
             if "index.html" in files:
