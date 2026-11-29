@@ -71,7 +71,7 @@ def get_all(path):
 EVENT_SELECT = ("id,slug,name,display_name,hook,description,course_summary,scenery_tags,event_type,trail_pct,website,distance_summary,"
                 "city_name,state_name,state_code,next_event_date,next_date_confirmed,tier,"
                 "primary_city:cities!primary_city_id(lat,lng),country:countries!country_id(name,iso_code),"
-                "event_editions(event_date,date_confirmed,registration_opens,registration_closes,registration_state,sold_out,edition_year,"
+                "event_editions(id,event_date,date_confirmed,registration_opens,registration_closes,registration_state,sold_out,edition_year,"
                 "event_distances(title,distance_km,source_unit,elevation_gain_m,cutoff_minutes,is_timed_event,timed_duration_minutes))")
 
 def fetch_events():
@@ -87,6 +87,18 @@ def fetch_collections():
     for m in members: by_col[m["collection_id"]].append(m["event_id"])
     for c in cols: c["members"] = by_col.get(c["id"], [])
     return cols
+
+FLIPS = {}    # edition_id → {"opened": date, "sold": date}: what the checker SAW change in the last seven days (the app's Openings band rule)
+def fetch_flips():
+    since = (TODAY - datetime.timedelta(days=7)).isoformat()
+    out = collections.defaultdict(dict)
+    rows = get_all(f"/registration_flips?select=edition_id,old_state,new_state,old_sold_out,new_sold_out,changed_at&changed_at=gte.{since}&order=changed_at")
+    for r in rows:
+        day = r["changed_at"][:10]
+        # a first-ever read (old_state NULL) is not an opening
+        if r.get("new_state") == "open" and r.get("old_state") in ("not_yet_open", "closed"): out[r["edition_id"]]["opened"] = day
+        if (r.get("new_sold_out") and not r.get("old_sold_out")) or (r.get("new_state") == "sold_out" and r.get("old_state") not in (None, "sold_out")): out[r["edition_id"]]["sold"] = day
+    return out
 
 GUIDES = {}   # event_id → published guide (slug, title, tagline, hero_image_url); filled in main(), read by rows and pages
 def fetch_guides():
@@ -349,13 +361,13 @@ def head(title, desc, canonical, lang="en", ld=None, og_image=None, noindex=Fals
 <body>
 <nav><div class="wrap navin">
   <a class="brand" href="/"><span class="mark"></span>RunCalendar</a>
-  <div class="navlinks"><a href="/races/">Races</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
 </div></nav>
 """
 
 FOOT = """<footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
-  <div class="flinks"><a href="/races/">Races</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
 </body></html>
 """
@@ -683,6 +695,112 @@ def race_page(e, manifest, siblings, cols_for_event):
 """ + FOOT
     write(path, body)
 
+# ---------------------------------------------------------------- opening this week
+# Design/website_opening_this_week_mock.html (owner: "Build as drawn", 30 Nov 2026). One page per main market, rebuilt
+# nightly: what opens in the next seven days (organiser-dated), what the checker saw open or sell out in the last
+# seven, what closes this week. "This week" is the next seven days from today. Core races lead, then guide races,
+# then races with an edited hook. /opening-this-week/ is the United States page (canonical /opening-this-week/us/).
+OPEN_SHOW = 6
+def opening_lists(listed):
+    week = TODAY + datetime.timedelta(days=7)
+    lead = lambda e: (e.get("tier") != "core", e["id"] not in GUIDES, not e.get("hook"), ename(e).lower())
+    opens, opened, closes, sold = [], [], [], []
+    for e in listed:
+        ed = edition(e); st = ed.get("registration_state"); so = bool(ed.get("sold_out")) or st == "sold_out"
+        ro, rc = ed.get("registration_opens"), ed.get("registration_closes"); fl = FLIPS.get(ed.get("id")) or {}
+        if so:
+            if fl.get("sold"): sold.append((fl["sold"], e))
+        elif ro and TODAY <= d(ro) <= week and st in (None, "not_yet_open"): opens.append((ro, e))
+        elif st == "open":
+            if fl.get("opened"): opened.append((fl["opened"], e))
+            # a close the day before the race is just "this weekend's race": only windows that shut well ahead
+            if rc and TODAY <= d(rc) <= week and (d(e["next_event_date"]) - d(rc)).days > 6: closes.append((rc, e))
+    opens.sort(key=lambda x: (x[0], lead(x[1]))); closes.sort(key=lambda x: (x[0], lead(x[1])))
+    opened.sort(key=lambda x: (-d(x[0]).toordinal(), lead(x[1]))); sold.sort(key=lambda x: (-d(x[0]).toordinal(), lead(x[1])))
+    return opens, opened, closes, sold
+
+def near_day(s):
+    n = (d(s) - TODAY).days
+    return "today" if n == 0 else "tomorrow" if n == 1 else "yesterday" if n == -1 else d(s).strftime("%a %-d %b")
+
+def orow(e, token, manifest, status, cls="g"):
+    href = f"/race/{e['slug']}/"; img = frame(manifest, e)
+    sq = f'<img src="{esc(img)}" alt="" loading="lazy">' if img else '<span class="grad"></span>'
+    date = weekday_date(e["next_event_date"]) if e.get("next_date_confirmed") else month_year(e["next_event_date"])
+    dist = dist_line(e)
+    return f"""<li class="race">
+  <a class="sq" href="{href}">{sq}</a>
+  <div class="t"><h3><a href="{href}">{esc(ename(e))}</a>{f' <a class="gbadge" href="{guide_path(e)}">Guide</a>' if e["id"] in GUIDES else ''}</h3><div class="meta"><b>{esc(date)}</b> · {esc(place_short(e))}{(" · " + esc(dist)) if dist else ""}</div><div class="ost {cls}">{esc(status)}</div></div>
+  <div class="acts"><a class="save" href="{STORE}{token}">Save</a></div>
+</li>"""
+
+def folded(rows, label):
+    # the first six show; the rest sit behind one pill, on the same page (Google reads them all)
+    if len(rows) <= OPEN_SHOW: return f'<ul class="races">{"".join(rows)}</ul>'
+    return (f'<ul class="races">{"".join(rows[:OPEN_SHOW])}</ul><details class="omore"><summary>{esc(label)} ›</summary>'
+            f'<ul class="races">{"".join(rows[OPEN_SHOW:])}</ul></details>')
+
+def opening_page(code, cname, cin, lang, listed, manifest, markets):
+    cc = cslug(code); path = f"/opening-this-week/{cc}/"; token = f"web-{cc}-opening"
+    reg = code in ("US", "CA"); noun = "registration" if reg else "entries"; Noun = noun.capitalize(); v = "s" if reg else ""
+    opens, opened, closes, sold = opening_lists(listed)
+    n = len(opens)
+    # opening this week, by day: the day headings carry the first six, the fold carries the rest under their own headings
+    def by_day(pairs):
+        out, last = [], None
+        for day, e in pairs:
+            if day != last:
+                out.append(f'</ul><div class="oday">{d(day).strftime("%A %-d %B")}{" <span>Today</span>" if d(day) == TODAY else ""}</div><ul class="races">'); last = day
+            out.append(orow(e, token, manifest, f"{Noun} open{v} {near_day(day)}"))
+        return ("".join(out)[5:] + "</ul>") if out else ""
+    # the six that show are the week's leading races (core, then guide races, then hooked), still read by day
+    lead = lambda e: (e.get("tier") != "core", e["id"] not in GUIDES, not e.get("hook"), ename(e).lower())
+    top = {e["id"] for e in sorted((e for _, e in opens), key=lead)[:OPEN_SHOW]}
+    opens_html = by_day([x for x in opens if x[1]["id"] in top]) + (f'<details class="omore"><summary>All {n} opening this week ›</summary>{by_day([x for x in opens if x[1]["id"] not in top])}</details>' if n > OPEN_SHOW else "")
+    opened_html = folded([orow(e, token, manifest, f"Opened {near_day(day)}") for day, e in opened], f"All {len(opened)} just opened")
+    closes_html = folded([orow(e, token, manifest, f"{Noun} close{v} {near_day(day)}") for day, e in closes], f"All {len(closes)} closing this week")
+    sold_html = folded([orow(e, token, manifest, f"Sold out {near_day(day)}", "n") for day, e in sold], f"All {len(sold)} sold out this week")
+    races = lambda k: f"{k} race{'s' if k != 1 else ''}"
+    names = [ename(e) for e in sorted((e for _, e in opens), key=lead)[:2]]
+    if n:
+        title = f"Race {noun} opening this week: {races(n)} in {cin}"
+        sub = f"{races(n).capitalize()} open{'s' if n == 1 else ''} {noun} in the next seven days. Save one and RunCalendar tells you the morning {'it' if reg else 'they'} open{v}."
+        lead_names = (", ".join(names) + f" and {n - len(names)} more") if n > len(names) else " and ".join(names)
+        desc = f"{lead_names} open {noun} in {cin} this week." + (f" {len(opened)} opened in the last seven days." if opened else "") + " Checked against each organiser's page and rebuilt every night."
+    else:
+        title = f"Race {noun} opening this week in {cin}"
+        sub = (f"No race in {cin} has a dated opening in the next seven days. {races(len(opened)).capitalize()} opened in the last seven." if opened
+               else f"No race in {cin} has a dated opening in the next seven days. Save a race and RunCalendar tells you the morning {noun} open{v}.")
+        desc = f"Which races in {cin} open {noun} this week, which just opened and which sold out. Checked against each organiser's page and rebuilt every night."
+    if len(title) + 14 <= 62: title += " | RunCalendar"
+    on = ' class="on"'
+    pills = "".join(f'<a{on if c == code else ""} href="/opening-this-week/{cslug(c)}/">{esc(nm)}</a>' for c, nm in markets)
+    tiles = "".join(f'<div class="tile"><b>{k:,}</b><span>{esc(lbl)}</span></div>' for k, lbl in
+                    [(n, "opening this week"), (len(opened), "opened in the last 7 days"), (len(closes), "closing this week"), (len(sold), "sold out this week")])
+    sec = lambda label, right, body: f'<div class="label">{label} <span class="r">{right}</span></div>{body}' if body else ""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Race {noun} opening this week in {cin}", "url": SITE + path, "dateModified": TODAY.isoformat()}
+    empty = not (n or opened or closes or sold)       # nothing to say this week: the page stays for the pills, out of Google
+    body = head(title, desc, path, lang, ld=ld, noindex=empty) + f"""
+<div class="wrap">
+  <div class="owk">
+    <div class="eyebrow">{esc(cname)} · updated {TODAY.strftime("%a %-d %b")}</div>
+    <h1>Opening this week</h1>
+    <p class="sub">{esc(sub)}</p>
+    <div class="pills">{pills}</div>
+    <div class="ocount">{tiles}</div>
+    {sec("Opening this week", f"{races(n)} · by day", opens_html) if n else ""}
+    {sec("Just opened", f"{races(len(opened))} · newest first", opened_html) if opened else ""}
+    {sec("Closing this week", races(len(closes)), closes_html) if closes else ""}
+    {sec("Sold out this week", races(len(sold)), sold_html) if sold else ""}
+    {cta(token, f"Save any of these to your season in RunCalendar and hear the morning {noun} open{v}, and before {'it' if reg else 'they'} close{v}. Free on iPhone, no account needed.")}
+    <p class="fine">Opening dates are the organisers’ own. “Just opened” and “Sold out” are what RunCalendar saw change on the organiser’s page or entry platform in the last seven days. This page is rebuilt every night. Last updated {TODAY.strftime("%-d %B %Y")}.</p>
+  </div>
+</div>
+""" + FOOT
+    write(path, body)
+    if code == "US": write("/opening-this-week/", body)     # the menu's door; canonical stays /opening-this-week/us/
+    return n, len(opened), len(closes), len(sold)
+
 # ---------------------------------------------------------------- main
 def main():
     os.makedirs(ROOT, exist_ok=True)
@@ -693,6 +811,7 @@ def main():
     manifest = fetch_manifest()
     GUIDES.update(fetch_guides())
     PHOTOS.update(fetch_photos())
+    FLIPS.update(fetch_flips())
     print(f"{len(events)} events, {len(cols)} collections, {len(manifest)} satellite frames, {sum(map(len, PHOTOS.values()))} organiser photos on {len(PHOTOS)} races", file=sys.stderr)
     by_id = {e["id"]: e for e in events}
     col_paths = collections.defaultdict(list)
@@ -751,6 +870,11 @@ def main():
         hub_page(f"/races/{cc}/", f'<a href="/races/">Races</a><span>›</span>{esc(cname)}', f"Race calendar · {esc(cname)}", f"Running races in {cin}", sub,
                  f"Search {len(listed):,} races in {cin}", idx_path, hero_img, hero_cap, month_links, region_links, None, coming, see_all, token, country_html, lang)
         sitemap_pages.append(f"/races/{cc}/")
+        if code in MAIN_MARKETS:
+            markets = [(c, country_name[c]) for c in MAIN_MARKETS if c in by_country and (not ONLY or c in ONLY)]
+            counts = opening_page(code, cname, cin, lang, listed, manifest, markets)
+            print(f"   opening this week {code}: {counts[0]} opening · {counts[1]} opened · {counts[2]} closing · {counts[3]} sold out", file=sys.stderr)
+            if any(counts): sitemap_pages.append(f"/opening-this-week/{cc}/")
         # month pages
         for m in months:
             rows = [row(e, f"web-{cc}-month", manifest) for e in listed if month_key(e["next_event_date"]) == m]

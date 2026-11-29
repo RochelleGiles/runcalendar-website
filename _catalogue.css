@@ -162,3 +162,21 @@ ol.things li:before{content:counter(n);width:34px;height:34px;border-radius:99px
 .pprev{left:16px}.pnext{right:16px}
 .pprev[hidden],.pnext[hidden]{display:none}
 @media(hover:none){.pprev,.pnext{display:none}}
+.owk{max-width:860px;margin:0 auto;padding-top:34px}
+.owk h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
+.owk .sub{font-size:17px;line-height:1.55;color:var(--body);margin-top:12px;max-width:640px}
+.owk .pills{margin-top:18px}
+.ocount{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.ocount .tile b{font-size:24px;letter-spacing:-.02em}
+.owk .label{margin:38px 0 4px}
+.oday{font-size:15px;font-weight:800;margin:18px 0 0;display:flex;gap:8px;align-items:center}
+.oday span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 8px;border-radius:99px}
+.owk .races .race:first-child{border-top:0}
+.ost{font-size:13px;font-weight:700;margin-top:4px;color:var(--greenDeep)}.ost.n{color:var(--muted)}
+.omore{margin-top:12px}
+.omore summary{display:inline-block;cursor:pointer;list-style:none;font-size:13.5px;font-weight:700;color:var(--greenDeep);background:var(--greenTint);padding:8px 13px;border-radius:99px}
+.omore summary::-webkit-details-marker{display:none}
+.omore[open] summary{display:none}
+.omore .races .race:first-child{border-top:1px solid var(--hairline)}
+.omore .oday + .races .race:first-child{border-top:0}
+@media(max-width:720px){.ocount{grid-template-columns:repeat(2,1fr)}.owk h1{font-size:32px}.owk{padding-top:22px}}
