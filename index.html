@@ -263,13 +263,13 @@
   .dsteps .three{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:34px; text-align:left;}
   .dstep{background:#fff; border:1px solid var(--hairline); border-radius:18px; overflow:hidden; display:flex; flex-direction:column;}
   .dstep .pic{aspect-ratio:1/1; background:var(--greenTint); overflow:hidden; position:relative;}
-  .dstep .pic{padding:0 11%;} .dstep .pic img{width:100%; height:auto; display:block; margin-top:-9%; border-radius:0 0 18px 18px; box-shadow:0 10px 30px rgba(1,117,79,.18);}   /* the screen, starting under the phone's status bar */
+  .dstep .pic{padding:0 11%;} .dstep .pic > img{width:100%; height:auto; display:block; margin-top:-9%; border-radius:0 0 18px 18px; box-shadow:0 10px 30px rgba(1,117,79,.18);}   /* the screen, starting under the phone's status bar */
   .dstep .tx{padding:20px 22px 24px;}
   .dstep .n{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--greenDeep);}
   .dstep h3{font-size:25px; font-weight:800; letter-spacing:-.02em; margin-top:6px;}
   .dstep p{font-size:15.5px; line-height:1.6; color:var(--body); margin-top:8px;}
   .dnote{position:absolute; left:18px; right:18px; top:50%; transform:translateY(-50%); background:#fff; border-radius:18px; padding:14px 16px; box-shadow:0 14px 34px rgba(1,117,79,.22); display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:center;}
-  .dnote img{width:40px; height:40px; border-radius:10px;} .dnote b{display:block; font-size:14px; font-weight:800;} .dnote span{display:block; font-size:14px; line-height:1.35; color:var(--body);} .dnote em{font-style:normal; font-size:12px; color:var(--muted); align-self:start;}
+  .dnote img{width:40px; height:40px; border-radius:10px; margin:0; box-shadow:none; display:block;} .dnote b{display:block; font-size:14px; font-weight:800;} .dnote span{display:block; font-size:14px; line-height:1.35; color:var(--body);} .dnote em{font-style:normal; font-size:12px; color:var(--muted); align-self:start;}
   /* beat 6: organisers */
   .dorg{padding:64px 0 0;}
   .dorg .in{border:1px solid var(--verdict,#BFE4D6); background:var(--greenTint); border-radius:20px; padding:30px 34px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
