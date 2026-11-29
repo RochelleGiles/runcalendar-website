@@ -43,3 +43,13 @@ footer{border-top:1px solid var(--hairline); padding:30px 0 44px;}
 .flinks a{color:var(--secondary); text-decoration:none; font-weight:600;}
 @media(max-width:1000px){ .navlinks{gap:16px; font-size:13.5px;} .navlinks a[href="/about/"],.navlinks a[href="/contact/"],.navlinks a[href="/add-event/"]{display:none;} }
 @media(max-width:720px){ .pagehead h1{font-size:32px;} .navlinks{gap:14px; font-size:13.5px;} .navlinks a:not(.navcta){display:none;} }
+/* HEADER D (owner, 30 Nov 2026; Design/website_header_and_why_options_mock.html): the name with the promise under it,
+   a green button that says "free". CSS only, so every page, the 20,000 generated ones included, wears it at once. */
+nav .navin{height:84px;}
+nav .brand{display:grid; grid-template-columns:auto auto; column-gap:13px; align-items:center; justify-content:start; font-size:24px; letter-spacing:-0.03em; line-height:1.05; white-space:nowrap;}
+nav .brand .mark{width:44px; height:44px; border-radius:12px; grid-row:1 / span 2;}
+nav .brand::after{content:"Never miss entry day"; grid-column:2; font-size:12px; font-weight:700; letter-spacing:.01em; line-height:1.2; color:var(--greenDeep); margin-top:3px;}
+nav .navcta{background:var(--green); border-radius:14px; padding:9px 20px 10px; font-size:15.5px; font-weight:800; line-height:1.2; text-align:center;}
+nav .navcta::after{content:"Free on iPhone"; display:block; font-size:11px; font-weight:600; opacity:.9; margin-top:1px;}
+nav .navcta:hover{background:var(--greenDeep);}
+@media(max-width:720px){ nav .navin{height:72px;} nav .brand{font-size:21px; column-gap:11px;} nav .brand .mark{width:40px; height:40px; border-radius:11px;} nav .navcta{padding:8px 14px 9px; font-size:14px;} }
