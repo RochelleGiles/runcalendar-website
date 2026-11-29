@@ -25,6 +25,16 @@
 .savebtn{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;text-decoration:none}
 .savebtn:hover{background:var(--greenDeep)}
 .saverow .small{font-size:13px;color:var(--muted);line-height:1.5}
+.entry{margin-top:20px;border:1px solid #BFE4D6;background:var(--greenTint);border-radius:16px;padding:18px 20px}
+.entry.neutral{background:var(--surface);border-color:var(--hairline)}
+.entry .q{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--greenDeep)}
+.entry.neutral .q{color:var(--muted)}
+.entry .a{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:6px;color:var(--ink)}
+.entry .b{font-size:14.5px;line-height:1.5;color:var(--secondary);font-weight:600;margin-top:5px}
+.entry .go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.entry .small{font-size:13px;color:var(--muted);line-height:1.5}
+.entry .org{display:inline-block;font-size:14px;font-weight:700;color:var(--greenDeep);text-decoration:none;margin-top:14px}
+@media(max-width:720px){.entry{padding:16px}.entry .a{font-size:21px}.entry .go{display:block}.entry .savebtn{display:block;text-align:center}.entry .small{text-align:center;margin-top:9px;font-size:12px}.entry .org{display:block;text-align:center;margin-top:12px}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .tile{background:var(--surface);border-radius:12px;padding:14px 14px 12px}
 .tile b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}

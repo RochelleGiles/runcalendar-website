@@ -512,6 +512,71 @@ def list_page(path, crumbs, eyebrow, h1, sub, rows, token, lang, back, noindex=F
 """ + FOOT
     write(path, body)
 
+# ---------------------------------------------------------------- the entry answer
+# Design/website_race_entry_answer_mock.html (owner: "Build as drawn", 30 Nov 2026). A runner who searches
+# "<race> registration" gets the answer in the Google title and description and again at the top of the page, with
+# the one thing only we do as the button. "Registration" in the US and Canada (what they type), "entries" elsewhere.
+# No known state → None → the page keeps the old title and the "Save to my season" row.
+def entry_answer(e, name, cname):
+    ed = edition(e); code = iso(e)
+    opens, closes, state = ed.get("registration_opens"), ed.get("registration_closes"), ed.get("registration_state")
+    sold = bool(ed.get("sold_out")) or state == "sold_out"
+    reg = code in ("US", "CA")
+    noun = "registration" if reg else "entries"; Noun = noun.capitalize()
+    it = "it" if reg else "they"
+    year = str(ed.get("edition_year") or e["next_event_date"][:4])
+    has_year = year in name
+    the_race = name if has_year else f"the {year} {name}"
+    def near(s, fmt_far, fmt_near):   # the year only when the day is most of a year away
+        dt = d(s); return dt.strftime(fmt_far if (dt - TODAY).days > 300 else fmt_near)
+    def short(s): return near(s, "%a %-d %b %Y", "%a %-d %b")
+    def full(s): return near(s, "%A %-d %B %Y", "%A %-d %B")
+    confirmed = bool(e.get("next_date_confirmed"))
+    place = place_short(e) or cname
+    race_day = (f"Race day is {d(e['next_event_date']).strftime('%A %-d %B')}" + (f" in {place}" if place else "") + ".") if confirmed else f"Race day is in {month_year(e['next_event_date'])}."
+    rel = lambda s: (relative(s)[:1].upper() + relative(s)[1:]) if relative(s) else ""
+    a = {"label": f"{year} {noun}", "neutral": False, "org": False, "button": f"Tell me the morning {it} open{'s' if reg else ''}"}
+    if sold:
+        a.update(tail="sold out", big="Sold out", sub="Save the race, tell us you want a place, and we tell you if a way in opens.", neutral=True,
+                 button="Tell me if a way in opens",
+                 desc=f"{the_race[:1].upper() + the_race[1:]} is sold out. {race_day} Save it and RunCalendar tells you if a way in opens.")
+    elif opens and d(opens) >= TODAY and state in (None, "not_yet_open"):
+        a.update(tail=f"{noun} open{'s' if reg else ''} {short(opens)}", big=f"Open{'s' if reg else ''} {full(opens)}", sub=rel(opens) + ".",
+                 desc=f"{Noun} for {the_race} open{'s' if reg else ''} {d(opens).strftime('%A %-d %B %Y')}. {race_day} Get told the morning {it} open{'s' if reg else ''}.")
+    elif state == "open" and not (closes and d(closes) < TODAY):
+        dist = dist_line(e)
+        if closes:
+            remind = (d(closes) - TODAY).days > 3      # the app's closing reminder fires three days before
+            a.update(tail=f"{noun} {'is' if reg else 'are'} open, close{'s' if reg else ''} {short(closes)}", big="Open now",
+                     sub=f"Closes {full(closes)}, {relative(closes)}.", button=f"Remind me before {it} close{'s' if reg else ''}" if remind else "Save to my season",
+                     desc=f"{Noun} for {the_race} {'is' if reg else 'are'} open and close{'s' if reg else ''} {d(closes).strftime('%A %-d %B %Y')}. {race_day}" + (f" {dist}." if dist else ""))
+        else:
+            a.update(tail=f"{noun} {'is' if reg else 'are'} open", big="Open now", sub="", button="Save to my season",
+                     desc=f"{Noun} for {the_race} {'is' if reg else 'are'} open. {race_day}" + (f" {dist}." if dist else ""))
+        a["org"] = bool(e.get("website"))
+    elif state == "closed" or (closes and d(closes) < TODAY and state != "not_yet_open"):
+        a.update(tail=f"{noun} closed", big=f"{Noun} closed", sub=f"Save the race and hear when next year's open{'s' if reg else ''}.", neutral=True,
+                 button=f"Tell me when next year's open{'s' if reg else ''}",
+                 desc=f"{Noun} for {the_race} {'is' if reg else 'are'} closed. {race_day} Save it and RunCalendar tells you when next year's open{'s' if reg else ''}.")
+    elif state == "not_yet_open" and not opens:
+        a.update(tail=f"when {'does' if reg else 'do'} {noun} open?", big="Not announced yet",
+                 sub=f"The organiser has not said when {it} open{'s' if reg else ''}. Save the race and we watch their page for you.",
+                 desc=f"{the_race[:1].upper() + the_race[1:]} is {d(e['next_event_date']).strftime('%A %-d %B') if confirmed else 'in ' + month_year(e['next_event_date'])}. The organiser has not announced when {noun} open{'s' if reg else ''}. Save it and RunCalendar tells you the morning {it} do{'es' if reg else ''}.")
+    else:
+        return None
+    # Google shows about 60 characters: a long name gives up our name first, then the closing day, never the answer
+    stem = name if has_year else f"{name} {year}"
+    t = stem + ": " + a["tail"]
+    if len(t) > 60 and ", close" in a["tail"]: t = stem + ": " + a["tail"].split(", close")[0]
+    a["title"] = t + " | RunCalendar" if len(t) + 14 <= 62 else t
+    return a
+
+def entry_block(e, a, cc):
+    org = (f'<a class="org" href="{esc(e["website"])}" rel="nofollow noopener">Enter on the organiser’s website ›</a>' if a["org"] else "")
+    return (f'<div class="entry{" neutral" if a["neutral"] else ""}"><div class="q">{esc(a["label"])}</div><div class="a">{esc(a["big"])}</div>'
+            + (f'<div class="b">{esc(a["sub"])}</div>' if a["sub"] else "")
+            + f'<div class="go"><a class="savebtn" id="open" href="{STORE}web-{cc}-race">{esc(a["button"])}</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div>{org}</div>')
+
 # ---------------------------------------------------------------- race page
 def race_page(e, manifest, siblings, cols_for_event):
     code = iso(e); cc = cslug(code); cname = (e.get("country") or {}).get("name") or ""
@@ -558,7 +623,13 @@ def race_page(e, manifest, siblings, cols_for_event):
             ld["offers"] = {"@type": "Offer", "availability": avail, "url": e["website"]}
             if ed.get("registration_closes"): ld["offers"]["validThrough"] = ed["registration_closes"]
     lang = {"US": "en-US", "GB": "en-GB", "AU": "en-AU", "CA": "en-CA", "IE": "en-IE", "NZ": "en-NZ", "ZA": "en-ZA"}.get(code, "en")
-    body = head(f"{name} — {short_date}, {place_short(e) or cname} | RunCalendar", meta_desc, path, lang, ld=ld, og_image=img, noindex=not indexable(e)) + f"""
+    ans = entry_answer(e, name, cname)
+    if ans: ch = "".join(f'<span class="chip {k}">{esc(t)}</span>' for k, t in chips(e) if not (t.startswith("Entries open") or t == "Sold out"))   # the block says it
+    title = f"{name} — {short_date}, {place_short(e) or cname} | RunCalendar"
+    if ans and confirmed: title, meta_desc = ans["title"], ans["desc"]
+    save_html = entry_block(e, ans, cc) if ans else f'<div class="saverow"><a class="savebtn" id="open" href="{STORE}web-{cc}-race">Save to my season</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div>'
+    site_moved = bool(ans and ans["org"])     # the one outside link moves up into the block on an open race
+    body = head(title, meta_desc, path, lang, ld=ld, og_image=img, noindex=not indexable(e)) + f"""
 <div class="wrap">
   <div class="crumbs">{crumbs}</div>
   <div class="hero{'' if img else ' nopic'}">{f'<img src="{esc(img)}" alt="{esc(place_short(e) or cname)}, seen from above">' if img else '<span class="grad"></span>'}</div>
@@ -569,7 +640,7 @@ def race_page(e, manifest, siblings, cols_for_event):
     {f'<div class="chips">{ch}</div>' if ch else ''}
     {f'<p class="hook">{esc(e["hook"])}</p>' if e.get("hook") else ''}
     {guide_row(e)}
-    <div class="saverow"><a class="savebtn" id="open" href="{STORE}web-{cc}-race">Save to my season</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div>
+    {save_html}
   </div>
 </div>
 
@@ -592,7 +663,7 @@ def race_page(e, manifest, siblings, cols_for_event):
 
   <div class="foot">
     <div class="claim">Run this event? <a href="/claim/?event={e['id']}">Update it on runcalendar.com</a></div>
-    {f'<a class="site" href="{esc(e["website"])}" rel="nofollow noopener">Visit event website ›</a>' if e.get("website") else ''}
+    {f'<a class="site" href="{esc(e["website"])}" rel="nofollow noopener">Visit event website ›</a>' if (e.get("website") and not site_moved) else ''}
   </div>
   <p class="fine">A confirmed date shows its day; a provisional one shows only its month, because we won't claim a day we don't have. This page is rebuilt every night from the RunCalendar catalogue.</p>
 </div>
