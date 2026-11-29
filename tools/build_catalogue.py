@@ -801,6 +801,31 @@ def opening_page(code, cname, cin, lang, listed, manifest, markets):
     if code == "US": write("/opening-this-week/", body)     # the menu's door; canonical stays /opening-this-week/us/
     return n, len(opened), len(closes), len(sold)
 
+# ---------------------------------------------------------------- the home page's door
+# Design/website_home_door_mock.html (owner: "Yes love it all - white first screen", 30 Nov 2026). The home page's
+# first screen carries a moving strip of this week's real openings, and the band under it six of them; both live
+# between markers in index.html (OPENING-STRIP, OPENING-BAND) and are refreshed here from the United States lists.
+HOME = {}
+def home_cards(listed, manifest):
+    opens, opened, closes, sold = opening_lists(listed)
+    lead = lambda e: (e.get("tier") != "core", e["id"] not in GUIDES, not e.get("hook"), ename(e).lower())
+    top = sorted(opens, key=lambda x: lead(x[1]))[:6]
+    top.sort(key=lambda x: x[0])
+    picks = ([("g", f"Opens {near_day(day)}", e) for day, e in top] + [("a", f"Closes {near_day(day)}", e) for day, e in closes[:2]]
+             + [("n", f"Sold out {near_day(day)}", e) for day, e in sold[:2]] + [("g", f"Opened {near_day(day)}", e) for day, e in opened[:4]])
+    def card(cls, status, e, tag="a"):
+        img = frame(manifest, e)
+        sq = f'<img src="{esc(img)}" alt="" loading="lazy">' if img else ""
+        return (f'<{tag} class="tk" href="/race/{e["slug"]}/"><span class="sq">{sq}</span><span><b class="{cls}">{esc(status)}</b>'
+                f'<i>{esc(ename(e))}</i><u>{esc(place_short(e))}</u></span></{tag}>')
+    if not picks: return "", "", 0
+    row = "".join(card(*p) for p in picks)
+    # the row twice: the strip slides by half its width and starts again without a seam; the copy is hidden from readers
+    again = row.replace("<a ", '<a tabindex="-1" ')
+    strip = f'<div class="run">{row}<span class="again" aria-hidden="true">{again}</span></div>'
+    band = "".join(card(*p) for p in picks[:6])
+    return strip, band, len(opens)
+
 # ---------------------------------------------------------------- main
 def main():
     os.makedirs(ROOT, exist_ok=True)
@@ -873,6 +898,7 @@ def main():
         if code in MAIN_MARKETS:
             markets = [(c, country_name[c]) for c in MAIN_MARKETS if c in by_country and (not ONLY or c in ONLY)]
             counts = opening_page(code, cname, cin, lang, listed, manifest, markets)
+            if code == "US": HOME["cards"] = home_cards(listed, manifest)
             print(f"   opening this week {code}: {counts[0]} opening · {counts[1]} opened · {counts[2]} closing · {counts[3]} sold out", file=sys.stderr)
             if any(counts): sitemap_pages.append(f"/opening-this-week/{cc}/")
         # month pages
@@ -979,8 +1005,13 @@ def main():
             h2 = re.sub(r"(races (?:across|in) )\d+( countries)", lambda m: m.group(1) + nc + m.group(2), h2)
             h2 = re.sub(r"(/\* CATALOGUE-COUNTS:START \*/).*?(/\* CATALOGUE-COUNTS:END \*/)",
                         lambda m: m.group(1) + json.dumps(counts, separators=(",", ":")) + m.group(2), h2, flags=re.S)
+            if HOME.get("cards") and HOME["cards"][0]:
+                strip, band, n_open = HOME["cards"]
+                h2 = re.sub(r"(<!-- OPENING-STRIP:START -->).*?(<!-- OPENING-STRIP:END -->)", lambda m: m.group(1) + strip + m.group(2), h2, flags=re.S)
+                h2 = re.sub(r"(<!-- OPENING-BAND:START -->).*?(<!-- OPENING-BAND:END -->)", lambda m: m.group(1) + band + m.group(2), h2, flags=re.S)
+                h2 = re.sub(r"(<!-- OPENING-N:START -->).*?(<!-- OPENING-N:END -->)", lambda m: m.group(1) + str(n_open) + m.group(2), h2, flags=re.S)
             if h2 != h:
-                open(home, "w", encoding="utf-8").write(h2); print("home page: calendar band counts refreshed", file=sys.stderr)
+                open(home, "w", encoding="utf-8").write(h2); print("home page: counts and this week's openings refreshed", file=sys.stderr)
         except FileNotFoundError:
             pass
     print(f"wrote {len(written)} pages into {ROOT}", file=sys.stderr)

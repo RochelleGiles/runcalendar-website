@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RunCalendar — Find your next race, seen from above</title>
+<title>RunCalendar — Find your race. Hear the morning entries open.</title>
 <meta name="google-site-verification" content="miFfyh4qo7LNQFOH6Snp7kBwK04-bMKNyaya9gQVEoQ" />
-<meta name="description" content="Find your next running race: search 14,000+ running events across 128 countries, explore every race in its real-world setting, save the ones that inspire you, and get an alert when entries open. Free on iPhone.">
+<meta name="description" content="Find your running race and hear the morning entries open. Search 14,000+ races in 128 countries, each checked against the organiser's own page. Free on iPhone.">
 <link rel="canonical" href="https://runcalendar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RunCalendar">
-<meta property="og:title" content="RunCalendar — Find your next race, seen from above">
-<meta property="og:description" content="One app for the whole journey: 14,000+ races in 127 countries, a season with one gold peak, a training plan that knows your races, and every finish line remembered.">
+<meta property="og:title" content="RunCalendar — Find your race. Hear the morning entries open.">
+<meta property="og:description" content="Find your running race and hear the morning entries open. 14,000+ races in 128 countries, each checked against the organiser's own page.">
 <meta property="og:url" content="https://runcalendar.com/">
 <meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,6 +211,81 @@
   @media (max-width:720px){
     .navlinks a:not(.navcta){display:none;}
   }
+  /* ============ THE DOOR (owner, 30 Nov 2026; Design/website_home_door_mock.html): a white first screen that answers
+     "when does my race open?", the icon and badge large and centred, and this week's real openings moving past ============ */
+  .door{text-align:center; padding:60px 0 44px;}
+  .door .stats{font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--greenDeep);}
+  .door h1{font-size:76px; font-weight:800; letter-spacing:-.04em; line-height:.98; margin-top:16px;}
+  .door h1 .g{color:var(--green); display:block;}
+  .door .lede{font-size:19px; line-height:1.6; color:var(--body); max-width:640px; margin:22px auto 0;}
+  .dsearch{max-width:620px; margin:30px auto 0; position:relative; text-align:left;}
+  .dsearch input{width:100%; font-family:inherit; font-size:18px; font-weight:600; color:var(--ink); border:2px solid var(--ink); border-radius:16px; padding:17px 20px 17px 54px; -webkit-appearance:none; appearance:none;
+    background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231C1B18' stroke-width='2.6' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg>") 20px center no-repeat;}
+  .dsearch input::placeholder{color:var(--muted); font-weight:500;}
+  .dsearch input:focus{outline:none; border-color:var(--green);}
+  .dans{display:none; position:absolute; left:0; right:0; top:calc(100% + 8px); z-index:20; border:1px solid var(--hairline); border-radius:14px; box-shadow:0 12px 36px rgba(0,0,0,.14); overflow:hidden; background:#fff;}
+  .dans a{display:grid; grid-template-columns:52px 1fr auto; gap:14px; align-items:center; padding:12px 16px; border-top:1px solid var(--hairline); text-decoration:none; color:var(--ink);}
+  .dans a:first-child{border-top:0;} .dans a:hover,.dans a:focus{background:var(--surface); outline:none;}
+  .dans .sq{width:52px; height:52px; border-radius:10px; overflow:hidden; background:var(--surface);} .dans .sq img{width:100%; height:100%; object-fit:cover; display:block;}
+  .dans b{display:block; font-size:16px; font-weight:800;} .dans i{display:block; font-style:normal; font-size:13px; font-weight:600; color:var(--secondary); margin-top:2px;}
+  .dans .st{font-size:13.5px; font-weight:800; color:var(--greenDeep); background:var(--greenTint); padding:7px 12px; border-radius:99px; white-space:nowrap;}
+  .dans .st.n{color:var(--muted); background:var(--surface);}
+  .dans .all{display:block; grid-template-columns:none; text-align:center; font-size:14px; font-weight:700; color:var(--greenDeep);}
+  .dans .none{padding:14px 16px; font-size:14px; color:var(--muted);}
+  .dget{display:flex; justify-content:center; align-items:center; gap:16px; margin-top:38px;}
+  .dget .icon{width:84px; height:84px; border-radius:20px; box-shadow:0 8px 24px rgba(1,150,105,.28); display:block;}
+  .dget .badge{height:84px; width:auto; display:block;}
+  .door .freeline{display:block; font-size:14px; font-weight:600; color:var(--muted); margin-top:14px;}
+  .dtick{border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); background:var(--surface); padding:14px 0; overflow:hidden; position:relative;}
+  .dtick .lab{position:absolute; left:0; top:0; bottom:0; display:flex; align-items:center; padding:0 26px 0 32px; background:linear-gradient(90deg,var(--surface) 90%,rgba(246,246,244,0)); font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--greenDeep); z-index:2; text-decoration:none;}
+  .dtick .lab i{width:8px; height:8px; border-radius:99px; background:var(--green); margin-right:9px; animation:dpulse 1.6s ease-in-out infinite;}
+  @keyframes dpulse{50%{opacity:.25}}
+  .dtick .run{display:flex; gap:12px; width:max-content; animation:dslide 60s linear infinite; padding-left:12px; margin-left:210px;}
+  .dtick .run .again{display:flex; gap:12px;}
+  .dtick:hover .run,.dtick:focus-within .run{animation-play-state:paused;}
+  @keyframes dslide{to{transform:translateX(calc(-50% - 6px))}}
+  .tk{display:flex; gap:11px; align-items:center; background:#fff; border:1px solid var(--hairline); border-radius:14px; padding:9px 16px 9px 9px; white-space:nowrap; text-decoration:none; color:var(--ink); text-align:left;}
+  .tk .sq{width:44px; height:44px; border-radius:9px; overflow:hidden; background:var(--greenTint); flex:none;} .tk .sq img{width:100%; height:100%; object-fit:cover; display:block;}
+  .tk b{display:block; font-size:11.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;} .tk b.g{color:var(--greenDeep);} .tk b.a{color:var(--goldText);} .tk b.n{color:var(--muted);}
+  .tk i{display:block; font-style:normal; font-size:15px; font-weight:800; margin-top:1px;} .tk u{display:block; text-decoration:none; font-size:12.5px; font-weight:600; color:var(--secondary);}
+  @media (prefers-reduced-motion:reduce){ .dtick .run{animation:none; overflow-x:auto;} .dtick .lab i{animation:none;} }
+  /* beat 2: opening this week */
+  .dweek{padding:72px 0 64px;}
+  .dhead{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;}
+  .dhead .k,.dsteps .k,.dorg .k{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--greenDeep);}
+  .dhead h2,.dsteps h2{font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1.05; margin-top:10px;} .dhead h2 .g,.dsteps h2 .g{color:var(--green);}
+  .dhead .all{font-size:15px; font-weight:800; color:var(--greenDeep); background:var(--greenTint); padding:11px 16px; border-radius:99px; text-decoration:none; white-space:nowrap;}
+  .dgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:28px;}
+  .dgrid .tk{padding:12px 16px 12px 12px; white-space:normal; gap:14px;} .dgrid .tk .sq{width:64px; height:64px; border-radius:12px;} .dgrid .tk i{font-size:16.5px;} .dgrid .tk u{font-size:13.5px;}
+  .dweek .countries{font-size:15px; line-height:1.9; color:var(--secondary); margin-top:26px;} .dweek .countries a{color:var(--greenDeep); font-weight:700; text-decoration:none;} .dweek .countries .sep{color:var(--hairline); margin:0 4px;}
+  /* beat 3: how it works */
+  .dsteps{background:var(--surface); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); padding:72px 0 76px; text-align:center;}
+  .dsteps .three{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:34px; text-align:left;}
+  .dstep{background:#fff; border:1px solid var(--hairline); border-radius:18px; overflow:hidden; display:flex; flex-direction:column;}
+  .dstep .pic{aspect-ratio:1/1; background:var(--greenTint); overflow:hidden; position:relative;}
+  .dstep .pic{padding:0 11%;} .dstep .pic img{width:100%; height:auto; display:block; margin-top:-9%; border-radius:0 0 18px 18px; box-shadow:0 10px 30px rgba(1,117,79,.18);}   /* the screen, starting under the phone's status bar */
+  .dstep .tx{padding:20px 22px 24px;}
+  .dstep .n{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--greenDeep);}
+  .dstep h3{font-size:25px; font-weight:800; letter-spacing:-.02em; margin-top:6px;}
+  .dstep p{font-size:15.5px; line-height:1.6; color:var(--body); margin-top:8px;}
+  .dnote{position:absolute; left:18px; right:18px; top:50%; transform:translateY(-50%); background:#fff; border-radius:18px; padding:14px 16px; box-shadow:0 14px 34px rgba(1,117,79,.22); display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:center;}
+  .dnote img{width:40px; height:40px; border-radius:10px;} .dnote b{display:block; font-size:14px; font-weight:800;} .dnote span{display:block; font-size:14px; line-height:1.35; color:var(--body);} .dnote em{font-style:normal; font-size:12px; color:var(--muted); align-self:start;}
+  /* beat 6: organisers */
+  .dorg{padding:64px 0 0;}
+  .dorg .in{border:1px solid var(--verdict,#BFE4D6); background:var(--greenTint); border-radius:20px; padding:30px 34px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
+  .dorg h2{font-size:30px; font-weight:800; letter-spacing:-.02em; margin-top:8px;} .dorg p{font-size:16px; line-height:1.6; color:var(--greenDeep); font-weight:600; margin-top:6px; max-width:620px;}
+  .dorg .btns{display:flex; gap:10px; flex-wrap:wrap;} .dorg .btns a{font-size:15px; font-weight:800; padding:13px 18px; border-radius:14px; text-decoration:none; white-space:nowrap;}
+  .dorg .btns .p{background:var(--green); color:#fff;} .dorg .btns .s{background:#fff; color:var(--greenDeep); border:1px solid #BFE4D6;}
+  /* beat 7: the close */
+  .dclose{text-align:center; padding:84px 0 92px;}
+  .dclose h2{font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1;} .dclose h2 .g{color:var(--green);}
+  .dclose .priceline{font-size:15px; color:var(--secondary); margin-top:18px;}
+  @media (max-width:960px){ .door h1{font-size:54px;} .dgrid{grid-template-columns:1fr 1fr;} .dsteps .three{grid-template-columns:1fr; max-width:520px; margin-left:auto; margin-right:auto;} .dhead h2,.dsteps h2{font-size:34px;} .dclose h2{font-size:46px;} }
+  @media (max-width:720px){ .door{padding:38px 0 34px;} .door h1{font-size:42px;} .door .lede{font-size:17px;} .dsearch input{font-size:16px; padding:15px 16px 15px 48px; background-position:16px center;}
+    .dans a{grid-template-columns:44px 1fr;} .dans .sq{width:44px; height:44px;} .dans .st{grid-column:2; justify-self:start;}
+    .dget{gap:12px; margin-top:30px;} .dget .icon{width:64px; height:64px; border-radius:16px;} .dget .badge{height:64px;}
+    .dtick{padding:0 0 12px;} .dtick .lab{position:static; background:none; padding:12px 20px 10px;} .dtick .run{padding-left:20px; margin-left:0;}
+    .dgrid{grid-template-columns:1fr;} .dweek{padding:52px 0 48px;} .dsteps{padding:52px 0 56px;} .dorg .in{padding:24px 22px;} .dorg h2{font-size:25px;} .dclose{padding:60px 0 68px;} .dclose h2{font-size:40px;} .dclose h2 .g{display:block;} }
   /* HEADER D, the lockup (owner, 30 Nov 2026; Design/website_header_and_why_options_mock.html). ONE HEIGHT for the
      name block and the button (44px; 34 on phones); the ICON IS LARGER (54px; 40 on phones), centred on the block,
      because the icon is what must become recognisable. The promise is set tight and a little shorter than the name. The R's top sits on the icon's top edge and the promise's
@@ -238,64 +313,104 @@
   <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="#download">Get the app</a></div>
 </div></nav>
 
-<!-- ================= HERO ================= -->
-<section class="hero"><div class="wrap heroin">
-  <div class="htext">
-    <span class="kicker">Your next race, seen from above.</span>
-    <div class="statline top"><span><b><!-- CATALOGUE-ROUND:START -->14,700+<!-- CATALOGUE-ROUND:END --></b> races</span><span class="dot">·</span><span><b><!-- CATALOGUE-NC:START -->127<!-- CATALOGUE-NC:END --></b> countries</span></div>
-    <h1 class="mega">FIND YOUR<br><span class="goal">NEXT RACE.</span></h1>
-    <p class="heroSub">Search <!-- CATALOGUE-ROUND:START -->14,700+<!-- CATALOGUE-ROUND:END --> races across <!-- CATALOGUE-NC:START -->127<!-- CATALOGUE-NC:END --> countries and discover where running could take you next. Explore every race in its real-world setting, save the ones that inspire you, and get an alert when entries open.</p>
-    <p class="heroOne">Discover. Plan. Run. Remember.</p>
-    <div class="ctarow stack">
-      <div class="lockup">
-        <img class="icon" src="/assets/appicon.png" width="64" height="64" alt="RunCalendar app icon">
-        <a href="https://apps.apple.com/app/id6726998429"><img class="badge" src="/assets/appstore-badge-black.svg" width="191" height="64" alt="Download on the App Store"></a>
-      </div>
-      <span class="freeline">Free on iPhone · No account needed</span>
-    </div>
+<!-- ================= THE DOOR: the first screen (owner, 30 Nov 2026) ================= -->
+<section class="door"><div class="wrap">
+  <div class="stats"><!-- CATALOGUE-ROUND:START -->14,600+<!-- CATALOGUE-ROUND:END --> races · <!-- CATALOGUE-NC:START -->128<!-- CATALOGUE-NC:END --> countries</div>
+  <h1>Find your race.<span class="g">Hear the morning it opens.</span></h1>
+  <p class="lede">Every race is checked against the organiser’s own page. Save the one you want, and RunCalendar tells you the morning entries open.</p>
+  <form class="dsearch" id="dsearch" action="/races/" method="get" role="search">
+    <input type="search" name="q" id="dq" placeholder="Search for your race…" autocomplete="off" aria-label="Search for a race to see when entries open">
+    <div class="dans" id="dans"></div>
+  </form>
+  <div class="dget">
+    <img class="icon" src="/assets/appicon.png" width="84" height="84" alt="RunCalendar app icon">
+    <a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-home"><img class="badge" src="/assets/appstore-badge-black.svg" width="251" height="84" alt="Download on the App Store"></a>
   </div>
+  <span class="freeline">Free on iPhone · No account needed</span>
+</div></section>
+<div class="dtick"><a class="lab" href="/opening-this-week/"><i></i>Opening this week</a><!-- OPENING-STRIP:START --><div class="run"><a class="tk" href="/race/fairlife-lilac-run-5k-10k-presented-by-fleet-feet/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31e1a766-fc1b-40a4-8190-1d01d065267f.jpg" alt="" loading="lazy"></span><span><b class="g">Opens today</b><i>Lilac Run</i><u>Rochester, NY</u></span></a><a class="tk" href="/race/bayshore-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ec8dd9dd-7d87-421c-8265-75919febd998.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bayshore Marathon</i><u>Traverse City, MI</u></span></a><a class="tk" href="/race/bobcat-trail-races/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7cda207-7437-40b9-a753-87562b99f42d.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bobcat Trail Races</i><u>Colorado Springs, CO</u></span></a><a class="tk" href="/race/la-crosse-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/62d9bade-08d4-4f08-8083-b101bb0b4bca.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>La Crosse Marathon</i><u>La Crosse, WI</u></span></a><a class="tk" href="/race/life-time-leadville-trail-100-run-presented-by-la-sportiva/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d81a6b7-5e5e-42e2-b75e-0a45ced0a48a.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Leadville Trail 100</i><u>Leadville, CO</u></span></a><a class="tk" href="/race/summits-trail-runs/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9e8a8e8-c4a1-4647-b032-cdb7b47bddb1.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Summits Trail Runs</i><u>Granby, CO</u></span></a><a class="tk" href="/race/sean-obrien-trail-runs/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fd5c80a9-717e-4abd-9a5e-107aa4ddcf70.jpg" alt="" loading="lazy"></span><span><b class="a">Closes tomorrow</b><i>Sean O&#x27;Brien Trail Runs</i><u>Calabasas, CA</u></span></a><a class="tk" href="/race/honolulu-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/095bc1e7-435f-40c1-857d-c5894bc29b2b.jpg" alt="" loading="lazy"></span><span><b class="a">Closes Thu 3 Dec</b><i>Honolulu Marathon</i><u>Honolulu, HI</u></span></a><a class="tk" href="/race/sylamore-trail-50k/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f8b0631e-aa3c-402f-867b-e825c8f025c6.jpg" alt="" loading="lazy"></span><span><b class="n">Sold out yesterday</b><i>Sylamore Trail 50K</i><u>Allison, AR</u></span></a><a class="tk" href="/race/dallas-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/56ea2594-267e-499a-94bd-1dfdfe635621.jpg" alt="" loading="lazy"></span><span><b class="n">Sold out Fri 27 Nov</b><i>Dallas Marathon</i><u>Dallas, TX</u></span></a><a class="tk" href="/race/20th-annual-burning-river-endurance-run-relay/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fec346f8-8e52-46c0-bbe8-5c806857ca5a.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Burning River Endurance Run &amp; Relay</i><u>Cuyahoga Falls, OH</u></span></a><a class="tk" href="/race/lean-horse-ultra-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a345169e-cceb-4d81-a07c-d95c2012e10c.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Lean Horse Ultra Marathon</i><u>Custer, SD</u></span></a><a class="tk" href="/race/old-dominion-100-mile-endurance-run/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c2613553-7ad6-4516-87df-5e9a33141dc9.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Old Dominion 100 Mile Endurance Run</i><u>Woodstock, VA</u></span></a><a class="tk" href="/race/miles-4-moore-moore-county-trail-marathon-half-and-5k/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9441d56d-05eb-418d-a6bd-bfa7b161ae8e.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>&quot;Miles 4 Moore&quot; Moore County Trail Marathon, Half, and 5K</i><u>Southern Pines, NC</u></span></a><span class="again" aria-hidden="true"><a tabindex="-1" class="tk" href="/race/fairlife-lilac-run-5k-10k-presented-by-fleet-feet/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31e1a766-fc1b-40a4-8190-1d01d065267f.jpg" alt="" loading="lazy"></span><span><b class="g">Opens today</b><i>Lilac Run</i><u>Rochester, NY</u></span></a><a tabindex="-1" class="tk" href="/race/bayshore-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ec8dd9dd-7d87-421c-8265-75919febd998.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bayshore Marathon</i><u>Traverse City, MI</u></span></a><a tabindex="-1" class="tk" href="/race/bobcat-trail-races/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7cda207-7437-40b9-a753-87562b99f42d.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bobcat Trail Races</i><u>Colorado Springs, CO</u></span></a><a tabindex="-1" class="tk" href="/race/la-crosse-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/62d9bade-08d4-4f08-8083-b101bb0b4bca.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>La Crosse Marathon</i><u>La Crosse, WI</u></span></a><a tabindex="-1" class="tk" href="/race/life-time-leadville-trail-100-run-presented-by-la-sportiva/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d81a6b7-5e5e-42e2-b75e-0a45ced0a48a.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Leadville Trail 100</i><u>Leadville, CO</u></span></a><a tabindex="-1" class="tk" href="/race/summits-trail-runs/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9e8a8e8-c4a1-4647-b032-cdb7b47bddb1.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Summits Trail Runs</i><u>Granby, CO</u></span></a><a tabindex="-1" class="tk" href="/race/sean-obrien-trail-runs/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fd5c80a9-717e-4abd-9a5e-107aa4ddcf70.jpg" alt="" loading="lazy"></span><span><b class="a">Closes tomorrow</b><i>Sean O&#x27;Brien Trail Runs</i><u>Calabasas, CA</u></span></a><a tabindex="-1" class="tk" href="/race/honolulu-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/095bc1e7-435f-40c1-857d-c5894bc29b2b.jpg" alt="" loading="lazy"></span><span><b class="a">Closes Thu 3 Dec</b><i>Honolulu Marathon</i><u>Honolulu, HI</u></span></a><a tabindex="-1" class="tk" href="/race/sylamore-trail-50k/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f8b0631e-aa3c-402f-867b-e825c8f025c6.jpg" alt="" loading="lazy"></span><span><b class="n">Sold out yesterday</b><i>Sylamore Trail 50K</i><u>Allison, AR</u></span></a><a tabindex="-1" class="tk" href="/race/dallas-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/56ea2594-267e-499a-94bd-1dfdfe635621.jpg" alt="" loading="lazy"></span><span><b class="n">Sold out Fri 27 Nov</b><i>Dallas Marathon</i><u>Dallas, TX</u></span></a><a tabindex="-1" class="tk" href="/race/20th-annual-burning-river-endurance-run-relay/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fec346f8-8e52-46c0-bbe8-5c806857ca5a.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Burning River Endurance Run &amp; Relay</i><u>Cuyahoga Falls, OH</u></span></a><a tabindex="-1" class="tk" href="/race/lean-horse-ultra-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a345169e-cceb-4d81-a07c-d95c2012e10c.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Lean Horse Ultra Marathon</i><u>Custer, SD</u></span></a><a tabindex="-1" class="tk" href="/race/old-dominion-100-mile-endurance-run/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c2613553-7ad6-4516-87df-5e9a33141dc9.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>Old Dominion 100 Mile Endurance Run</i><u>Woodstock, VA</u></span></a><a tabindex="-1" class="tk" href="/race/miles-4-moore-moore-county-trail-marathon-half-and-5k/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9441d56d-05eb-418d-a6bd-bfa7b161ae8e.jpg" alt="" loading="lazy"></span><span><b class="g">Opened yesterday</b><i>&quot;Miles 4 Moore&quot; Moore County Trail Marathon, Half, and 5K</i><u>Southern Pines, NC</u></span></a></span></div><!-- OPENING-STRIP:END --></div>
 
-  <div class="hphone"><div class="phone"><div class="screen">
-    <img src="/assets/hero-feed-v6.jpg" alt="RunCalendar's Find a race screen for the United States — photo tiles for The Eight Majors, Worth the flight and Big city halves across the top, the featured Boston Marathon at sunset over the Charles with its satellite view in the corner, and the races opening for entry this week beneath it" width="760" height="1652">
-  </div></div></div>
+<!-- ================= BEAT 2: OPENING THIS WEEK (the six cards and the count are refreshed nightly by Tools/website/build_catalogue.py) ================= -->
+<section class="dweek"><div class="wrap">
+  <div class="dhead">
+    <div><span class="k">United States · updated every night</span><h2>Opening <span class="g">this week.</span></h2></div>
+    <a class="all" href="/opening-this-week/">See all <!-- OPENING-N:START -->53<!-- OPENING-N:END --> opening this week ›</a>
+  </div>
+  <div class="dgrid"><!-- OPENING-BAND:START --><a class="tk" href="/race/fairlife-lilac-run-5k-10k-presented-by-fleet-feet/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31e1a766-fc1b-40a4-8190-1d01d065267f.jpg" alt="" loading="lazy"></span><span><b class="g">Opens today</b><i>Lilac Run</i><u>Rochester, NY</u></span></a><a class="tk" href="/race/bayshore-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ec8dd9dd-7d87-421c-8265-75919febd998.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bayshore Marathon</i><u>Traverse City, MI</u></span></a><a class="tk" href="/race/bobcat-trail-races/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7cda207-7437-40b9-a753-87562b99f42d.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Bobcat Trail Races</i><u>Colorado Springs, CO</u></span></a><a class="tk" href="/race/la-crosse-marathon/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/62d9bade-08d4-4f08-8083-b101bb0b4bca.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>La Crosse Marathon</i><u>La Crosse, WI</u></span></a><a class="tk" href="/race/life-time-leadville-trail-100-run-presented-by-la-sportiva/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d81a6b7-5e5e-42e2-b75e-0a45ced0a48a.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Leadville Trail 100</i><u>Leadville, CO</u></span></a><a class="tk" href="/race/summits-trail-runs/"><span class="sq"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9e8a8e8-c4a1-4647-b032-cdb7b47bddb1.jpg" alt="" loading="lazy"></span><span><b class="g">Opens tomorrow</b><i>Summits Trail Runs</i><u>Granby, CO</u></span></a><!-- OPENING-BAND:END --></div>
+  <p class="countries"><!-- CATALOGUE-STAT:START --><b>14,678 upcoming races in 128 countries</b><!-- CATALOGUE-STAT:END -->. Browse the calendar: <a href="/races/us/">United States</a> <span class="sep">·</span> <a href="/races/uk/">United Kingdom</a> <span class="sep">·</span> <a href="/races/au/">Australia</a> <span class="sep">·</span> <a href="/races/za/">South Africa</a> <span class="sep">·</span> <a href="/races/ca/">Canada</a> <span class="sep">·</span> <a href="/races/ie/">Ireland</a> <span class="sep">·</span> <a href="/races/nz/">New Zealand</a> <span class="sep">·</span> <a href="/races/">Every country →</a></p>
 </div></section>
 
-<!-- ================= THE RACE CALENDAR (owner decision 2026-10-13: the whole calendar is on this site; the stat line and the
-     counts between the markers are refreshed by Tools/website/build_catalogue.py, the rest is hand-written) ================= -->
-<section class="calband"><div class="wrap calin">
-  <div class="caltext">
-    <span class="k">The race calendar</span>
-    <h2>Every race is <span class="g">here.</span></h2>
-    <p><!-- CATALOGUE-STAT:START --><b>14,711 upcoming races in 127 countries</b><!-- CATALOGUE-STAT:END -->, seen from above.</p>
-    <p class="countries"><a href="/races/us/">United States</a> <span class="sep">·</span> <a href="/races/uk/">United Kingdom</a> <span class="sep">·</span> <a href="/races/au/">Australia</a> <span class="sep">·</span> <a href="/races/za/">South Africa</a> <span class="sep">·</span> <a href="/races/ca/">Canada</a> <span class="sep">·</span> <a href="/races/ie/">Ireland</a> <span class="sep">·</span> <a href="/races/nz/">New Zealand</a> <span class="sep">·</span> <a class="all" href="/races/">Every country →</a></p>
-    <p class="handback">Save a race in the app and <b>we'll tell you the morning entries open.</b></p>
-    <div class="cta">
-      <div class="lockup"><img class="icon" src="/assets/appicon.png" width="48" height="48" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/id6726998429"><img class="badge" src="/assets/appstore-badge-black.svg" width="143" height="48" alt="Download on the App Store"></a></div>
-      <span class="freeline">Free on iPhone · No account needed</span>
-    </div>
-  </div>
-  <div class="calcard" id="calcard" style="background-image:url(https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d67ce124-e380-4610-81d5-ea99fcced2a1.jpg)">
-    <span class="ek">Race calendar · Worldwide</span>
-    <h3>Running races around the world</h3>
-    <p class="cs">From the Majors to your own town's. Every date checked against the organiser.</p>
-    <form id="calsearch" action="/races/" method="get">
-      <input type="search" name="q" placeholder="Search 14,718 races…" autocomplete="off" aria-label="Search races">
-    </form>
-    <div class="pad"></div>
-    <span class="cap" id="calcap">Boston, MA · seen from above</span>
+<!-- ================= BEAT 3: HOW IT WORKS ================= -->
+<section class="dsteps"><div class="wrap">
+  <span class="k">How it works</span>
+  <h2>Find. Save. <span class="g">Hear.</span></h2>
+  <div class="three">
+    <div class="dstep"><div class="pic"><img src="/assets/find-search-v6.jpg" alt="RunCalendar's Find a race screen, with races shown on their satellite pictures" loading="lazy" width="760" height="1652"></div>
+      <div class="tx"><div class="n">Step 1</div><h3>Find your race</h3><p>Search the calendar by name, town or month. Every race is shown in its real setting, with its dates checked against the organiser’s own page.</p></div></div>
+    <div class="dstep"><div class="pic"><img src="/assets/season-v6.jpg" alt="RunCalendar's My races screen, with a saved season of races" loading="lazy" width="760" height="1652"></div>
+      <div class="tx"><div class="n">Step 2</div><h3>Save it</h3><p>One tap adds the race to your season. No account to create and no permissions to give.</p></div></div>
+    <div class="dstep"><div class="pic"><div class="dnote"><img src="/assets/appicon-64.png" alt="" width="40" height="40"><div><b>RunCalendar</b><span>Entries open today: the race you saved.</span></div><em>8:00 am</em></div></div>
+      <div class="tx"><div class="n">Step 3</div><h3>Hear the morning it opens</h3><p>Your phone tells you at 8 am on the day entries open, and again three days before they close. You enter on the organiser’s website.</p></div></div>
   </div>
 </div></section>
+
 <script>
 (function(){
-  var counts=/* CATALOGUE-COUNTS:START */{"us":"7,760","uk":"1,461","au":"838","za":"470","ca":"369","ie":"303","nz":"256","":"14,711"}/* CATALOGUE-COUNTS:END */;
-  var f=document.getElementById('calsearch'), i=f.querySelector('input');
-  if(counts['']) i.placeholder='Search '+counts['']+' races…';
-  f.addEventListener('submit',function(e){ e.preventDefault(); var q=i.value.trim(); location.href='/races/'+(q?'?q='+encodeURIComponent(q):''); });
-  // the card wears a different race's satellite frame on each visit — the quiet proof that this is a world calendar (owner, 13 Oct 2026)
-  var F=[['d67ce124-e380-4610-81d5-ea99fcced2a1','Boston, MA · seen from above'],['cba2c8c9-18db-4bac-a4ed-dd178480a2c2','London · seen from above'],['5193c858-c238-4f16-97cb-58d613fde3fb','Sydney, NSW · seen from above'],['38df29c8-b61d-4a8b-b33d-2c55c988d93b','Tokyo · seen from above'],['7e880e36-ea48-48b0-890e-f2448cf46cfa','Berlin · seen from above'],['0e3eb92b-8af6-4f3d-bc7a-0d2e31b6f87c','Durban, KwaZulu-Natal · seen from above']];
-  var pick=F[Math.floor(Math.random()*F.length)], card=document.getElementById('calcard');
-  card.style.backgroundImage='url(https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/'+pick[0]+'.jpg)';
-  document.getElementById('calcap').textContent=pick[1];
+  // The door's search: type a race, see when entries open (the same public catalogue the app reads).
+  var REST='https://rteqvslwxgsgvccrgtzg.supabase.co/rest/v1';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw';
+  var H={'Authorization':'Bearer '+ANON,'apikey':ANON}, SAT='https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/';
+  var f=document.getElementById('dsearch'), q=document.getElementById('dq'), out=document.getElementById('dans'), timer=null, seq=0;
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function fmt(s,yr){ var d=new Date(s+'T00:00:00Z'); return DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+(yr?' '+d.getUTCFullYear():''); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function place(e){ var iso=(e.country||{}).iso_code, c=e.city_name||'';
+    var r=(iso==='US'||iso==='AU'||iso==='CA')&&e.state_code ? e.state_code.split('-').pop() : (e.state_name&&e.state_name.toLowerCase()!==c.toLowerCase()?e.state_name:'');
+    var p=c&&r?c+', '+r:(c||r); if(iso!=='US'&&(e.country||{}).name) p+=(p?' · ':'')+e.country.name; return p; }
+  function when(e){ if(e.next_date_confirmed===false){ var d=new Date(e.next_event_date+'T00:00:00Z'); return MON[d.getUTCMonth()]+' '+d.getUTCFullYear(); } return fmt(e.next_event_date,true); }
+  function status(e){ var ed=(e.event_editions||[])[0]||{}, t=today();
+    if(ed.sold_out||ed.registration_state==='sold_out') return ['Sold out','n'];
+    if(ed.registration_opens&&ed.registration_opens>=t&&(!ed.registration_state||ed.registration_state==='not_yet_open')) return [ed.registration_opens===t?'Opens today':'Opens '+fmt(ed.registration_opens),''];
+    if(ed.registration_state==='open') return ['Open now',''];
+    if(ed.registration_state==='closed') return ['Closed','n'];
+    if(ed.registration_state==='not_yet_open') return ['Not announced yet','n'];
+    return null; }
+  function render(rows,text){
+    if(!rows.length){ out.innerHTML='<div class="none">No race found under that name. Try the town.</div>'; out.style.display='block'; return; }
+    out.innerHTML=rows.map(function(e){ var st=status(e);
+      return '<a href="/race/'+e.slug+'/"><span class="sq"><img src="'+SAT+e.id+'.jpg" alt="" onerror="this.remove()"></span><span><b>'+esc(e.display_name||e.name)+'</b><i>'+esc([when(e),place(e)].filter(Boolean).join(' · '))+'</i></span>'+(st?'<span class="st '+st[1]+'">'+st[0]+'</span>':'<span></span>')+'</a>'; }).join('')
+      +'<a class="all" href="/races/?q='+encodeURIComponent(text)+'">See every match ›</a>';
+    out.style.display='block';
+  }
+  function search(){
+    var text=q.value.trim(), words=text.replace(/[,()*%\\"]/g,' ').split(/\s+/).filter(function(w){return w.length>1;}).slice(0,5);
+    if(text.length<3||!words.length){ out.style.display='none'; return; }
+    var mine=++seq, t=today();
+    var and=words.map(function(w){ w=encodeURIComponent(w); return 'or(display_name.ilike.*'+w+'*,name.ilike.*'+w+'*,city_name.ilike.*'+w+'*)'; }).join(',');
+    var url=REST+'/events?select=id,slug,name,display_name,city_name,state_code,state_name,next_event_date,next_date_confirmed,tier,country:countries!country_id(name,iso_code),'
+      +'event_editions(event_date,registration_opens,registration_closes,registration_state,sold_out)'
+      +'&status=eq.published&or=(tier.eq.core,tier.eq.local,tier.is.null)&next_event_date=gte.'+t+'&and=('+and+')'
+      +'&event_editions.event_date=gte.'+t+'&event_editions.order=event_date&event_editions.limit=1&order=tier.asc.nullslast,next_event_date&limit=60';
+    fetch(url,{headers:H}).then(function(r){return r.json();}).then(function(j){ if(mine!==seq) return;
+      var res=words.map(function(w){ return new RegExp('(^|[^a-z0-9])'+w.toLowerCase().replace(/[^a-z0-9]/g,'.')); });
+      var score=function(e){ var hay=((e.display_name||'')+' '+e.name+' '+(e.city_name||'')).toLowerCase(); return res.filter(function(re){return re.test(hay);}).length; };
+      var tier=function(e){ return e.tier==='core'?0:e.tier==='local'?1:2; };
+      var rows=(Array.isArray(j)?j:[]).map(function(e){ return [score(e),e]; })
+        .sort(function(a,b){ return b[0]-a[0] || tier(a[1])-tier(b[1]) || (a[1].next_event_date<b[1].next_event_date?-1:1); }).slice(0,5).map(function(x){return x[1];});
+      render(rows,text); }).catch(function(){ if(mine===seq) out.style.display='none'; });
+  }
+  q.addEventListener('input',function(){ stopTyping(); clearTimeout(timer); timer=setTimeout(search,300); });
+  q.addEventListener('focus',function(){ stopTyping(); if(out.innerHTML&&q.value.trim().length>=3) out.style.display='block'; });
+  document.addEventListener('click',function(e){ if(!f.contains(e.target)) out.style.display='none'; });
+  f.addEventListener('submit',function(e){ e.preventDefault(); var v=q.value.trim(); location.href='/races/'+(v?'?q='+encodeURIComponent(v):''); });
+  // The placeholder types real race names until the runner touches the box: the page's one decorative movement.
+  var names=['Chicago Half Marathon','London Marathon','Leadville Trail 100','Sydney Marathon','Peachtree Road Race','Queenstown Marathon'], ni=0, ci=0, dir=1, typing=null;
+  function stopTyping(){ if(typing){ clearTimeout(typing); typing=null; q.placeholder='Search for your race…'; } }
+  function tick(){ var n=names[ni]; ci+=dir; q.placeholder=ci? n.slice(0,ci)+'…' : 'Search for your race…';
+    var wait=70; if(dir>0&&ci===n.length){ dir=-1; wait=1700; } else if(dir<0&&ci===0){ dir=1; ni=(ni+1)%names.length; wait=500; } else if(dir<0) wait=28;
+    typing=setTimeout(tick,wait); }
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) typing=setTimeout(tick,1400);
 })();
 </script>
 
@@ -348,85 +463,22 @@
 </section>
 <!-- COLLECTIONS:END -->
 
-<!-- ================= JOURNEY ================= -->
-<section class="journey wrap">
-  <h2 class="sech">Your whole running season,<br>in <span class="g">one</span> app</h2>
-  <p class="secsub">Four moments. One journey.</p>
+<!-- ================= BEAT 6: FOR ORGANISERS ================= -->
+<section class="dorg"><div class="wrap"><div class="in">
+  <div><span class="k">Run an event?</span><h2>Your runners, told the morning entries open.</h2><p>One free link for your website while registration is closed. Keep your dates, entry window and course up to date at the source.</p></div>
+  <div class="btns"><a class="p" href="/entry-alerts/">Get your link ›</a><a class="s" href="/claim/">Update your event ›</a></div>
+</div></div></section>
 
-  <div class="jrow">
-    <div class="jtext">
-      <div class="jnum">01 · Race calendar</div>
-      <h3>Find the race worth circling</h3>
-      <p>Marathons, half marathons, 10Ks, 5Ks, trail races and ultras near you — every race in your country, shown from above. Honest dates. Real distances. The course before you commit. Travelling? <b>Switch to any of 126 countries.</b></p>
-    </div>
-    <div class="jphone"><div class="phone"><div class="screen">
-      <img src="/assets/find-search-v6.jpg" alt="Searching the United States calendar in RunCalendar for Big Sur — the Big Sur Marathon from above, with its Bixby Bridge guide photo, distances and an Add button" width="760" height="1652">
-    </div></div></div>
+<!-- ================= BEAT 7: THE CLOSE ================= -->
+<section class="dclose wrap" id="download">
+  <h2>Never miss <span class="g">entry day.</span></h2>
+  <div class="dget">
+    <img class="icon" src="/assets/appicon.png" width="84" height="84" alt="RunCalendar app icon">
+    <a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-home"><img class="badge" src="/assets/appstore-badge-black.svg" width="251" height="84" alt="Download on the App Store"></a>
   </div>
-
-  <div class="jrow flip">
-    <div class="jtext">
-      <div class="jnum">02 · Race season planner</div>
-      <h3>Pick one gold peak</h3>
-      <p>Plan your race season around one goal race. That race gets the gold; the rest find their place around it: a lead-up, a wildcard, a dream. <b>Your season has a shape.</b> And a sticker to tell your friends you're in.</p>
-    </div>
-    <div class="jphone"><div class="phone"><div class="screen">
-      <img src="/assets/season-v6.jpg" alt="A RunCalendar season that spans the world — Twin Cities, Melbourne and the Great South Run as lead-ups, each on its own satellite square, the gold Queenstown Marathon peak with its goal time, then Honolulu and London as wildcards" width="760" height="1652">
-    </div></div></div>
-  </div>
-
-  <div class="jrow">
-    <div class="jtext">
-      <div class="jnum">03 · Training plan</div>
-      <h3>A plan that knows your races</h3>
-      <p>A 5K, 10K, half marathon or marathon training plan, built to your goal race, your week, your pace. Lead-up races become the hard sessions. <b>Free, all the way to race day.</b> No permissions needed.</p>
-    </div>
-    <div class="jphone"><div class="phone"><div class="screen">
-      <img src="/assets/plan-v6.jpg" alt="A RunCalendar training plan — the road to Queenstown, week 12 of 20: the journey chart, milestones passed, kilometres banked, and today's session, an easy 8k with strides, ready to mark as done" width="760" height="1652">
-    </div></div></div>
-  </div>
-
-  <div class="jrow flip">
-    <div class="jtext">
-      <div class="jnum">04 · Race log &amp; personal bests</div>
-      <h3>Remember every finish line</h3>
-      <p>Log every race result. Your time. Your words while they're still true. One great photo. Personal bests up top, a pace calculator that starts from them. A season of start lines becomes <b>the story of your running.</b></p>
-    </div>
-    <div class="jphone"><div class="phone"><div class="screen">
-      <img src="/assets/memory-v6.jpg" alt="A race memory in RunCalendar — the runner's own lakeside photo above the Queenstown Half Marathon's finish time of 1:59:33, pace and a note" width="760" height="1652">
-    </div></div></div>
-  </div>
-</section>
-
-<!-- ================= PROMISES ================= -->
-<section class="promises"><div class="wrap">
-  <h2 class="sech">Built <span class="g">for runners</span></h2>
-  <div class="pgrid three">
-    <div class="pitem"><span class="tk">✓</span><span class="tx"><b>Find it. Save it. Done.</b> <!-- CATALOGUE-ROUND:START -->14,700+<!-- CATALOGUE-ROUND:END --> races. See one you want to run? Save it to your season. When entries open, we’ll let you know.</span></div>
-    <div class="pitem"><span class="tk">✓</span><span class="tx"><b>Just open and explore.</b> No account to create. No permissions to give. Open RunCalendar and start looking.</span></div>
-    <div class="pitem"><span class="tk">✓</span><span class="tx"><b>Dates you can trust.</b> Confirmed dates show the exact day. Provisional dates show the month. If we don’t know, we don’t guess.</span></div>
-  </div>
-</div></section>
-
-<!-- ================= CLOSER ================= -->
-<section class="closer wrap" id="download">
-  <h2 class="mega2">RUN. RACE. RECORD. REMEMBER.<br><span class="goal">MY GOAL.</span></h2>
-  <div class="ctarow stack" style="margin-top:28px;">
-    <div class="lockup">
-      <img class="icon" src="/assets/appicon.png" width="56" height="56" alt="RunCalendar app icon">
-      <a href="https://apps.apple.com/app/id6726998429"><img class="badge" src="/assets/appstore-badge-black.svg" width="168" height="56" alt="Download on the App Store"></a>
-    </div>
-    <span class="freeline">Free on iPhone · No account needed</span>
-  </div>
+  <span class="freeline" style="display:block; font-size:14px; font-weight:600; color:var(--muted); margin-top:14px;">Free on iPhone · No account needed</span>
   <p class="priceline">The full training plan is free.</p>
 </section>
-
-<div class="wrap">
-  <div class="org">
-    <div class="t"><h4>Run an event?</h4><p>Keep your listing up to date: your dates, your entry window, your course.</p></div>
-    <a class="orgbtn" href="/claim/">Update your event ›</a>
-  </div>
-</div>
 
 <footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
