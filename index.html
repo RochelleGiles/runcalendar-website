@@ -211,16 +211,23 @@
   @media (max-width:720px){
     .navlinks a:not(.navcta){display:none;}
   }
-  /* HEADER D (owner, 30 Nov 2026; Design/website_header_and_why_options_mock.html): the name with the promise under it,
-     a green button that says "free". CSS only, so every page, the 20,000 generated ones included, wears it at once. */
+  /* HEADER D, the lockup (owner, 30 Nov 2026; Design/website_header_and_why_options_mock.html). ONE HEIGHT for the
+     icon, the name block and the button (44px; 36 on phones). The R's top sits on the icon's top edge and the promise's
+     baseline on its bottom edge; both lines are the same width. Measured from Schibsted Grotesk itself (ascent .98,
+     descent .26, cap height .703 em): line-height .686 puts a line's cap-top on its box top, so
+     0.703 x 31.2 + 9 + 0.703 x 18.5 = 44. CSS only (the promise and "Free on iPhone" are ::after content), so every
+     page wears it without a rebuild. */
   nav .navin{height:84px;}
-  nav .brand{display:grid; grid-template-columns:auto auto; column-gap:13px; align-items:center; justify-content:start; font-size:24px; letter-spacing:-0.03em; line-height:1.05; white-space:nowrap;}
-  nav .brand .mark{width:44px; height:44px; border-radius:12px; grid-row:1 / span 2;}
-  nav .brand::after{content:"Never miss entry day"; grid-column:2; font-size:12px; font-weight:700; letter-spacing:.01em; line-height:1.2; color:var(--greenDeep); margin-top:3px;}
-  nav .navcta{background:var(--green); border-radius:14px; padding:9px 20px 10px; font-size:15.5px; font-weight:800; line-height:1.2; text-align:center;}
+  nav .brand{display:block; position:relative; height:44px; padding-left:57px; font-size:31.2px; line-height:.686; letter-spacing:-0.03em; white-space:nowrap;}
+  nav .brand .mark{position:absolute; left:0; top:0; width:44px; height:44px; border-radius:12px;}
+  nav .brand::after{content:"Never miss entry day"; display:block; font-size:18.5px; line-height:.686; font-weight:600; letter-spacing:.022em; color:var(--greenDeep); margin-top:9.6px;}
+  nav .navcta{display:flex; flex-direction:column; justify-content:center; height:44px; background:var(--green); border-radius:12px; padding:0 18px; font-size:15px; font-weight:800; line-height:1.15; text-align:center;}
   nav .navcta::after{content:"Free on iPhone"; display:block; font-size:11px; font-weight:600; opacity:.9; margin-top:1px;}
   nav .navcta:hover{background:var(--greenDeep);}
-  @media(max-width:720px){ nav .navin{height:72px;} nav .brand{font-size:21px; column-gap:11px;} nav .brand .mark{width:40px; height:40px; border-radius:11px;} nav .navcta{padding:8px 14px 9px; font-size:14px;} }
+  @media(max-width:1120px){ .navlinks{gap:16px; font-size:13.5px;} .navlinks a[href="/about/"],.navlinks a[href="/contact/"],.navlinks a[href="/add-event/"]{display:none;} }
+  nav .navlinks a[href="/contact/"]{display:none;}   /* Contact lives in the footer: the bigger name needs the room */
+  @media(max-width:880px){ nav .navlinks a:not(.navcta){display:none;} }
+  @media(max-width:720px){ nav .navin{height:64px;} nav .brand{height:34px; padding-left:44px; font-size:24.1px;} nav .brand .mark{width:34px; height:34px; border-radius:9px;} nav .brand::after{font-size:14.3px; margin-top:7.4px;} nav .navcta{height:34px; border-radius:9px; padding:0 11px; font-size:13px;} nav .navcta::after{font-size:10px; margin-top:0;} }
 </style>
 </head>
 <body>
