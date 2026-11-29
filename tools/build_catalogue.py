@@ -42,9 +42,9 @@ CODE_COUNTRIES = {"US", "AU", "CA"}
 # Country slugs: the download markets keep their short, familiar slugs; everything else is the ISO code lowercased
 CC_SLUG = {"GB": "uk"}
 # Owner-chosen hero places per country (event slug); a country not listed leads with its first core race
-HERO = {"US": "130th-boston-marathon", "GB": "london-marathon", "AU": "sydney-marathon", "ZA": "cape-town-marathon",
-        "CA": "2026-bmo-vancouver-marathon-international", "IE": "dublin-marathon", "NZ": "queenstown-marathon",
-        "FR": "paris-marathon", "DE": "bmw-berlin-marathon", "JP": "tokyo-marathon", "ES": "valencia-marathon", "IT": "run-rome-the-marathon", "IN": "tata-mumbai-marathon"}
+HERO = {"US": "130th-boston-marathon", "GB": "tcs-london-marathon-2026", "AU": "tcs-sydney-marathon", "ZA": "cape-town-marathon",
+        "CA": "2026-bmo-vancouver-marathon-international", "IE": "dublin-marathon", "NZ": "new-zealand-sotheby-s-international-realty-queenstown-marathon",
+        "FR": "paris-marathon", "DE": "bmw-berlin-marathon", "JP": "tokyo-marathon-2026", "ES": "valencia-marathon", "IT": "run-rome-the-marathon", "IN": "mumbai-marathon"}
 MAIN_MARKETS = ["US", "GB", "AU", "ZA", "CA", "IE", "NZ"]
 # countries whose name takes "the" in a sentence ("races in the United States")
 THE = {"US", "GB", "NL", "PH", "AE", "CZ", "DO", "BS", "MV", "GM", "CD", "CF", "KM", "SC", "MH", "SB", "VG", "VI", "KY", "TC", "FO", "IM"}
@@ -826,6 +826,30 @@ def home_cards(listed, manifest):
     band = "".join(card(*p) for p in picks[:6])
     return strip, band, len(opens)
 
+# The wall's races, in order: the ones a runner anywhere recognises from the air. A slug that rolls with its edition
+# simply drops out until it is corrected here (the fill below keeps the wall full).
+WALL = ["130th-boston-marathon", "tcs-london-marathon-2026", "tcs-sydney-marathon", "tokyo-marathon-2026", "bmw-berlin-marathon",
+        "tcs-new-york-city-marathon", "cape-town-marathon", "paris-marathon", "new-zealand-sotheby-s-international-realty-queenstown-marathon",
+        "big-sur-international-marathon", "bank-of-america-chicago-marathon", "comrades-marathon"]
+def home_wall(by_country, manifest):
+    # the satellite wall (owner, 30 Nov 2026): the owner-chosen hero race of each country, whole frames at their own
+    # 16:10 so Apple's mark is never cropped; the row twice for a seamless drift.
+    by_slug = {x["slug"]: x for evs in by_country.values() for x in evs}
+    picks = [by_slug[sl] for sl in WALL if sl in by_slug and frame(manifest, by_slug[sl])]
+    if len(picks) < 6:      # a hero slug rolled with its edition: fill from the core races that have a frame
+        seen = {e["id"] for e in picks}
+        for code in MAIN_MARKETS:
+            for x in by_country.get(code, []):
+                if len(picks) >= 10: break
+                if x.get("tier") == "core" and x["id"] not in seen and frame(manifest, x): picks.append(x); seen.add(x["id"])
+    def tile(e, extra=""):
+        where = place_short(e) if iso(e) in CODE_COUNTRIES else ((e.get("city_name") or "") + (", " if e.get("city_name") else "") + ((e.get("country") or {}).get("name") or ""))
+        return (f'<a class="swt" href="/race/{e["slug"]}/"{extra}><img src="{esc(frame(manifest, e))}" alt="{esc(where)}, seen from above" loading="lazy" width="1280" height="800">'
+                f'<span><b>{esc(ename(e))}</b><i>{esc(where)}</i></span></a>')
+    if not picks: return ""
+    first = "".join(tile(e) for e in picks); again = "".join(tile(e, ' tabindex="-1"') for e in picks)
+    return f'<div class="run">{first}<span class="again" aria-hidden="true">{again}</span></div>'
+
 # ---------------------------------------------------------------- main
 def main():
     os.makedirs(ROOT, exist_ok=True)
@@ -1010,8 +1034,10 @@ def main():
                 h2 = re.sub(r"(<!-- OPENING-STRIP:START -->).*?(<!-- OPENING-STRIP:END -->)", lambda m: m.group(1) + strip + m.group(2), h2, flags=re.S)
                 h2 = re.sub(r"(<!-- OPENING-BAND:START -->).*?(<!-- OPENING-BAND:END -->)", lambda m: m.group(1) + band + m.group(2), h2, flags=re.S)
                 h2 = re.sub(r"(<!-- OPENING-N:START -->).*?(<!-- OPENING-N:END -->)", lambda m: m.group(1) + str(n_open) + m.group(2), h2, flags=re.S)
+            wall = home_wall(by_country, manifest)
+            if wall: h2 = re.sub(r"(<!-- SAT-WALL:START -->).*?(<!-- SAT-WALL:END -->)", lambda m: m.group(1) + wall + m.group(2), h2, flags=re.S)
             if h2 != h:
-                open(home, "w", encoding="utf-8").write(h2); print("home page: counts and this week's openings refreshed", file=sys.stderr)
+                open(home, "w", encoding="utf-8").write(h2); print("home page: counts, this week's openings and the satellite wall refreshed", file=sys.stderr)
         except FileNotFoundError:
             pass
     print(f"wrote {len(written)} pages into {ROOT}", file=sys.stderr)
