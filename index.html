@@ -300,9 +300,11 @@
   nav .navcta{display:flex; flex-direction:column; justify-content:center; height:44px; background:var(--green); border-radius:12px; padding:0 18px; font-size:15px; font-weight:800; line-height:1.15; text-align:center;}
   nav .navcta::after{content:"Free on iPhone"; display:block; font-size:11px; font-weight:600; opacity:.9; margin-top:1px;}
   nav .navcta:hover{background:var(--greenDeep);}
-  @media(max-width:1120px){ .navlinks{gap:16px; font-size:13.5px;} .navlinks a[href="/about/"],.navlinks a[href="/contact/"],.navlinks a[href="/add-event/"]{display:none;} }
+  nav .navlinks{gap:19px;}
+  nav .navlinks a[href="/about/"]{display:none;}   /* About lives in the footer (owner, 30 Nov): Entry alerts took its place in the menu */
+  @media(max-width:1120px){ .navlinks{gap:16px; font-size:13.5px;} .navlinks a[href="/add-event/"]{display:none;} }
   nav .navlinks a[href="/contact/"]{display:none;}   /* Contact lives in the footer: the bigger name needs the room */
-  @media(max-width:880px){ nav .navlinks a:not(.navcta){display:none;} }
+  @media(max-width:980px){ nav .navlinks a:not(.navcta){display:none;} }
   @media(max-width:720px){ nav .navin{height:64px;} nav .brand{height:40px; padding:2.8px 0 0 50px; font-size:24.1px;} nav .brand .mark{width:40px; height:40px; border-radius:11px;} nav .brand::after{font-size:14.3px; margin-top:7.4px;} nav .navcta{height:34px; border-radius:9px; padding:0 10px; font-size:13px;} nav .navcta::after{font-size:10px; margin-top:0;} }
 </style>
 </head>
@@ -310,7 +312,7 @@
 
 <nav><div class="wrap navin">
   <a class="brand" href="/"><div class="mark"></div>RunCalendar</a>
-  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="#download">Get the app</a></div>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="#download">Get the app</a></div>
 </div></nav>
 
 <!-- ================= THE DOOR: the first screen (owner, 30 Nov 2026) ================= -->

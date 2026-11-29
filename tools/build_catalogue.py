@@ -361,7 +361,7 @@ def head(title, desc, canonical, lang="en", ld=None, og_image=None, noindex=Fals
 <body>
 <nav><div class="wrap navin">
   <a class="brand" href="/"><span class="mark"></span>RunCalendar</a>
-  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
 </div></nav>
 """
 
