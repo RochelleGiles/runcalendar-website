@@ -214,7 +214,7 @@
   /* ============ THE DOOR (owner, 30 Nov 2026; Design/website_home_door_mock.html): a white first screen that answers
      "when does my race open?", the icon and badge large and centred, and this week's real openings moving past ============ */
   .door{text-align:center; padding:60px 0 44px;}
-  .door .stats{font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--greenDeep);}
+  .door .stats{display:inline-block; font-size:13.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--greenDeep); background:var(--greenTint); padding:9px 20px; border-radius:999px; line-height:1.5;}
   .door h1{font-size:76px; font-weight:800; letter-spacing:-.04em; line-height:.98; margin-top:16px;}
   .door h1 .g{color:var(--green); display:block;}
   .door .lede{font-size:19px; line-height:1.6; color:var(--body); max-width:640px; margin:22px auto 0;}
@@ -282,7 +282,7 @@
   .dclose h2{font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1;} .dclose h2 .g{color:var(--green);}
   .dclose .priceline{font-size:15px; color:var(--secondary); margin-top:18px;}
   @media (max-width:960px){ .door h1{font-size:54px;} .dgrid{grid-template-columns:1fr 1fr;} .dsteps .three{grid-template-columns:1fr; max-width:520px; margin-left:auto; margin-right:auto;} .dhead h2,.dsteps h2{font-size:34px;} .dclose h2{font-size:46px;} }
-  @media (max-width:720px){ .door{padding:20px 0 22px;} .door h1{font-size:42px; margin-top:10px;} .door .lede{font-size:16px; line-height:1.45; margin-top:14px;} .dsearch{margin-top:18px;} .door .freeline{margin-top:10px;} .dsearch input{font-size:16px; padding:15px 16px 15px 48px; background-position:16px center;}
+  @media (max-width:720px){ .door{padding:20px 0 22px;} .door .stats{font-size:10.5px; letter-spacing:.04em; padding:8px 14px; border-radius:14px; line-height:1.6;} .door .stats .sep3{display:none;} .door .stats .chk{display:block; white-space:nowrap;} .door h1{font-size:42px; margin-top:10px;} .door .lede{font-size:16px; line-height:1.45; margin-top:14px;} .dsearch{margin-top:18px;} .door .freeline{margin-top:10px;} .dsearch input{font-size:16px; padding:15px 16px 15px 48px; background-position:16px center;}
     .dans a{grid-template-columns:44px 1fr;} .dans .sq{width:44px; height:44px;} .dans .st{grid-column:2; justify-self:start;}
     .dget{gap:12px; margin-top:20px;} .dget .icon{width:64px; height:64px; border-radius:16px;} .dget .badge{height:64px;}
     .dtick{padding:0 0 12px;} .dtick .lab{position:static; background:none; flex-direction:row; justify-content:space-between; align-items:center; padding:12px 20px 10px;} .dtick .lab .more{margin:0;} .dtick .run{padding-left:20px; margin-left:0;}
@@ -336,9 +336,9 @@
 
 <!-- ================= THE DOOR: the first screen (owner, 30 Nov 2026). Order below it, her call the same night: satellite band, collections, Opening this week, How it works, organisers, the close ================= -->
 <section class="door"><div class="wrap">
-  <div class="stats"><!-- CATALOGUE-ROUND:START -->14,600+<!-- CATALOGUE-ROUND:END --> races · <!-- CATALOGUE-NC:START -->127<!-- CATALOGUE-NC:END --> countries</div>
+  <div class="stats"><!-- CATALOGUE-ROUND:START -->14,600+<!-- CATALOGUE-ROUND:END --> races · <!-- CATALOGUE-NC:START -->127<!-- CATALOGUE-NC:END --> countries<span class="sep3"> · </span><span class="chk">every date checked with the organiser</span></div>
   <h1>Find your race.<span class="g">Hear the morning it opens.</span></h1>
-  <p class="lede">Never miss entry day for the race you want. Every date is checked against the organiser’s own page.</p>
+  <p class="lede">From your local 5K to the world’s great marathons. See where each one runs from above, save the one you want, and never miss entry day.</p>
   <form class="dsearch" id="dsearch" action="/races/" method="get" role="search">
     <input type="search" name="q" id="dq" placeholder="Search for your race…" autocomplete="off" aria-label="Search for a race to see when entries open">
     <div class="dans" id="dans"></div>
