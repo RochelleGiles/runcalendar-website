@@ -425,10 +425,11 @@ def row(e, token, manifest):
   <div class="acts"><a class="save" href="{STORE}{token}">Save</a></div>
 </li>'''
 
-def cta(token, line="Save any of these to your season in RunCalendar and hear the morning entries open. Free on iPhone, no account needed."):
-    return f'''<div class="tintcard dl">
-    <div style="flex:1;min-width:240px"><b style="color:var(--greenDeep)">{TAGLINE}</b><br>{line}</div>
-    <a class="btn" href="{STORE}{token}">Get RunCalendar</a>
+def cta(token, line="Save any of these in RunCalendar and your phone tells you the morning entries open."):
+    # the closing card (owner, 30 Nov 2026): the header's promise, the app icon and Apple's badge, as on the home page's close
+    return f'''<div class="tintcard closecard">
+    <div class="tx"><b>Never miss <span>entry day.</span></b><p>{line}</p></div>
+    <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="{STORE}{token}"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>'''
 
 FINE = ("Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. "
@@ -685,7 +686,7 @@ def race_page(e, manifest, siblings, cols_for_event):
 
   {about}
 
-  {cta(f"web-{cc}-race", f"Save {esc(name)} to your season and RunCalendar reminds you the morning entries open and before they close. Free on iPhone, no account needed.")}
+  {cta(f"web-{cc}-race", f"Save {esc(name)} in RunCalendar and your phone tells you the morning {'registration opens' if code in ('US', 'CA') else 'entries open'}, and again before {'it closes' if code in ('US', 'CA') else 'they close'}.")}
 
   {cols_html}
 
@@ -826,7 +827,7 @@ def opening_page(code, cname, cin, lang, listed, manifest, markets):
     {sec("Just opened", f"{races(len(opened))} · newest first", opened_html) if opened else ""}
     {sec("Closing this week", races(len(closes)), closes_html) if closes else ""}
     {sec("Sold out this week", races(len(sold)), sold_html) if sold else ""}
-    {cta(token, f"Save any of these to your season in RunCalendar and hear the morning {noun} open{v}, and before {'it' if reg else 'they'} close{v}. Free on iPhone, no account needed.")}
+    {cta(token, f"Save any of these in RunCalendar and your phone tells you the morning {noun} open{v}, and again before {'it' if reg else 'they'} close{v}.")}
     <p class="fine">Opening dates are the organisers’ own. “Just opened” and “Sold out” are what RunCalendar saw change on the organiser’s page or entry platform in the last seven days. This page is rebuilt every night. Last updated {TODAY.strftime("%-d %B %Y")}.</p>
   </div>
 </div>

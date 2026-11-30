@@ -100,6 +100,16 @@ FOOT = """<footer><div class="wrap fin">
 """
 
 CSS_COLLECTION = """
+.closecard{display:flex;align-items:center;justify-content:space-between;gap:24px 32px;flex-wrap:wrap;padding:26px 30px;border:1px solid #BFE4D6}
+.closecard .tx{flex:1;min-width:250px}
+.closecard .tx b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}.closecard .tx b span{color:var(--green)}
+.closecard .tx p{font-size:15.5px!important;line-height:1.6;color:var(--greenDeep);font-weight:600;margin-top:8px!important}
+.closecard .get{text-align:center}
+.closecard .lock{display:flex;gap:10px;align-items:center;justify-content:center}
+.closecard .lock img{display:block;height:52px;width:auto}.closecard .lock > img{width:52px;border-radius:12px}
+.closecard small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:8px}
+@media(max-width:720px){.closecard{padding:22px 20px}.closecard .tx b{font-size:23px}.closecard .get{width:100%}}
+.tintcard.closecard{background:var(--greenTint);border-radius:16px;margin-top:30px}
 .crumbs{font-size:13px;font-weight:600;color:var(--muted);padding-top:22px;max-width:760px;margin:0 auto}
 .crumbs a{color:var(--secondary);text-decoration:none}.crumbs span{margin:0 6px;color:var(--hairline)}
 .pagehead{padding-top:22px}
@@ -198,10 +208,7 @@ def collection_page(c, evs, siblings, all_by_slug):
   <h2>More collections{(" in " + esc(cin)) if iso else ""}</h2>
   <div class="more">{more}</div>
 
-  <div class="tintcard dl">
-    <div style="flex:1;min-width:240px"><b style="color:var(--greenDeep)">{TAGLINE}</b><br>Save any of these to your season in RunCalendar and hear the morning entries open. Free on the App Store.</div>
-    <a class="btn" href="{STORE}{token}">Get RunCalendar</a>
-  </div>
+  {closing_card(f"{token}", "Save any of these to your season in RunCalendar and hear the morning entries open.")}
 
   <p class="fine">A confirmed date shows its day; a provisional one shows only its month, because we won't claim a day we don't have. This list is edited by RunCalendar and updated as the calendar moves. Last updated {TODAY.strftime("%-d %B %Y")}.</p>
 </div>
@@ -286,10 +293,7 @@ def hub(cols, counts):
 <div class="content wide">
   <h2 style="margin-top:8px">Everywhere</h2>{tile_grid(globals_, counts)}
   {sections}
-  <div class="tintcard dl">
-    <div style="flex:1;min-width:240px"><b style="color:var(--greenDeep)">{TAGLINE}</b><br>Every list here lives in the app, with the dates, the entry openings and a reminder the morning they open. Free on the App Store.</div>
-    <a class="btn" href="{STORE}web-collections">Get RunCalendar</a>
-  </div>
+  {closing_card(f"web-collections", "Every list here lives in the app, with the dates, the entry openings and a reminder the morning they open.")}
 </div>
 """ + FOOT
     write("/collections/", body)
@@ -312,10 +316,7 @@ def country_hub(iso, cols, counts):
 <div class="content wide">
   <h2 style="margin-top:8px">{esc(cname)}</h2><div class="hubgrid">{"".join(home_tile(c, counts[c["id"]]) for c in own)}</div>
   <h2>Everywhere</h2>{tile_grid(globals_, counts)}
-  <div class="tintcard dl">
-    <div style="flex:1;min-width:240px"><b style="color:var(--greenDeep)">{TAGLINE}</b><br>Every list here lives in the app, with the dates, the entry openings and a reminder the morning they open. Free on the App Store.</div>
-    <a class="btn" href="{STORE}web-{cc}">Get RunCalendar</a>
-  </div>
+  {closing_card(f"web-{cc}", "Every list here lives in the app, with the dates, the entry openings and a reminder the morning they open.")}
 </div>
 """ + FOOT
     write(f"/collections/{cc}/", body)
@@ -349,6 +350,13 @@ def tile_grid(globals_, counts):
     lead = next((c for c in globals_ if c["slug"] == "world-marathon-majors"), globals_[0] if globals_ else None)
     rest = [c for c in globals_ if c is not lead]
     return '<div class="cgrid">' + (home_tile(lead, counts[lead["id"]], " big") if lead else "") + "".join(home_tile(c, counts[c["id"]]) for c in rest) + '</div>'
+
+def closing_card(token, line):
+    # the same closing card as the catalogue's (owner, 30 Nov 2026)
+    return f'''<div class="tintcard closecard">
+    <div class="tx"><b>Never miss <span>entry day.</span></b><p>{line}</p></div>
+    <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="{STORE}{token}"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
+  </div>'''
 
 def home_tile(c, n, cls=""):
     # the app's tile: the title set on the photograph (owner, 30 Nov 2026; Design/website_home_sections_and_email_mock.html)
