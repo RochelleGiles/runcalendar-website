@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/45ee0129-c75f-4f35-b43b-d9082813a423.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Orange Velodrome Trail", "sport": "Running", "url": "https://runcalendar.com/race/orange-velodrome-trail/", "startDate": "2027-11-21", "endDate": "2027-11-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Trail circuit around Marseille's Orange Vélodrome stadium", "location": {"@type": "Place", "name": "Marseille, Bouches-du-Rhône", "address": {"@type": "PostalAddress", "addressLocality": "Marseille", "addressRegion": "Bouches-du-Rhône", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.2961, "longitude": 5.3697}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/45ee0129-c75f-4f35-b43b-d9082813a423.jpg", "organizer": {"@type": "Organization", "name": "Orange Velodrome Trail", "url": "https://www.orangevelodrometrail.com/pages"}}</script>
 </head>
 <body>
@@ -61,7 +61,7 @@
   <div class="label">More races in Bouches-du-Rhône <a class="r" href="/races/fr/bouches-du-rhone/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/trail-nocturne-de-noel/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/adf79504-3565-4155-a8aa-5300ae1f28b6.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-nocturne-de-noel/">Trail Nocturne De Noel</a></h3><div class="meta"><b>November 2027</b> · Gémenos, Bouches-du-Rhône · Trail 16 km · Trail 7 km</div><p class="hook">7k course climbs ~400m in a nighttime forest trail</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-nocturne-de-noel/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -120,6 +120,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -127,4 +132,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

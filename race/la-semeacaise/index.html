@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c0dda6c7-2365-4a26-b03f-7f984e59e34e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "La Semeacaise", "sport": "Running", "url": "https://runcalendar.com/race/la-semeacaise/", "startDate": "2027-09-21", "endDate": "2027-09-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "La Séméacaise is a running event in Séméac featuring a 10km timed race and an 8km untimed walk, along with children's races for ages 6-8 and 9-10. The event offers an enjoyable atmosphere for particip", "location": {"@type": "Place", "name": "Séméac, Hautes-Pyrénées", "address": {"@type": "PostalAddress", "addressLocality": "Séméac", "addressRegion": "Hautes-Pyrénées", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.228565, "longitude": 0.103193}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c0dda6c7-2365-4a26-b03f-7f984e59e34e.jpg", "organizer": {"@type": "Organization", "name": "La Semeacaise", "url": "https://pyreneeschrono.fr/evenement/la-semeacaise/"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Hautes-Pyrénées <a class="r" href="/races/fr/hautes-pyrenees/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/la-foulee-du-madiran/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b582cc19-e664-48be-8ee5-e030174392ac.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/la-foulee-du-madiran/">La Foulee Du Madiran</a></h3><div class="meta"><b>October 2027</b> · Madiran, Hautes-Pyrénées · 20 km · 15 km · 14 km · 9 km</div><p class="hook">Finishers get Madiran wine after running the vineyards</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/la-foulee-du-madiran/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/la-tarb-elles/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9c09d25c-1c3c-4ce6-a495-bb2d81a1e3db.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/la-tarb-elles/">La Tarb Elles</a></h3><div class="meta"><b>October 2027</b> · Tarbes, Hautes-Pyrénées · Trail 6 km</div><p class="hook">Women-only trail race with an evening start</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/la-tarb-elles/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/la-meridienne/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d13ebcfb-07d7-45b9-a6cb-253fe75009a6.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/la-meridienne/">La Meridienne</a></h3><div class="meta"><b>November 2027</b> · Tarbes, Hautes-Pyrénées · 10 km · Walking 10 km</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/la-meridienne/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

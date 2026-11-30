@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4f1bf0e3-37bc-4af8-9888-682b7fa11457.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Uasin Gishu", "url": "https://runcalendar.com/races/ke/uasin-gishu/"}</script>
 </head>
 <body>
@@ -49,7 +49,7 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/eldoret-city-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4f1bf0e3-37bc-4af8-9888-682b7fa11457.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/eldoret-city-marathon/">Eldoret City Marathon</a></h3><div class="meta"><b>April 2027</b> · Eldoret, Uasin Gishu · Marathon · 10km · 1 Mile</div><p class="hook">Through Eldoret, home of Kenya&#x27;s running champions</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ke-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ke-region" data-alt="/race/eldoret-city-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/ke/uasin-gishu/2027-04/">See all 1 races in Uasin Gishu by month ›</a></div>
 
@@ -60,7 +60,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ke-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -89,4 +89,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

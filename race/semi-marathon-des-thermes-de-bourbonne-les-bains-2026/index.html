@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/510e7b5c-cafd-4102-af22-495339ed6624.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Semi-Marathon des Thermes de Bourbonne Les Bains", "sport": "Running", "url": "https://runcalendar.com/race/semi-marathon-des-thermes-de-bourbonne-les-bains-2026/", "startDate": "2027-05-30", "endDate": "2027-05-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Loops through one of France's oldest spa towns", "location": {"@type": "Place", "name": "Bourbonne-les-Bains, Haute-Marne", "address": {"@type": "PostalAddress", "addressLocality": "Bourbonne-les-Bains", "addressRegion": "Haute-Marne", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.951855, "longitude": 5.748264}}, "alternateName": "Semi-Marathon des Thermes de Bourbonne Les Bains 2026", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/510e7b5c-cafd-4102-af22-495339ed6624.jpg", "organizer": {"@type": "Organization", "name": "Semi-Marathon des Thermes de Bourbonne Les Bains 2026", "url": "https://chronopro.net/produit/semi-marathon-des-thermes-de-bourbonne-les-bains-2026"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Haute-Marne <a class="r" href="/races/fr/haute-marne/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/lake-der-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b7d65c29-6137-417a-a5f3-a874acb4d04f.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/lake-der-marathon/">Lake Der Marathon</a></h3><div class="meta"><b>June 2027</b> · Saint-Dizier, Haute-Marne · Marathon Solo · Marathon Duo · Marathon Quatuor</div><p class="hook">Loops France&#x27;s largest man-made lake, Der-Chantecoq</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/lake-der-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/course-nature-pascal-konecny/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d699aa73-5983-44de-b3bc-7fd371bdf823.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/course-nature-pascal-konecny/">Course Nature Pascal Konecny</a></h3><div class="meta"><b>June 2027</b> · Saint-Dizier, Haute-Marne · 12 km</div><p class="hook">A nature run near Lac du Der in the Champagne countryside</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/course-nature-pascal-konecny/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/urban-trail-chaumont/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ebec04c3-af30-487a-a01f-953549a8c4d3.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/urban-trail-chaumont/">Urban Trail Chaumont</a></h3><div class="meta"><b>October 2027</b> · Chaumont, Haute-Marne · 26 km · 24h · 17.6 km · 12.1 km · 9.1 km</div><p class="hook">Urban trail through Chaumont historic streets and hidden paths</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/urban-trail-chaumont/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

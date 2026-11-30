@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Umm Al Quwain", "url": "https://runcalendar.com/races/ae/umm-al-quwain/"}</script>
 </head>
 <body>
@@ -41,7 +41,7 @@
   <div class="box">
     <div class="label">Browse by month</div><div class="pills"><a href="/races/ae/umm-al-quwain/2027-01/">Jan 2027</a></div>
     
-    <div class="label">Nearby</div><div class="pills"><a href="/races/ae/abu-dhabi/">Abu Dhabi</a><a href="/races/ae/ajman/">Ajman</a><a href="/races/ae/dubai/">Dubai</a><a href="/races/ae/fujairah/">Fujairah</a><a href="/races/ae/ras-al-khaimah/">Ras Al Khaimah</a></div>
+    <div class="label">Nearby</div><div class="pills"><a href="/races/ae/abu-dhabi/">Abu Dhabi</a><a href="/races/ae/ajman/">Ajman</a><a href="/races/ae/dubai/">Dubai</a><a href="/races/ae/fujairah/">Fujairah</a><a href="/races/ae/ras-al-khaimah/">Ras Al Khaimah</a><a href="/races/ae/sharjah/">Sharjah</a></div>
   </div>
 </div>
 
@@ -49,7 +49,7 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/umm-al-quwain-half-marathon/"><span class="grad"></span></a>
   <div class="t"><h3><a href="/race/umm-al-quwain-half-marathon/">Umm Al Quwain Half Marathon</a></h3><div class="meta"><b>Sun 10 Jan 2027</b> · Umm Al Quwain · Half Marathon · 10 KM · 5 KM · 1 Mile</div><p class="hook">A flat coastal half in the quietest emirate, third edition</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ae-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ae-region" data-alt="/race/umm-al-quwain-half-marathon/#email" data-altlabel="Email me">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/ae/umm-al-quwain/2027-01/">See all 1 races in Umm Al Quwain by month ›</a></div>
 
@@ -60,7 +60,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ae-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -89,4 +89,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

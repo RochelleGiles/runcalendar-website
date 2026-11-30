@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ca3d6289-b0ef-4778-9049-781cc88b28ec.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Kerala", "url": "https://runcalendar.com/races/in/kerala/"}</script>
 </head>
 <body>
@@ -49,15 +49,15 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/kochi-navy-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ca3d6289-b0ef-4778-9049-781cc88b28ec.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/kochi-navy-half-marathon/">Kochi Navy Half Marathon</a></h3><div class="meta"><b>Sun 13 Dec</b> · Kochi, Kerala · Half marathon · 10 km Timed Run · 5 km Fun Run</div><p class="hook">Run by the Navy through Kochi&#x27;s harbour city</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region" data-alt="/race/kochi-navy-half-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/kochi-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7eba5db0-d95e-4bad-9997-06aa8f10b730.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/kochi-marathon/">Kochi Marathon</a></h3><div class="meta"><b>February 2027</b> · Kochi, Kerala · Marathon · Half Marathon · 10 km · 3 km Green Run</div><p class="hook">Through Kochi&#x27;s harbour and backwater canals</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region" data-alt="/race/kochi-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/kochi-spice-coast-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/770bfba8-a5d1-4277-8bc3-f7f62ca5a950.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/kochi-spice-coast-marathon/">Kochi Spice Coast Marathon</a></h3><div class="meta"><b>October 2027</b> · Kochi, Kerala · Full Marathon · Half Marathon · 5K Fun Run</div><p class="hook">Named for Kerala&#x27;s ancient spice-trade coast</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region" data-alt="/race/kochi-spice-coast-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/in/kerala/2026-12/">See all 3 races in Kerala by month ›</a></div>
 
@@ -68,7 +68,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-in-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -97,4 +97,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

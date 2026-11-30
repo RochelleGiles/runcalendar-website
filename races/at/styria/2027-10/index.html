@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Running races in Styria in Oct 2027", "url": "https://runcalendar.com/races/at/styria/2027-10/", "numberOfItems": 2}</script>
 </head>
 <body>
@@ -40,11 +40,11 @@
 <li class="race">
   <a class="sq" href="/race/graz-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/eb41d25f-1bab-4fff-990f-7c7874293693.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/graz-marathon/">Graz Marathon</a></h3><div class="meta"><b>Sun 10 Oct 2027</b> · Graz, Styria · Marathon · 21 km · 20.95 km · 9 km · 5 km</div><p class="hook">Charming streets and parks of historic Graz, Austria</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-at-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-at-region" data-alt="/race/graz-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/salzkammergut-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/aea73c33-f95e-4f49-b7a6-d0572eb3d10f.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/salzkammergut-marathon/">Salzkammergut Marathon</a></h3><div class="meta"><b>October 2027</b> · Obdach, Styria · Marathon · Walk the Lake · 17 km · 10K · 5.2 km</div><p class="hook">A lakeside marathon along Lake Wolfgang with stunning mountain views</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-at-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-at-region" data-alt="/race/salzkammergut-marathon/" data-altlabel="See race">Save</a></div>
 </li>
   </ul>
   <div class="pills" style="margin-top:20px"><a href="/races/at/styria/">← Styria</a><a href="/races/at/styria/2027-08/">Aug 2027</a><a href="/races/at/styria/2027-09/">Sep 2027</a></div>
@@ -52,10 +52,22 @@
     <div class="tx"><b>Never miss <span>entry day.</span></b><p>Save any of these in RunCalendar and your phone tells you the morning entries open.</p></div>
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-at-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
 </div>
 <footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

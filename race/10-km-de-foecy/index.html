@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4bef957e-3c4d-4a42-919e-a2bbd31b285e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "10 Km De Foecy", "sport": "Running", "url": "https://runcalendar.com/race/10-km-de-foecy/", "startDate": "2027-06-18", "endDate": "2027-06-18", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Along the Cher river and Canal de Berry in Foëcy", "location": {"@type": "Place", "name": "Foëcy, Cher", "address": {"@type": "PostalAddress", "addressLocality": "Foëcy", "addressRegion": "Cher", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.179718, "longitude": 2.159052}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4bef957e-3c4d-4a42-919e-a2bbd31b285e.jpg", "organizer": {"@type": "Organization", "name": "10 Km De Foecy", "url": "http://vvfathle.athle.fr/"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Cher <a class="r" href="/races/fr/cher/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/trail-des-vendanges-1/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7be22890-f102-46d9-bef2-c622a7b20ecc.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-des-vendanges-1/">Trail Des Vendanges 1</a></h3><div class="meta"><b>September 2027</b> · Quincy, Cher · 28 km · 13 km · 8 km</div><p class="hook">Runs through the Quincy wine appellation vineyards</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-des-vendanges-1/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/foulees-de-bourges/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e18e1070-314d-40b9-b776-1c39ff59bed2.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/foulees-de-bourges/">Foulees De Bourges</a></h3><div class="meta"><b>October 2027</b> · Bourges, Cher · Half Marathon · 10 km · 5 km · 3.5 km</div><p class="hook">Passes Bourges&#x27; UNESCO-listed Saint-Étienne Cathedral</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/foulees-de-bourges/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/tour-du-lac-du-val-dauron/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f28ba10e-1e7c-40cc-a8ae-ea6698e560ba.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/tour-du-lac-du-val-dauron/">Tour Du Lac Du Val Dauron</a></h3><div class="meta"><b>November 2027</b> · Bourges, Cher · 11 km · 5.5 km · 3 km</div><p class="hook">Loop race around Bourges&#x27; Lac du Val d&#x27;Auron</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/tour-du-lac-du-val-dauron/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

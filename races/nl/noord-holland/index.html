@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/66e4ece6-b17d-43e9-9440-cb604eda6f48.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Noord-Holland", "url": "https://runcalendar.com/races/nl/noord-holland/"}</script>
 </head>
 <body>
@@ -49,15 +49,15 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/zandvoort-circuit-run/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/66e4ece6-b17d-43e9-9440-cb604eda6f48.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/zandvoort-circuit-run/">Zandvoort Circuit Run</a></h3><div class="meta"><b>Sun 21 Mar 2027</b> · Zandvoort, Noord-Holland · 12K · 5K</div><p class="hook">Only race that finishes on an F1 circuit&#x27;s pit straight</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region" data-alt="/race/zandvoort-circuit-run/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/halve-van-haarlem/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4e4da873-42bf-499d-bd9f-50a21c5c10e3.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/halve-van-haarlem/">Halve van Haarlem</a></h3><div class="meta"><b>September 2027</b> · Haarlem, Noord-Holland · Half Marathon · 10K · 5K</div><p class="hook">Course record from 1995 (1:01:09) still stands</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region" data-alt="/race/halve-van-haarlem/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/texel-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ec200cf0-7201-4bbf-a752-33a9c53553c5.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/texel-half-marathon/">Texel Half Marathon</a></h3><div class="meta"><b>September 2027</b> · Den Burg, Noord-Holland · Half Marathon · Quarter Marathon · Eighth Marathon</div><p class="hook">Starts aboard a moving TESO ferry to the island</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region" data-alt="/race/texel-half-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/nl/noord-holland/2027-03/">See all 3 races in Noord-Holland by month ›</a></div>
 
@@ -68,7 +68,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nl-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -97,4 +97,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

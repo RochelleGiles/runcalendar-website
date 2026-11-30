@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/622daa5c-6908-468d-85f9-02de3a5ee667.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail Des Balcons De Chateauvieux", "sport": "Running", "url": "https://runcalendar.com/race/trail-des-balcons-de-chateauvieux/", "startDate": "2027-08-22", "endDate": "2027-08-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 'balcony' trail in the Hautes-Alpes mountains", "location": {"@type": "Place", "name": "Châteauvieux, Hautes-Alpes", "address": {"@type": "PostalAddress", "addressLocality": "Châteauvieux", "addressRegion": "Hautes-Alpes", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.48425, "longitude": 6.049643}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/622daa5c-6908-468d-85f9-02de3a5ee667.jpg", "organizer": {"@type": "Organization", "name": "Trail Des Balcons De Chateauvieux", "url": "https://lesbalconsdechateauvieux.over-blog.com/"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Hautes-Alpes <a class="r" href="/races/fr/hautes-alpes/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/trail-serre-chevalier/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b55ef6f7-d1bf-4c63-bad7-1ea95e9ddcdc.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-serre-chevalier/">Trail Serre Chevalier</a></h3><div class="meta"><b>September 2027</b> · Le Monêtier-les-Bains, Hautes-Alpes · 60 km · 45 km · 26 km · 12 km</div><p class="hook">Alpine trail races at the foot of the Ecrins glaciers</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-serre-chevalier/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/trail-de-la-meije/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/99ae614a-fc30-4004-aaea-583502ac1da7.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-de-la-meije/">Trail de la Meije</a></h3><div class="meta"><b>September 2027</b> · La Grave, Hautes-Alpes · 45 km · 27 km · 15K</div><p class="hook">Chase the Meije glacier through the French Alps</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-de-la-meije/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/grand-trail-de-serre-poncon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1dafc1b1-f5cd-4077-b62e-203cbec35ce9.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/grand-trail-de-serre-poncon/">Grand Trail de Serre-Poncon</a></h3><div class="meta"><b>September 2027</b> · Embrun, Hautes-Alpes · 100K · 60 km · 30 km · 15K</div><p class="hook">A trail festival above the turquoise waters of Serre-Poncon</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/grand-trail-de-serre-poncon/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e70cd01d-9519-48a0-a6fc-82410dbd5cf6.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Colour Frenzy Canberra", "sport": "Running", "url": "https://runcalendar.com/race/colour-frenzy-canberra/", "startDate": "2027-10-10", "endDate": "2027-10-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A colour-powder 5K through Weston Park", "location": {"@type": "Place", "name": "Yarralumla, ACT", "address": {"@type": "PostalAddress", "addressLocality": "Yarralumla", "addressRegion": "Australian Capital Territory", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -35.3053, "longitude": 149.1}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e70cd01d-9519-48a0-a6fc-82410dbd5cf6.jpg", "organizer": {"@type": "Organization", "name": "Colour Frenzy Canberra", "url": "https://colourfrenzy.com.au/colour-frenzy-canberra/"}}</script>
 </head>
 <body>
@@ -61,11 +61,11 @@
   <div class="label">More races in Australian Capital Territory <a class="r" href="/races/au/australian-capital-territory/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/canberra-times-run-canberra/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e81b70d4-1668-448d-959d-736b1dbb5598.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/canberra-times-run-canberra/">The Canberra Times Run Canberra</a></h3><div class="meta"><b>November 2027</b> · Canberra, ACT · Half Marathon · 10K · 5.5K Fun Run · Kids 2km</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-au-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-au-race" data-alt="/race/canberra-times-run-canberra/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/stromlo-running-festival/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/754108d8-e16a-4ac0-a8ff-24679838319c.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/stromlo-running-festival/">Stromlo Running Festival</a></h3><div class="meta"><b>November 2027</b> · Canberra, ACT · Marathon · 30km · 15km · 10km · 5km</div><p class="hook">Commemorates the 2003 bushfires at Stromlo Forest Park</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-au-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-au-race" data-alt="/race/stromlo-running-festival/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -124,6 +124,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -131,4 +136,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Running races in Manitoba in May 2027", "url": "https://runcalendar.com/races/ca/manitoba/2027-05/", "numberOfItems": 3}</script>
 </head>
 <body>
@@ -40,15 +40,15 @@
 <li class="race">
   <a class="sq" href="/race/oxbow-50/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/09d1ad8b-34dd-42d1-a904-20ba8f78ff64.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/oxbow-50/">Oxbow 50</a></h3><div class="meta"><b>May 2027</b> · Glenboro, MB · 50 km · 15 km</div><p class="hook">Winds past Spirit Sands, Manitoba&#x27;s own desert dunes</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region" data-alt="/race/oxbow-50/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/wps-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ac3e29d2-5e6e-4a99-9c5e-dc62ed9f87e9.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/wps-half-marathon/">WPS Half Marathon</a></h3><div class="meta"><b>May 2027</b> · Winnipeg, MB · Half Marathon · 5 km</div><p class="hook">Winnipeg&#x27;s police-run half marathon and relay</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region" data-alt="/race/wps-half-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/suffer-on-centennial/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/98ab15d9-fd91-4c0e-b098-b9079322f676.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/suffer-on-centennial/">Suffer on Centennial</a></h3><div class="meta"><b>May 2027</b> · Falcon Beach, MB · 100 km · 100 km Relay · 50 km · 25 km · 8 km</div><p class="hook">Trail ultra through Manitoba&#x27;s Whiteshell Park</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region" data-alt="/race/suffer-on-centennial/" data-altlabel="See race">Save</a></div>
 </li>
   </ul>
   <div class="pills" style="margin-top:20px"><a href="/races/ca/manitoba/">← Manitoba</a><a href="/races/ca/manitoba/2027-01/">Jan 2027</a><a href="/races/ca/manitoba/2027-06/">Jun 2027</a><a href="/races/ca/manitoba/2027-07/">Jul 2027</a><a href="/races/ca/manitoba/2027-08/">Aug 2027</a><a href="/races/ca/manitoba/2027-09/">Sep 2027</a><a href="/races/ca/manitoba/2027-10/">Oct 2027</a></div>
@@ -56,10 +56,22 @@
     <div class="tx"><b>Never miss <span>entry day.</span></b><p>Save any of these in RunCalendar and your phone tells you the morning entries open.</p></div>
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ca-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
 </div>
 <footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

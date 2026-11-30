@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fddbe938-611e-42ec-aee4-b1be26243809.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Foulees Nocturnes De Franconville", "sport": "Running", "url": "https://runcalendar.com/race/foulees-nocturnes-de-franconville/", "startDate": "2027-10-01", "endDate": "2027-10-01", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The 10th edition of the 'Foulées Nocturnes de Franconville' is organized by the Sports Department in partnership with the Franconville Athlétisme Val-d'Oise (F.A.V.O) Association. The event takes plac", "location": {"@type": "Place", "name": "Franconville, Val-d'Oise", "address": {"@type": "PostalAddress", "addressLocality": "Franconville", "addressRegion": "Val-d'Oise", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.984283, "longitude": 2.22691}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fddbe938-611e-42ec-aee4-b1be26243809.jpg", "organizer": {"@type": "Organization", "name": "Foulees Nocturnes De Franconville", "url": "https://www.ville-franconville.fr/actualite/les-foulees-nocturnes-2025/"}}</script>
 </head>
 <body>
@@ -61,11 +61,11 @@
   <div class="label">More races in Val-d&#x27;Oise <a class="r" href="/races/fr/val-doise/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/trail-de-l-isle-adam/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8d554073-aa7e-4a0f-8e3b-2c42fe2fe1b9.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-de-l-isle-adam/">Trail De L Isle Adam</a></h3><div class="meta"><b>October 2027</b> · L&#x27;Isle-Adam, Val-d&#x27;Oise · 43 km · 30 km · 26 km · 13 km · 10 km</div><p class="hook">Proceeds fund Source Vive, helping kids fighting cancer</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-de-l-isle-adam/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/trail-des-chataignes-de-cormeille-en-parisis/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bcb8f485-43a9-42b2-9cce-c18e30b075fe.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-des-chataignes-de-cormeille-en-parisis/">Trail Des Chataignes De Cormeille En Parisis</a></h3><div class="meta"><b>November 2027</b> · Cormeilles-en-Parisis, Val-d&#x27;Oise · 48 km · 32 km · 16 km · 14 km · 11 km</div><p class="hook">48km course climbs 1,900m, passing a historic fort</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-des-chataignes-de-cormeille-en-parisis/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -124,6 +124,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -131,4 +136,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

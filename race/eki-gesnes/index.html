@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b5f31ee7-32a4-4289-9ab6-8a45c1e72209.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Eki Gesnes", "sport": "Running", "url": "https://runcalendar.com/race/eki-gesnes/", "startDate": "2027-07-11", "endDate": "2027-07-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run a relay marathon or a night trail near Alençon", "location": {"@type": "Place", "name": "Gesnes-le-Gandelin, Sarthe", "address": {"@type": "PostalAddress", "addressLocality": "Gesnes-le-Gandelin", "addressRegion": "Sarthe", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.35527, "longitude": 0.016206}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b5f31ee7-32a4-4289-9ab6-8a45c1e72209.jpg", "organizer": {"@type": "Organization", "name": "Eki Gesnes", "url": "https://www.normandiecourseapied.com/ekigesnes-gesnes-le-gandelin-2024/index.html"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Sarthe <a class="r" href="/races/fr/sarthe/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/les-foulees-de-mulsanne/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/93c50c5c-1701-43c7-a8e4-195fed04322a.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/les-foulees-de-mulsanne/">Les Foulees De Mulsanne</a></h3><div class="meta"><b>September 2027</b> · Mulsanne, Sarthe · Half Marathon · 10 km · 5 km</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/les-foulees-de-mulsanne/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/les-foulees-ludoises/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5073256d-f7e5-4b62-a8b5-2c54a62baebc.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/les-foulees-ludoises/">Les Foulees Ludoises</a></h3><div class="meta"><b>October 2027</b> · Le Lude, Sarthe · 15 km · 10 km · 5 km</div><p class="hook">15km route passes through Le Lude&#x27;s château grounds</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/les-foulees-ludoises/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/saint-cal-trail/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/10c1cb67-e5b7-4a4f-aa54-f432b9848e01.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/saint-cal-trail/">Saint Cal Trail</a></h3><div class="meta"><b>November 2027</b> · Saint-Calais, Sarthe · Trail 16 km · Trail 8 km</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/saint-cal-trail/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

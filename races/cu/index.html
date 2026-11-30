@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/be0b5a09-a96b-4485-9d1f-0e4fa3e0d30a.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Cuba", "url": "https://runcalendar.com/races/cu/"}</script>
 </head>
 <body>
@@ -49,11 +49,11 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/cuba-mountain-trail/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/be0b5a09-a96b-4485-9d1f-0e4fa3e0d30a.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/cuba-mountain-trail/">Cuba Mountain Trail</a></h3><div class="meta"><b>Sun 28 Mar 2027</b> · Trinidad, Sancti Spíritus · Trail 105 km</div><p class="hook">Five-stage trail race through Cuban mountains and waterfalls</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-cu-hub">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-cu-hub" data-alt="/race/cuba-mountain-trail/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/havana-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/575b69d2-fb45-4483-99d1-0f76cb56a1a4.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/havana-marathon/">Havana Marathon</a></h3><div class="meta"><b>November 2027</b> · Havana · Marathon · Half Marathon · 10K · 5K</div><p class="hook">Chase history through colorful Havana colonial streets</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-cu-hub">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-cu-hub" data-alt="/race/havana-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/cu/2027-03/">See all 2 races in Cuba by month ›</a></div>
 
@@ -64,7 +64,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-cu-hub"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -93,4 +93,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

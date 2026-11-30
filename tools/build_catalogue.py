@@ -372,6 +372,18 @@ FOOT = """<footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>
 """
 
@@ -413,6 +425,19 @@ def write(path, content):
 def frame(manifest, e):
     return manifest.get(e["id"])
 
+ALT = {}
+def alt_attrs(e):
+    # THE BUTTON FOR A VISITOR WHO IS NOT ON AN IPHONE (owner, 1 Dec 2026): on a list a Save that opens the App Store is
+    # a dead end on Android or a laptop. The page's script (FOOT) swaps it: "Email me" → the race page's email box when
+    # that page has one, else "See race" → the race page. On an iPhone nothing changes.
+    if e["id"] not in ALT:
+        try: a = entry_answer(e, ename(e), (e.get("country") or {}).get("name") or "")
+        except Exception: a = None
+        href = f"/race/{e['slug']}/"
+        ALT[e["id"]] = (f' data-alt="{href}#email" data-altlabel="Email me"' if (a and a.get("mail"))
+                        else f' data-alt="{href}" data-altlabel="See race"')
+    return ALT[e["id"]]
+
 def row(e, token, manifest):
     href = f"/race/{e['slug']}/"
     img = frame(manifest, e)
@@ -423,7 +448,7 @@ def row(e, token, manifest):
     return f'''<li class="race">
   <a class="sq" href="{href}">{sq}</a>
   <div class="t"><h3><a href="{href}">{esc(ename(e))}</a>{f' <a class="gbadge" href="{guide_path(e)}">Guide</a>' if e["id"] in GUIDES else ''}</h3><div class="meta"><b>{esc(date)}</b> · {esc(place_short(e))}{(" · " + esc(dist)) if dist else ""}</div>{hook}</div>
-  <div class="acts"><a class="save" href="{STORE}{token}">Save</a></div>
+  <div class="acts"><a class="save" href="{STORE}{token}"{alt_attrs(e)}>Save</a></div>
 </li>'''
 
 def cta(token, line="Save any of these in RunCalendar and your phone tells you the morning entries open."):
@@ -597,7 +622,7 @@ def mail_row(e, a):
     promise = {"dated": f"Two emails at most: the morning {opens}, and three days before {closes}.",
                "undated": f"We check the organiser’s page each night and email you when {opens}, and again three days before {closes}.",
                "closes": f"One email, three days before {'registration closes' if reg else 'entries close'}."}[a["mail"]]
-    return (f'<form class="mailrow" data-event="{e["id"]}" novalidate><div class="lab">Not on iPhone? <span>Get the reminder by email.</span></div>'
+    return (f'<form class="mailrow" id="email" data-event="{e["id"]}" novalidate><div class="lab">Not on iPhone? <span>Get the reminder by email.</span></div>'
             f'<div class="f"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Your email address" required>'
             f'<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Email me</button></div>'
             f'<div class="fine">{promise} We use your address for nothing else. <a href="/privacy/">Privacy</a></div>'
@@ -749,6 +774,11 @@ def race_page(e, manifest, siblings, cols_for_event):
       loadCheck();
       waiting = setTimeout(function() {{ waiting = null; fail('The robot check is taking too long. Please try again.'); }}, 20000);
     }});
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() {{ setTimeout(function() {{
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({{preventScroll: true}});
+    }}, 80); }});
   }}
 }})();
 </script>
@@ -791,7 +821,7 @@ def orow(e, token, manifest, status, cls="g"):
     return f"""<li class="race">
   <a class="sq" href="{href}">{sq}</a>
   <div class="t"><h3><a href="{href}">{esc(ename(e))}</a>{f' <a class="gbadge" href="{guide_path(e)}">Guide</a>' if e["id"] in GUIDES else ''}</h3><div class="meta"><b>{esc(date)}</b> · {esc(place_short(e))}{(" · " + esc(dist)) if dist else ""}</div><div class="ost {cls}">{esc(status)}</div></div>
-  <div class="acts"><a class="save" href="{STORE}{token}">Save</a></div>
+  <div class="acts"><a class="save" href="{STORE}{token}"{alt_attrs(e)}>Save</a></div>
 </li>"""
 
 def folded(rows, label):
@@ -846,6 +876,7 @@ def opening_page(code, cname, cin, lang, listed, manifest, markets):
     <div class="eyebrow">{esc(cname)} · updated {TODAY.strftime("%a %-d %b")}</div>
     <h1>Opening this week</h1>
     <p class="sub">{esc(sub)}</p>
+    {f'<p class="notios" hidden>Not on iPhone? Choose a race and we’ll email you the morning {"it" if reg else "they"} open{v}.</p>' if n else ''}
     <div class="pills">{pills}</div>
     <div class="ocount">{tiles}</div>
     {sec("Opening this week", f"{races(n)} · by day", opens_html) if n else ""}

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/74d2b561-cde3-4de4-9fc0-9f637748fe7b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races in Southern Denmark", "url": "https://runcalendar.com/races/dk/southern-denmark/"}</script>
 </head>
 <body>
@@ -49,15 +49,15 @@
   <div class="label">Coming up <span class="r">in date order</span></div><ul class="races cols"><li class="race">
   <a class="sq" href="/race/kolding-gar/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b7469997-cf43-4253-9bda-b64881b10df4.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/kolding-gar/">Kolding Half</a></h3><div class="meta"><b>Sun 6 Jun 2027</b> · Kolding, Southern Denmark · Half Marathon · 10K · 5K · 1 Mile</div><p class="hook">Past Koldinghus castle to views over Kolding Fjord</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region" data-alt="/race/kolding-gar/#email" data-altlabel="Email me">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/aabenraa-bjergmarathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e4818b03-33ae-4884-a86a-31c4ccea136e.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/aabenraa-bjergmarathon/">Aabenraa Bjergmarathon</a></h3><div class="meta"><b>Sat 19 Jun 2027</b> · Aabenraa, Southern Denmark · Marathon · Half Marathon · 10 km · 5 km</div><p class="hook">Denmark&#x27;s most popular hill race, through forest</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region" data-alt="/race/aabenraa-bjergmarathon/#email" data-altlabel="Email me">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/hca-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/74d2b561-cde3-4de4-9fc0-9f637748fe7b.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/hca-marathon/">HCA Marathon</a></h3><div class="meta"><b>Sun 26 Sep 2027</b> · Odense, Southern Denmark · Marathon · Half Marathon · 10K · 5K</div><p class="hook">A festive city marathon through Hans Christian Andersens Odense</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region" data-alt="/race/hca-marathon/#email" data-altlabel="Email me">Save</a></div>
 </li></ul>
   <div class="pills" style="margin-top:20px"><a class="on" href="/races/dk/southern-denmark/2027-06/">See all 3 races in Southern Denmark by month ›</a></div>
 
@@ -68,7 +68,7 @@
     <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-dk-region"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
-  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 30 November 2026.</p>
+  <p class="fine">Every race here is published by its organiser; RunCalendar checks the date and the entry window against the organiser's own page and rebuilds this calendar every night. A confirmed date shows its day; a provisional one shows only its month. Last updated 1 December 2026.</p>
   
 </div>
 
@@ -97,4 +97,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

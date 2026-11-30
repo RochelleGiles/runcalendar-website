@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8983d53-d8d0-48b8-999f-197c76b9f732.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Shimada Oigawa Marathon", "sport": "Running", "url": "https://runcalendar.com/race/shimada-oigawa-marathon/", "startDate": "2027-10-31", "endDate": "2027-10-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Japan's first riverbed marathon course, along the Oigawa", "location": {"@type": "Place", "name": "Shimada, Shizuoka", "address": {"@type": "PostalAddress", "addressLocality": "Shimada", "addressRegion": "Shizuoka", "addressCountry": "JP"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.8362, "longitude": 138.1725}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8983d53-d8d0-48b8-999f-197c76b9f732.jpg", "organizer": {"@type": "Organization", "name": "Shimada Oigawa Marathon", "url": "https://www.shimada-marathon.jp/"}}</script>
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Shimada Oigawa Marathon", "sport": "Running", "url": "https://runcalendar.com/race/shimada-oigawa-marathon/", "startDate": "2027-10-24", "endDate": "2027-10-24", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Japan's first riverbed marathon course, along the Oigawa", "location": {"@type": "Place", "name": "Shimada, Shizuoka", "address": {"@type": "PostalAddress", "addressLocality": "Shimada", "addressRegion": "Shizuoka", "addressCountry": "JP"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.8362, "longitude": 138.1725}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8983d53-d8d0-48b8-999f-197c76b9f732.jpg", "organizer": {"@type": "Organization", "name": "Shimada Oigawa Marathon", "url": "https://www.shimada-marathon.jp/"}}</script>
 </head>
 <body>
 <nav><div class="wrap navin">
@@ -61,11 +61,11 @@
   <div class="label">More races in Shizuoka <a class="r" href="/races/jp/shizuoka/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/izu-trail-journey/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/cb2964b9-8f64-49ec-a0f9-5e48377e0796.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/izu-trail-journey/">Izu Trail Journey</a></h3><div class="meta"><b>Sat 12 Dec</b> · Izu, Shizuoka · ITJ 70k</div><p class="hook">Crossing the Izu Peninsula&#x27;s coast and peaks</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-jp-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-jp-race" data-alt="/race/izu-trail-journey/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/shizuoka-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/eba570e0-2cbf-46d0-9a3d-ade0414d6201.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/shizuoka-marathon/">Shizuoka Marathon</a></h3><div class="meta"><b>Sun 14 Mar 2027</b> · Shizuoka · Marathon</div><p class="hook">Flat Suruga Bay course with Mt. Fuji on the skyline</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-jp-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-jp-race" data-alt="/race/shizuoka-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -124,6 +124,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -131,4 +136,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

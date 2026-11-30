@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/76ebfbb3-b889-4351-a21e-e7f27c92813f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Run the Platte", "sport": "Running", "url": "https://runcalendar.com/race/run-the-platte/", "startDate": "2027-10-02", "endDate": "2027-10-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Follows the Platte River through eastern Nebraska", "location": {"@type": "Place", "name": "Springfield, NE", "address": {"@type": "PostalAddress", "addressLocality": "Springfield", "addressRegion": "Nebraska", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.0803, "longitude": -96.1345}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/76ebfbb3-b889-4351-a21e-e7f27c92813f.jpg", "organizer": {"@type": "Organization", "name": "Run the Platte", "url": "https://runsignup.com/Race/NE/Springfield/RunthePlatte"}}</script>
 </head>
 <body>
@@ -61,19 +61,19 @@
   <div class="label">More races in Nebraska <a class="r" href="/races/us/nebraska/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/omahalf/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4c5cc9b8-1fc0-4324-ae66-6e2f4645322b.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/omahalf/">OmaHalf</a></h3><div class="meta"><b>October 2027</b> · Omaha, NE · Half Marathon · 10K · 5K</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/omahalf/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/market-to-market-relay-nebraska/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bc5637d8-0844-4696-9690-202c55a52812.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/market-to-market-relay-nebraska/">Market to Market® Relay Nebraska</a></h3><div class="meta"><b>October 2027</b> · Omaha, NE · Relay</div><p class="hook">A team relay from Omaha all the way to Lincoln</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/market-to-market-relay-nebraska/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/spooky-sprint-omaha/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d3a1aab7-a168-445e-bb34-462ab72e7042.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/spooky-sprint-omaha/">Spooky Sprint - Omaha</a></h3><div class="meta"><b>October 2027</b> · Omaha, NE · Half Marathon · 10K · 5K · 1 Mile</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/spooky-sprint-omaha/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/goatz-trail-runs/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8784e772-fc1b-41e7-ae55-c9512db2132e.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/goatz-trail-runs/">G.O.A.T.z Trail Runs</a></h3><div class="meta"><b>October 2027</b> · Omaha, NE · 50 Mile · 50K · 21 Mile · 10.5 Mile · 5 Mile</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/goatz-trail-runs/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -132,6 +132,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -139,4 +144,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

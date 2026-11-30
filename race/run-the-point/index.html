@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f80919c4-a4df-48d0-a17a-6447a8c3b8c7.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Run the Point", "sport": "Running", "url": "https://runcalendar.com/race/run-the-point/", "startDate": "2027-11-28", "endDate": "2027-11-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Around Hobsonville Point's harbourside peninsula", "location": {"@type": "Place", "name": "Auckland", "address": {"@type": "PostalAddress", "addressLocality": "Auckland", "addressRegion": "Auckland", "addressCountry": "NZ"}, "geo": {"@type": "GeoCoordinates", "latitude": -36.965677, "longitude": 174.912553}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f80919c4-a4df-48d0-a17a-6447a8c3b8c7.jpg", "organizer": {"@type": "Organization", "name": "Run the Point", "url": "https://hobsonville.werun.nz/"}}</script>
 </head>
 <body>
@@ -59,21 +59,9 @@
   
 
   <div class="label">More races in Auckland <a class="r" href="/races/nz/auckland/">All ›</a></div><ul class="races"><li class="race">
-  <a class="sq" href="/race/8th-continent-marathon-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/29ae61ab-636a-49a1-9a44-47559850ba93.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/8th-continent-marathon-half-marathon/">8th Continent Marathon &amp; Half Marathon</a></h3><div class="meta"><b>Sun 17 Jan 2027</b> · Auckland · Marathon · Half Marathon</div><p class="hook">Multiple loops through Auckland Domain</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nz-race">Save</a></div>
-</li><li class="race">
-  <a class="sq" href="/race/devonport-jets-run/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6b044697-74b1-4d27-aa8f-b48fe55b15b8.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/devonport-jets-run/">Devonport Jets Run</a></h3><div class="meta"><b>Thu 4 Feb 2027</b> · Auckland · 10K · 5K · 3K</div><p class="hook">A weekly summer run along Devonport&#x27;s seafront</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nz-race">Save</a></div>
-</li><li class="race">
-  <a class="sq" href="/race/clevedon-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6c44dc30-0128-49dc-acab-ba5fc9d2148e.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/clevedon-half-marathon/">Clevedon Half Marathon</a></h3><div class="meta"><b>Sun 7 Feb 2027</b> · Clevedon, Auckland · Half Marathon · 10K · 5K</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nz-race">Save</a></div>
-</li><li class="race">
-  <a class="sq" href="/race/coastal-challenge/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/06e219a7-34a2-4af4-9cd6-edfd3a13aee8.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/coastal-challenge/">Coastal Challenge</a></h3><div class="meta"><b>February 2027</b> · Auckland · Full Monty · Mid Monty · Mini Monty · Bay Scrambler · Beach Hopper</div><p class="hook">A beach-hopping adventure along the North Shore coast of Auckland</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nz-race">Save</a></div>
+  <a class="sq" href="/race/omaha-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c94ad3b4-ffaf-47cd-8c69-5cc6230d54a6.jpg" alt="" loading="lazy"></a>
+  <div class="t"><h3><a href="/race/omaha-half-marathon/">Omaha Half Marathon</a></h3><div class="meta"><b>November 2027</b> · Omaha, Auckland · Half Marathon · 10k Classic · 5k Fun Run &amp; Walk · 2k Kids’ Dash</div><p class="hook">Beach, dunes and Point Wells on the Matakana trail</p></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-nz-race" data-alt="/race/omaha-half-marathon/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -132,6 +120,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -139,4 +132,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

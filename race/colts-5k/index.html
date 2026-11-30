@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0b06e1ea-7b8b-4f46-830d-cc6b5ccc5e3d.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Colts 5K", "sport": "Running", "url": "https://runcalendar.com/race/colts-5k/", "startDate": "2027-09-11", "endDate": "2027-09-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Finishes on the 50-yard line at Lucas Oil Stadium", "location": {"@type": "Place", "name": "Indianapolis, IN", "address": {"@type": "PostalAddress", "addressLocality": "Indianapolis", "addressRegion": "Indiana", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.768602, "longitude": -86.16166}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0b06e1ea-7b8b-4f46-830d-cc6b5ccc5e3d.jpg", "organizer": {"@type": "Organization", "name": "Colts 5K", "url": "https://www.colts.com/events/5k/"}}</script>
 </head>
 <body>
@@ -61,19 +61,19 @@
   <div class="label">More races in Indiana <a class="r" href="/races/us/indiana/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/geist-half-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/22fda8d7-bf12-4274-85f8-3c31a66b916a.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/geist-half-marathon/">Geist Half Marathon</a></h3><div class="meta"><b>September 2027</b> · Fishers, IN · Half Marathon · 10K · 5K · 1 Mile</div><p class="hook">Waterfront course looping Geist Reservoir</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/geist-half-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/new-castle-mini-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/307849a1-9930-4111-9a51-ed8ed260930a.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/new-castle-mini-marathon/">New Castle Mini Marathon</a></h3><div class="meta"><b>September 2027</b> · New Castle, IN · Half Marathon · 10K · 5K</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/new-castle-mini-marathon/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/dirty-fox-5/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4a42224a-0335-4f5d-8786-5dc05e74ea47.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/dirty-fox-5/">Dirty Fox 5</a></h3><div class="meta"><b>September 2027</b> · Fort Wayne, IN</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/dirty-fox-5/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/adventure-trail-ultras/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ee383e01-8987-400a-9590-d142266065d4.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/adventure-trail-ultras/">Adventure Trail Ultras</a></h3><div class="meta"><b>September 2027</b> · Corydon, IN · 50 Mile · 50K</div><p class="hook">Trail loops through hills near O&#x27;Bannon Woods State Park</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/adventure-trail-ultras/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -132,6 +132,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -139,4 +144,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

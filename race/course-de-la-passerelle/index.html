@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6241ad6d-d442-45ab-8b5a-a8b711d3c42a.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Course De La Passerelle", "sport": "Running", "url": "https://runcalendar.com/race/course-de-la-passerelle/", "startDate": "2027-10-02", "endDate": "2027-10-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Climbs the hairpin Lacets du Lizon in the Jura", "location": {"@type": "Place", "name": "Lavans-lès-Saint-Claude, Jura", "address": {"@type": "PostalAddress", "addressLocality": "Lavans-lès-Saint-Claude", "addressRegion": "Jura", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.384583, "longitude": 5.782389}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6241ad6d-d442-45ab-8b5a-a8b711d3c42a.jpg", "organizer": {"@type": "Organization", "name": "Course De La Passerelle", "url": "http://www.lacetsdulizon.fr/course-de-la-passerelle/"}}</script>
 </head>
 <body>
@@ -61,15 +61,15 @@
   <div class="label">More races in Jura <a class="r" href="/races/fr/jura/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/trail-des-7-monts/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b01ab004-066f-46c6-b4d0-a6183afe6d81.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/trail-des-7-monts/">Trail Des 7 Monts</a></h3><div class="meta"><b>October 2027</b> · Septmoncel les Molunes, Jura · Trail 33 km · Trail 15 km · Trail 9 km</div><p class="hook">2,000m of climbing packed into 33km through the Jura</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/trail-des-7-monts/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/tour-and-trail-des-commeres/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c73776b7-c851-4483-9ba0-5c6c1e82d0fc.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/tour-and-trail-des-commeres/">Tour And Trail Des Commeres</a></h3><div class="meta"><b>October 2027</b> · Sirod, Jura · 23 km · 15 km · 11 km · 6.5 km · 6 km</div><p class="hook">23km loop climbs 1,000m through the Jura&#x27;s forested hills</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/tour-and-trail-des-commeres/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/dark-trail/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dd3ae0b3-199c-436a-92cd-e8f8ea319d8b.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/dark-trail/">Dark Trail</a></h3><div class="meta"><b>November 2027</b> · Orgelet, Jura · 31 km · Dark-Trail Medium · Dark-Trail Small · 10 Off</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-fr-race" data-alt="/race/dark-trail/" data-altlabel="See race">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -128,6 +128,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -135,4 +140,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>

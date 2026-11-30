@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c4867490-3806-422a-809e-b07ed6149d1f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
+<link rel="stylesheet" href="/_catalogue.css?v=ef1b55c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Kyzikos Ultra", "sport": "Running", "url": "https://runcalendar.com/race/kyzikos-ultra/", "startDate": "2027-09-06", "endDate": "2027-09-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "An ultra through untamed terrain steeped in ancient history", "location": {"@type": "Place", "name": "Erdek, Balıkesir", "address": {"@type": "PostalAddress", "addressLocality": "Erdek", "addressRegion": "Balıkesir", "addressCountry": "TR"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.397972, "longitude": 27.791677}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c4867490-3806-422a-809e-b07ed6149d1f.jpg", "organizer": {"@type": "Organization", "name": "Kyzikos Ultra", "url": "https://www.kyzikosultra.com/EN/"}}</script>
 </head>
 <body>
@@ -58,11 +58,7 @@
 
   
 
-  <div class="label">More races in Balıkesir <a class="r" href="/races/tr/balkesir/">All ›</a></div><ul class="races"><li class="race">
-  <a class="sq" href="/race/ida-ultra/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2434773b-2565-461c-b397-667a8d1d194b.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/ida-ultra/">Ida Ultra</a></h3><div class="meta"><b>Mon 30 Nov</b> · Edremit, Balıkesir · 110 km · 66 km · 36 km · 15 km · 8.5 km</div><p class="hook">Trail through Mount Ida, setting of the Trojan War myth</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-tr-race">Save</a></div>
-</li></ul>
+  
 
   <div class="foot">
     <div class="claim">Run this event? <a href="/claim/?event=c4867490-3806-422a-809e-b07ed6149d1f">Update it on runcalendar.com</a></div>
@@ -120,6 +116,11 @@
       loadCheck();
       waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
     });
+    // arriving from a list's "Email me" button: land on the box, cursor in it
+    if (location.hash === '#email') window.addEventListener('load', function() { setTimeout(function() {
+      var box = mf.closest('.entry') || mf;      // show the whole answer block, the date above the box
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 90); em.focus({preventScroll: true});
+    }, 80); });
   }
 })();
 </script>
@@ -127,4 +128,16 @@
   <div>© 2026 RunCalendar · Net Project Limited</div>
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone: the list's Save buttons lead to the email reminder (or the race page) instead of the App Store
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    var label = a.getAttribute('data-altlabel');
+    a.href = a.getAttribute('data-alt'); a.textContent = label; a.classList.add(label === 'Email me' ? 'mail' : 'see');
+  });
+  document.querySelectorAll('.notios').forEach(function(n){ n.hidden = false; });
+})();
+</script>
 </body></html>
