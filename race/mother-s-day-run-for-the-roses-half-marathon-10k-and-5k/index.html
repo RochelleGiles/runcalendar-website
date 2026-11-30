@@ -17,13 +17,13 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/46154c15-b90c-44b9-8fac-143e606c2351.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=f8e0622c">
+<link rel="stylesheet" href="/_catalogue.css?v=5d5139b7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mother's Day Run for the Roses: Half Marathon, 10K and 5K", "sport": "Running", "url": "https://runcalendar.com/race/mother-s-day-run-for-the-roses-half-marathon-10k-and-5k/", "startDate": "2027-05-09", "endDate": "2027-05-09", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Runs the converted Ironton Rail Trail corridor", "location": {"@type": "Place", "name": "Coplay, PA", "address": {"@type": "PostalAddress", "addressLocality": "Coplay", "addressRegion": "Pennsylvania", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.672904, "longitude": -75.491418}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/46154c15-b90c-44b9-8fac-143e606c2351.jpg", "organizer": {"@type": "Organization", "name": "Mother's Day Run for the Roses: Half Marathon, 10K and 5K", "url": "https://runsignup.com/Race/PA/Coplay/runfortheroseshalf"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://runsignup.com/Race/PA/Coplay/runfortheroseshalf"}}</script>
 </head>
 <body>
 <nav><div class="wrap navin">
   <a class="brand" href="/"><span class="mark"></span>RunCalendar</a>
-  <div class="navlinks"><a href="/races/">Races</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
 </div></nav>
 
 <div class="wrap">
@@ -51,9 +51,9 @@
 
   <h2>About</h2><p>This event features a Half Marathon, 10K, and 5K along the scenic Ironton Rail Trail in Coplay, PA. Runners receive finisher medals, roses, and enjoy a post-race celebration on Mother&#x27;s Day.</p>
 
-  <div class="tintcard dl">
-    <div style="flex:1;min-width:240px"><b style="color:var(--greenDeep)">Your next race, seen from above.</b><br>Save Mother&#x27;s Day Run for the Roses: Half Marathon, 10K and 5K to your season and RunCalendar reminds you the morning entries open and before they close. Free on iPhone, no account needed.</div>
-    <a class="btn" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Get RunCalendar</a>
+  <div class="tintcard closecard">
+    <div class="tx"><b>Never miss <span>entry day.</span></b><p>Save Mother&#x27;s Day Run for the Roses: Half Marathon, 10K and 5K in RunCalendar and your phone tells you the morning registration opens, and again before it closes.</p></div>
+    <div class="get"><div class="lock"><img src="/assets/appicon.png" width="52" height="52" alt="RunCalendar app icon"><a href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race"><img class="badge" src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a></div><small>Free on iPhone · No account needed</small></div>
   </div>
 
   
@@ -93,10 +93,50 @@
     var f = document.createElement('iframe'); f.style.display = 'none'; f.src = deep; document.body.appendChild(f);
     setTimeout(function(){ if (!document.hidden) location.href = store; }, 1200);
   });
+  var mf = document.querySelector('form.mailrow');
+  if (mf) {
+    // the email box, behind Cloudflare's bot check (loaded only when the runner goes to use the box, never on page view)
+    var em = mf.querySelector('input[type=email]'), bt = mf.querySelector('button'), er = mf.querySelector('.merr');
+    var tsId = null, tsToken = '', waiting = null;
+    function fail(msg) { er.textContent = msg; bt.disabled = false; bt.textContent = 'Email me'; }
+    function loadCheck() {
+      if (document.getElementById('cf-ts')) return;
+      window.rcTurnstile = function() {
+        tsId = turnstile.render(mf.querySelector('.ts'), { sitekey: '0x4AAAAAAGY9fD3N0GoiA6Zt', appearance: 'interaction-only',
+          callback: function(t) { tsToken = t; if (waiting) { clearTimeout(waiting); waiting = null; send(); } },
+          'expired-callback': function() { tsToken = ''; },
+          'error-callback': function() { tsToken = ''; if (waiting) { clearTimeout(waiting); waiting = null; fail('The robot check could not run. Please try again.'); } } });
+      };
+      var sc = document.createElement('script'); sc.id = 'cf-ts'; sc.async = true;
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=rcTurnstile';
+      sc.onerror = function() { if (waiting) { clearTimeout(waiting); waiting = null; fail('The robot check could not load. Please try again.'); } };
+      document.head.appendChild(sc);
+    }
+    function send() {
+      var token = tsToken; tsToken = '';
+      fetch('https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts', {method: 'POST', headers: {'Content-Type': 'application/json', 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw'},
+        body: JSON.stringify({action: 'subscribe', email: em.value.trim(), event_id: mf.getAttribute('data-event'), ts_token: token, company: mf.querySelector('input[name=company]').value})})
+        .then(function(r){ return r.json().then(function(j){ return [r.ok, j]; }); })
+        .then(function(x){
+          if (x[0] && x[1].ok) mf.innerHTML = '<div class="ok">Check your inbox. We have sent a link to confirm your address; the reminder starts once you click it.</div>';
+          else { fail((x[1] && x[1].error) || 'Something went wrong. Please try again.'); if (tsId !== null && window.turnstile) turnstile.reset(tsId); }
+        })
+        .catch(function(){ fail('Network problem. Please try again.'); if (tsId !== null && window.turnstile) turnstile.reset(tsId); });
+    }
+    em.addEventListener('focus', loadCheck, {once: true});
+    mf.addEventListener('submit', function(ev){
+      ev.preventDefault(); er.textContent = '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { er.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+      bt.disabled = true; bt.textContent = 'Sending…';
+      if (tsToken) { send(); return; }
+      loadCheck();
+      waiting = setTimeout(function() { waiting = null; fail('The robot check is taking too long. Please try again.'); }, 20000);
+    });
+  }
 })();
 </script>
 <footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
-  <div class="flinks"><a href="/races/">Races</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
 </body></html>

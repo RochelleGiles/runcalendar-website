@@ -21,6 +21,7 @@ ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ
 BUCKET = "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public"
 MANIFEST = BUCKET + "/web-assets/sat/manifest.json"
 FN_EMAIL = "https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts"
+TS_SITEKEY = "0x4AAAAAAGY9fD3N0GoiA6Zt"      # Cloudflare Turnstile, the "RunCalendar website" widget (public by design; the secret lives in Supabase)
 SITE = "https://runcalendar.com"
 STORE = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct="
 TAGLINE = "Save a race and RunCalendar tells you the morning entries open."      # was "Your next race, seen from above." until 30 Nov 2026 (owner): the site says one thing now
@@ -600,7 +601,7 @@ def mail_row(e, a):
             f'<div class="f"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Your email address" required>'
             f'<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Email me</button></div>'
             f'<div class="fine">{promise} We use your address for nothing else. <a href="/privacy/">Privacy</a></div>'
-            f'<div class="merr" role="alert"></div></form>')
+            f'<div class="ts"></div><div class="merr" role="alert"></div></form>')
 
 def entry_block(e, a, cc):
     org = (f'<a class="org" href="{esc(e["website"])}" rel="nofollow noopener">Enter on the organiser’s website ›</a>' if a["org"] else "")
@@ -710,21 +711,45 @@ def race_page(e, manifest, siblings, cols_for_event):
     setTimeout(function(){{ if (!document.hidden) location.href = store; }}, 1200);
   }});
   var mf = document.querySelector('form.mailrow');
-  if (mf) mf.addEventListener('submit', function(ev){{
-    ev.preventDefault();
-    var em = mf.querySelector('input[type=email]'), bt = mf.querySelector('button'), er = mf.querySelector('.merr'), v = em.value.trim();
-    er.textContent = '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{{2,}}$/.test(v)) {{ er.textContent = 'Please enter a valid email address.'; em.focus(); return; }}
-    bt.disabled = true; bt.textContent = 'Sending…';
-    fetch('{FN_EMAIL}', {{method: 'POST', headers: {{'Content-Type': 'application/json', 'apikey': '{ANON}', 'Authorization': 'Bearer {ANON}'}},
-      body: JSON.stringify({{action: 'subscribe', email: v, event_id: mf.getAttribute('data-event'), company: mf.querySelector('input[name=company]').value}})}})
-      .then(function(r){{ return r.json().then(function(j){{ return [r.ok, j]; }}); }})
-      .then(function(x){{
-        if (x[0] && x[1].ok) mf.innerHTML = '<div class="ok">Check your inbox. We have sent a link to confirm your address; the reminder starts once you click it.</div>';
-        else {{ er.textContent = (x[1] && x[1].error) || 'Something went wrong. Please try again.'; bt.disabled = false; bt.textContent = 'Email me'; }}
-      }})
-      .catch(function(){{ er.textContent = 'Network problem. Please try again.'; bt.disabled = false; bt.textContent = 'Email me'; }});
-  }});
+  if (mf) {{
+    // the email box, behind Cloudflare's bot check (loaded only when the runner goes to use the box, never on page view)
+    var em = mf.querySelector('input[type=email]'), bt = mf.querySelector('button'), er = mf.querySelector('.merr');
+    var tsId = null, tsToken = '', waiting = null;
+    function fail(msg) {{ er.textContent = msg; bt.disabled = false; bt.textContent = 'Email me'; }}
+    function loadCheck() {{
+      if (document.getElementById('cf-ts')) return;
+      window.rcTurnstile = function() {{
+        tsId = turnstile.render(mf.querySelector('.ts'), {{ sitekey: '{TS_SITEKEY}', appearance: 'interaction-only',
+          callback: function(t) {{ tsToken = t; if (waiting) {{ clearTimeout(waiting); waiting = null; send(); }} }},
+          'expired-callback': function() {{ tsToken = ''; }},
+          'error-callback': function() {{ tsToken = ''; if (waiting) {{ clearTimeout(waiting); waiting = null; fail('The robot check could not run. Please try again.'); }} }} }});
+      }};
+      var sc = document.createElement('script'); sc.id = 'cf-ts'; sc.async = true;
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=rcTurnstile';
+      sc.onerror = function() {{ if (waiting) {{ clearTimeout(waiting); waiting = null; fail('The robot check could not load. Please try again.'); }} }};
+      document.head.appendChild(sc);
+    }}
+    function send() {{
+      var token = tsToken; tsToken = '';
+      fetch('{FN_EMAIL}', {{method: 'POST', headers: {{'Content-Type': 'application/json', 'apikey': '{ANON}', 'Authorization': 'Bearer {ANON}'}},
+        body: JSON.stringify({{action: 'subscribe', email: em.value.trim(), event_id: mf.getAttribute('data-event'), ts_token: token, company: mf.querySelector('input[name=company]').value}})}})
+        .then(function(r){{ return r.json().then(function(j){{ return [r.ok, j]; }}); }})
+        .then(function(x){{
+          if (x[0] && x[1].ok) mf.innerHTML = '<div class="ok">Check your inbox. We have sent a link to confirm your address; the reminder starts once you click it.</div>';
+          else {{ fail((x[1] && x[1].error) || 'Something went wrong. Please try again.'); if (tsId !== null && window.turnstile) turnstile.reset(tsId); }}
+        }})
+        .catch(function(){{ fail('Network problem. Please try again.'); if (tsId !== null && window.turnstile) turnstile.reset(tsId); }});
+    }}
+    em.addEventListener('focus', loadCheck, {{once: true}});
+    mf.addEventListener('submit', function(ev){{
+      ev.preventDefault(); er.textContent = '';
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(em.value.trim())) {{ er.textContent = 'Please enter a valid email address.'; em.focus(); return; }}
+      bt.disabled = true; bt.textContent = 'Sending…';
+      if (tsToken) {{ send(); return; }}
+      loadCheck();
+      waiting = setTimeout(function() {{ waiting = null; fail('The robot check is taking too long. Please try again.'); }}, 20000);
+    }});
+  }}
 }})();
 </script>
 """ + FOOT
