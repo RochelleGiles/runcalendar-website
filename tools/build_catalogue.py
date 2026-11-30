@@ -47,6 +47,7 @@ HERO = {"US": "130th-boston-marathon", "GB": "tcs-london-marathon-2026", "AU": "
         "CA": "2026-bmo-vancouver-marathon-international", "IE": "dublin-marathon", "NZ": "new-zealand-sotheby-s-international-realty-queenstown-marathon",
         "FR": "paris-marathon", "DE": "bmw-berlin-marathon", "JP": "tokyo-marathon-2026", "ES": "valencia-marathon", "IT": "run-rome-the-marathon", "IN": "mumbai-marathon"}
 MAIN_MARKETS = ["US", "GB", "AU", "ZA", "CA", "IE", "NZ"]
+ALSO_ON = ["FR", "DE", "ES", "IT", "JP", "IN", "AE"]      # the world hub's second row: "Also on the calendar"
 # countries whose name takes "the" in a sentence ("races in the United States")
 THE = {"US", "GB", "NL", "PH", "AE", "CZ", "DO", "BS", "MV", "GM", "CD", "CF", "KM", "SC", "MH", "SB", "VG", "VI", "KY", "TC", "FO", "IM"}
 def in_country(code, name): return ("the " + name) if code in THE else name
@@ -999,6 +1000,8 @@ def main():
     # world hub
     if not ONLY:
         main_links = "".join(f'<a href="/races/{cslug(c)}/">{esc(country_name[c])}</a>' for c in MAIN_MARKETS if c in by_country)
+        # the spread, said truthfully (owner, 30 Nov 2026): these are not where we run MOST, they are also here
+        also_links = "".join(f'<a href="/races/{cslug(c)}/">{esc(country_name[c])}</a>' for c in ALSO_ON if c in by_country)
         others = sorted([c for c in by_country if c not in MAIN_MARKETS], key=lambda c: country_name[c])
         other_links = "".join(f'<a href="/races/{cslug(c)}/">{esc(country_name[c])}</a>' for c in others)
         total = sum(1 for e in events if visible_in_lists(e))
@@ -1010,6 +1013,7 @@ def main():
   {hero_block("Race calendar · Worldwide", "Running races around the world", f"{total:,} upcoming races in {len(by_country)} countries, from the Majors to your own town's. Every date checked against the organiser. {TAGLINE}", f"Search {total:,} races…", "/races/search.json", frame(manifest, hero_e) if hero_e else None, place_short(hero_e) if hero_e else "")}
   <div class="box">
     <div class="label">Where RunCalendar runs most</div><div class="pills">{main_links}</div>
+    {('<div class="label">Also on the calendar</div><div class="pills">' + also_links + '</div>') if also_links else ''}
     <div class="label">Every country</div><div class="states">{other_links}</div>
   </div>
 </div>
