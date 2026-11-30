@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your reminder — RunCalendar</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://runcalendar.com/email-confirm/">
+<link rel="icon" href="/assets/appicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/appicon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared.css">
+<style>
+.content a.in{color:var(--green); font-weight:700; text-decoration:none;}
+.stopbtn{margin-top:22px; background:var(--ink); color:#fff; font-family:inherit; font-size:16px; font-weight:800; border:none; border-radius:14px; padding:14px 22px; cursor:pointer;}
+.stopbtn:disabled{opacity:.6; cursor:default;}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navin">
+  <a class="brand" href="/"><div class="mark"></div>RunCalendar</a>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+</div></nav>
+
+<div class="pagehead wrap">
+  <h1 id="h">Confirm your reminder</h1>
+  <p class="sub" id="p">One click, and we will email you about this race. Two emails at most, and a link to stop in each.</p>
+</div>
+<div class="content">
+  <button class="stopbtn" id="b" type="button" style="background:var(--green)">Yes, send me the reminder</button>
+  <p id="app" style="display:none">On iPhone? The RunCalendar app does this for every race you save, with no email needed. <a class="in" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=email-alert">Get the app ›</a></p>
+</div>
+
+<footer><div class="wrap fin">
+  <div>© 2026 RunCalendar · Net Project Limited</div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+
+<script>
+(function(){
+  // "Tell me by email" (owner sign-off 30 Nov 2026): the link in the email lands here; this page asks the email-alerts function.
+  var FN='https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw';
+  var t=(location.hash.match(/t=([0-9a-f-]{36})/i)||[])[1] || new URLSearchParams(location.search).get('t');
+  var $=function(id){return document.getElementById(id);};
+  function call(action){ return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},body:JSON.stringify({action:action,token:t})}).then(function(r){return r.json();}); }
+  var b=$('b');
+  function gone(){ $('h').textContent='This link has expired.'; $('p').textContent='The reminder was stopped, or the request was never confirmed and has been deleted. You can ask again on the race’s page.'; b.style.display='none'; }
+  if(!t||!/^[0-9a-f-]{36}$/i.test(t)){ gone(); return; }
+  b.addEventListener('click',function(){
+    b.disabled=true; b.textContent='Confirming…';
+    call('confirm').then(function(j){
+      if(!j||!j.ok){ gone(); return; }
+      $('h').innerHTML='You’re <span class="g">set.</span>';
+      var name=String(j.name), race=(name.indexOf(String(j.year))>=0?name:'the '+j.year+' '+name.replace(/^the\s+/i,''));
+      var opens=j.is_reg?'registration opens':'entries open', closes=j.is_reg?'it closes':'they close';
+      $('p').textContent=j.wants_opens
+        ? 'We will email you when '+opens+' for '+race+', and again three days before '+closes+'. Two emails at most.'
+        : 'We will email you three days before '+(j.is_reg?'registration closes':'entries close')+' for '+race+'. One email.';
+      b.style.display='none'; $('app').style.display='block';
+    }).catch(function(){ b.disabled=false; b.textContent='Yes, send me the reminder'; $('p').textContent='Something went wrong. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop a reminder — RunCalendar</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://runcalendar.com/email-stop/">
+<link rel="icon" href="/assets/appicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/appicon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared.css">
+<style>
+.content a.in{color:var(--green); font-weight:700; text-decoration:none;}
+.stopbtn{margin-top:22px; background:var(--ink); color:#fff; font-family:inherit; font-size:16px; font-weight:800; border:none; border-radius:14px; padding:14px 22px; cursor:pointer;}
+.stopbtn:disabled{opacity:.6; cursor:default;}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navin">
+  <a class="brand" href="/"><div class="mark"></div>RunCalendar</a>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+</div></nav>
+
+<div class="pagehead wrap">
+  <h1 id="h">Stop this reminder?</h1>
+  <p class="sub" id="p">We will send no more emails about this race and delete your address from the reminder.</p>
+</div>
+<div class="content">
+  <button class="stopbtn" id="b" type="button">Stop these emails</button>
+</div>
+
+<footer><div class="wrap fin">
+  <div>© 2026 RunCalendar · Net Project Limited</div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+
+<script>
+(function(){
+  // "Tell me by email" (owner sign-off 30 Nov 2026): the link in the email lands here; this page asks the email-alerts function.
+  var FN='https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw';
+  var t=(location.hash.match(/t=([0-9a-f-]{36})/i)||[])[1] || new URLSearchParams(location.search).get('t');
+  var $=function(id){return document.getElementById(id);};
+  function call(action){ return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},body:JSON.stringify({action:action,token:t})}).then(function(r){return r.json();}); }
+  var b=$('b');
+  function gone(){ $('h').textContent='Already stopped.'; $('p').textContent='This reminder is no longer on our list, and your address is not held for it.'; b.style.display='none'; }
+  if(!t||!/^[0-9a-f-]{36}$/i.test(t)){ gone(); return; }
+  b.addEventListener('click',function(){
+    b.disabled=true; b.textContent='Stopping…';
+    call('stop').then(function(j){
+      if(!j||!j.ok){ gone(); return; }
+      $('h').innerHTML='<span class="g">Stopped.</span>';
+      $('p').textContent='You will get no more emails about '+j.name+', and we have deleted your address from this reminder.';
+      b.style.display='none';
+    }).catch(function(){ b.disabled=false; b.textContent='Stop these emails'; $('p').textContent='Something went wrong. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>

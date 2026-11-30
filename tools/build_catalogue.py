@@ -20,6 +20,7 @@ REST = "https://rteqvslwxgsgvccrgtzg.supabase.co/rest/v1"
 ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZXF2c2x3eGdzZ3ZjY3JndHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NDExOTUsImV4cCI6MjA1OTIxNzE5NX0.9nS2ATC2p2bfruWNhKylrIPamtYfnb6hTSyv5GC5Ksw"
 BUCKET = "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public"
 MANIFEST = BUCKET + "/web-assets/sat/manifest.json"
+FN_EMAIL = "https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts"
 SITE = "https://runcalendar.com"
 STORE = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct="
 TAGLINE = "Your next race, seen from above."
@@ -547,18 +548,19 @@ def entry_answer(e, name, cname):
     place = place_short(e) or cname
     race_day = (f"Race day is {d(e['next_event_date']).strftime('%A %-d %B')}" + (f" in {place}" if place else "") + ".") if confirmed else f"Race day is in {month_year(e['next_event_date'])}."
     rel = lambda s: (relative(s)[:1].upper() + relative(s)[1:]) if relative(s) else ""
-    a = {"label": f"{year} {noun}", "neutral": False, "org": False, "button": f"Tell me the morning {it} open{'s' if reg else ''}"}
+    a = {"label": f"{year} {noun}", "neutral": False, "org": False, "mail": None, "reg": reg, "button": f"Tell me the morning {it} open{'s' if reg else ''}"}
     if sold:
         a.update(tail="sold out", big="Sold out", sub="Save the race, tell us you want a place, and we tell you if a way in opens.", neutral=True,
                  button="Tell me if a way in opens",
                  desc=f"{the_race[:1].upper() + the_race[1:]} is sold out. {race_day} Save it and RunCalendar tells you if a way in opens.")
     elif opens and d(opens) >= TODAY and state in (None, "not_yet_open"):
         a.update(tail=f"{noun} open{'s' if reg else ''} {short(opens)}", big=f"Open{'s' if reg else ''} {full(opens)}", sub=rel(opens) + ".",
-                 desc=f"{Noun} for {the_race} open{'s' if reg else ''} {d(opens).strftime('%A %-d %B %Y')}. {race_day} Get told the morning {it} open{'s' if reg else ''}.")
+                 desc=f"{Noun} for {the_race} open{'s' if reg else ''} {d(opens).strftime('%A %-d %B %Y')}. {race_day} Get told the morning {it} open{'s' if reg else ''}.", mail="dated")
     elif state == "open" and not (closes and d(closes) < TODAY):
         dist = dist_line(e)
         if closes:
             remind = (d(closes) - TODAY).days > 3      # the app's closing reminder fires three days before
+            if remind: a["mail"] = "closes"
             a.update(tail=f"{noun} {'is' if reg else 'are'} open, close{'s' if reg else ''} {short(closes)}", big="Open now",
                      sub=f"Closes {full(closes)}, {relative(closes)}.", button=f"Remind me before {it} close{'s' if reg else ''}" if remind else "Save to my season",
                      desc=f"{Noun} for {the_race} {'is' if reg else 'are'} open and close{'s' if reg else ''} {d(closes).strftime('%A %-d %B %Y')}. {race_day}" + (f" {dist}." if dist else ""))
@@ -572,7 +574,7 @@ def entry_answer(e, name, cname):
                  desc=f"{Noun} for {the_race} {'is' if reg else 'are'} closed. {race_day} Save it and RunCalendar tells you when next year's open{'s' if reg else ''}.")
     elif state == "not_yet_open" and not opens:
         a.update(tail=f"when {'does' if reg else 'do'} {noun} open?", big="Not announced yet",
-                 sub=f"The organiser has not said when {it} open{'s' if reg else ''}. Save the race and we watch their page for you.",
+                 sub=f"The organiser has not said when {it} open{'s' if reg else ''}. Save the race and we watch their page for you.", mail="undated",
                  desc=f"{the_race[:1].upper() + the_race[1:]} is {d(e['next_event_date']).strftime('%A %-d %B') if confirmed else 'in ' + month_year(e['next_event_date'])}. The organiser has not announced when {noun} open{'s' if reg else ''}. Save it and RunCalendar tells you the morning {it} do{'es' if reg else ''}.")
     else:
         return None
@@ -583,11 +585,26 @@ def entry_answer(e, name, cname):
     a["title"] = t + " | RunCalendar" if len(t) + 14 <= 62 else t
     return a
 
+def mail_row(e, a):
+    # "Tell me by email" (owner sign-off 30 Nov 2026, Design/website_email_alerts_wording.html): for the runner without an
+    # iPhone. Two emails at most, double opt-in, the address used for nothing else. The email-alerts edge function is the
+    # only door; the wording here must stay in step with it and with the Privacy page.
+    if not a.get("mail"): return ""
+    reg = a["reg"]; opens = "registration opens" if reg else "entries open"; closes = "it closes" if reg else "they close"
+    promise = {"dated": f"Two emails at most: the morning {opens}, and three days before {closes}.",
+               "undated": f"We check the organiser’s page each night and email you when {opens}, and again three days before {closes}.",
+               "closes": f"One email, three days before {'registration closes' if reg else 'entries close'}."}[a["mail"]]
+    return (f'<form class="mailrow" data-event="{e["id"]}" novalidate><div class="lab">Not on iPhone? <span>Get the reminder by email.</span></div>'
+            f'<div class="f"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Your email address" required>'
+            f'<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Email me</button></div>'
+            f'<div class="fine">{promise} We use your address for nothing else. <a href="/privacy/">Privacy</a></div>'
+            f'<div class="merr" role="alert"></div></form>')
+
 def entry_block(e, a, cc):
     org = (f'<a class="org" href="{esc(e["website"])}" rel="nofollow noopener">Enter on the organiser’s website ›</a>' if a["org"] else "")
     return (f'<div class="entry{" neutral" if a["neutral"] else ""}"><div class="q">{esc(a["label"])}</div><div class="a">{esc(a["big"])}</div>'
             + (f'<div class="b">{esc(a["sub"])}</div>' if a["sub"] else "")
-            + f'<div class="go"><a class="savebtn" id="open" href="{STORE}web-{cc}-race">{esc(a["button"])}</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div>{org}</div>')
+            + f'<div class="go"><a class="savebtn" id="open" href="{STORE}web-{cc}-race">{esc(a["button"])}</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div>{org}{mail_row(e, a)}</div>')
 
 # ---------------------------------------------------------------- race page
 def race_page(e, manifest, siblings, cols_for_event):
@@ -689,6 +706,22 @@ def race_page(e, manifest, siblings, cols_for_event):
     ev.preventDefault();
     var f = document.createElement('iframe'); f.style.display = 'none'; f.src = deep; document.body.appendChild(f);
     setTimeout(function(){{ if (!document.hidden) location.href = store; }}, 1200);
+  }});
+  var mf = document.querySelector('form.mailrow');
+  if (mf) mf.addEventListener('submit', function(ev){{
+    ev.preventDefault();
+    var em = mf.querySelector('input[type=email]'), bt = mf.querySelector('button'), er = mf.querySelector('.merr'), v = em.value.trim();
+    er.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{{2,}}$/.test(v)) {{ er.textContent = 'Please enter a valid email address.'; em.focus(); return; }}
+    bt.disabled = true; bt.textContent = 'Sending…';
+    fetch('{FN_EMAIL}', {{method: 'POST', headers: {{'Content-Type': 'application/json', 'apikey': '{ANON}', 'Authorization': 'Bearer {ANON}'}},
+      body: JSON.stringify({{action: 'subscribe', email: v, event_id: mf.getAttribute('data-event'), company: mf.querySelector('input[name=company]').value}})}})
+      .then(function(r){{ return r.json().then(function(j){{ return [r.ok, j]; }}); }})
+      .then(function(x){{
+        if (x[0] && x[1].ok) mf.innerHTML = '<div class="ok">Check your inbox. We have sent a link to confirm your address; the reminder starts once you click it.</div>';
+        else {{ er.textContent = (x[1] && x[1].error) || 'Something went wrong. Please try again.'; bt.disabled = false; bt.textContent = 'Email me'; }}
+      }})
+      .catch(function(){{ er.textContent = 'Network problem. Please try again.'; bt.disabled = false; bt.textContent = 'Email me'; }});
   }});
 }})();
 </script>

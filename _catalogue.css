@@ -180,3 +180,16 @@ ol.things li:before{content:counter(n);width:34px;height:34px;border-radius:99px
 .omore .races .race:first-child{border-top:1px solid var(--hairline)}
 .omore .oday + .races .race:first-child{border-top:0}
 @media(max-width:720px){.ocount{grid-template-columns:repeat(2,1fr)}.owk h1{font-size:32px}.owk{padding-top:22px}}
+
+.mailrow{border-top:1px solid #BFE4D6;margin-top:16px;padding-top:14px}
+.entry.neutral .mailrow{border-top-color:var(--hairline)}
+.mailrow .lab{font-size:14px;font-weight:800;color:var(--ink)}.mailrow .lab span{font-weight:600;color:var(--secondary)}
+.mailrow .f{display:flex;gap:8px;margin-top:10px;max-width:480px}
+.mailrow input[type=email]{flex:1;min-width:0;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--hairline);border-radius:12px;padding:12px 14px}
+.mailrow input[type=email]:focus{outline:none;border-color:var(--green)}
+.mailrow .hp{position:absolute;left:-9999px;opacity:0}
+.mailrow button{font-family:inherit;cursor:pointer;background:var(--ink);color:#fff;font-weight:800;font-size:14.5px;padding:12px 16px;border-radius:12px;border:0;white-space:nowrap}
+.mailrow button:disabled{opacity:.6;cursor:default}
+.mailrow .fine{font-size:12px!important;color:var(--muted);margin-top:8px!important;line-height:1.5}.mailrow .fine a{color:var(--secondary);font-weight:600;text-decoration:underline}
+.mailrow .merr{font-size:13px;font-weight:700;color:#B3261E;margin-top:6px}.mailrow .merr:empty{display:none}
+.mailrow .ok{font-size:14.5px;font-weight:700;color:var(--greenDeep);line-height:1.5}
