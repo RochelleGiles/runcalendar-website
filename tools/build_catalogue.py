@@ -23,7 +23,7 @@ MANIFEST = BUCKET + "/web-assets/sat/manifest.json"
 FN_EMAIL = "https://rteqvslwxgsgvccrgtzg.supabase.co/functions/v1/email-alerts"
 SITE = "https://runcalendar.com"
 STORE = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct="
-TAGLINE = "Your next race, seen from above."
+TAGLINE = "Save a race and RunCalendar tells you the morning entries open."      # was "Your next race, seen from above." until 30 Nov 2026 (owner): the site says one thing now
 TODAY = datetime.date.today()
 HORIZON_HIDE_DAYS = 60          # a provisional date inside 60 days is hidden from lists (app rule 2026-09-04)
 COMING_UP = 10

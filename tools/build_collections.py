@@ -13,7 +13,7 @@ SITE = "https://runcalendar.com"
 STORE = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct="
 ROOT = os.environ.get("SITE_ROOT") or os.path.join(os.path.dirname(__file__), "..", "..", "website")
 TODAY = datetime.date.today()
-TAGLINE = "Your next race, seen from above."
+TAGLINE = "Save a race and RunCalendar tells you the morning entries open."      # was "Your next race, seen from above." until 30 Nov 2026 (owner): the site says one thing now
 
 CC = {"US": ("us", "United States", "the United States", "en-US"), "AU": ("au", "Australia", "Australia", "en-AU"),
       "ZA": ("za", "South Africa", "South Africa", "en-ZA"), "GB": ("uk", "United Kingdom", "the UK", "en-GB"),
