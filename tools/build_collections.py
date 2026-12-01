@@ -88,14 +88,24 @@ def head(title, desc, canonical, lang="en", extra="", noindex=False, ld=None, og
 <body>
 <nav><div class="wrap navin">
   <a class="brand" href="/"><span class="mark"></span>RunCalendar</a>
-  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">Entry alerts</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
+  <div class="navlinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/entry-alerts/">For organisers</a><a href="/add-event/">Add your event</a><a class="navcta" href="/#download">Get the app</a></div>
 </div></nav>
 """
 
 FOOT = """<footer><div class="wrap fin">
   <div>© 2026 RunCalendar · Net Project Limited</div>
-  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">Entry alerts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">For organisers</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script>
+(function(){
+  // not on an iPhone (owner, 1 Dec 2026): "Save in RunCalendar" reads "See race"; the link lands on the race page's email box
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  document.querySelectorAll('a.save[data-alt]').forEach(function(a){
+    a.href = a.getAttribute('data-alt'); a.textContent = a.getAttribute('data-altlabel'); a.classList.add('see');
+  });
+})();
+</script>
 </body></html>
 """
 
@@ -132,6 +142,7 @@ ul.races{list-style:none}
 .acts{padding-top:2px}
 .save{background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px;text-decoration:none;white-space:nowrap;display:inline-block}
 .save:hover{background:var(--greenDeep)}
+.save.see{background:var(--surface);color:var(--ink)}.save.see:hover{background:var(--hairline)}
 .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .more a{font-size:13.5px;font-weight:700;color:var(--greenDeep);background:var(--greenTint);padding:8px 13px;border-radius:99px;text-decoration:none}
 .dl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -174,7 +185,7 @@ def collection_page(c, evs, siblings, all_by_slug):
         rows.append(f'''<li class="race">
   {date_html}
   <div class="t"><h3><a href="{href}">{esc(e["name"])}</a></h3><div class="meta">{place}{(" · " + esc(dist)) if dist else ""}</div>{hook}</div>
-  <div class="acts"><a class="save" href="{href}">Save in RunCalendar</a></div>
+  <div class="acts"><a class="save" href="{href}" data-alt="{href}#email" data-altlabel="See race">Save in RunCalendar</a></div>
 </li>''')
     crumbs = f'<a href="/collections/">Collections</a><span>›</span>' + (f'<a href="/collections/{cc}/">{esc(cname)}</a><span>›</span>' if iso else "") + esc(c["title"])
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"] + (f" — {c['subtitle']}" if c.get("subtitle") else ""),
