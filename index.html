@@ -326,6 +326,28 @@
   @media(max-width:980px){ nav .navlinks a:not(.navcta){display:none;} }
   @media(max-width:720px){ nav .navin{height:64px;} nav .brand{height:40px; padding:2.8px 0 0 50px; font-size:24.1px;} nav .brand .mark{width:40px; height:40px; border-radius:11px;} nav .brand::after{font-size:14.3px; margin-top:7.4px;} nav .navcta{height:34px; border-radius:9px; padding:0 10px; font-size:13px;} nav .navcta::after{font-size:10px; margin-top:0;} }
 </style>
+<style id="door-photo">
+  /* THE FIRST SCREEN ON A PHOTOGRAPH (owner, 1 Dec 2026: "I actually really like the dramatic B ... it certainly has impact").
+     Our own photograph (Worth the flight), darkened; white words; the reminder arriving under the headline. */
+  .door{position:relative; color:#fff; background:#10201b url("/assets/home-door-2400.jpg") center 40%/cover no-repeat; padding:70px 0 56px;}
+  .door:before{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,14,12,.50) 0%,rgba(6,14,12,.62) 60%,rgba(6,14,12,.78) 100%);}
+  .door .wrap{position:relative;}
+  .door .stats{background:rgba(255,255,255,.16); color:#fff;}
+  .door h1{color:#fff;} .door h1 .g{color:#8FE6C4;}      /* our green lightened for a dark ground; the brand green fails on the photograph */
+  .door .lede{color:rgba(255,255,255,.92);}
+  .dsearch input{border-color:#fff;}
+  .door .freeline{color:rgba(255,255,255,.8);}
+  .dremind{max-width:400px; margin:22px auto 0; min-height:66px;}
+  .rmd{display:flex; gap:11px; align-items:center; background:rgba(255,255,255,.95); color:#1C1B18; border-radius:22px; padding:12px 14px; text-align:left; box-shadow:0 14px 40px rgba(0,0,0,.35); opacity:0; text-decoration:none;}
+  .rmd.in{animation:rmddrop 3.6s ease both;}
+  @keyframes rmddrop{0%{transform:translateY(-22px) scale(.96); opacity:0} 9%{transform:none; opacity:1} 88%{transform:none; opacity:1} 100%{transform:translateY(6px); opacity:0}}
+  .rmd img{width:40px; height:40px; border-radius:10px; flex:none;}
+  .rmd .rmt{flex:1; min-width:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;}
+  .rmd .rm1{display:flex; justify-content:space-between; font-size:13.5px;} .rmd .rm1 b{font-weight:600;} .rmd .rm1 span{opacity:.55;}
+  .rmd .rm2{font-size:14.5px; font-weight:700; margin-top:1px;} .rmd .rm3{font-size:14.5px; opacity:.92; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  @media (prefers-reduced-motion:reduce){ .rmd.in{animation:none; opacity:1;} }
+  @media (max-width:720px){ .door{padding:26px 0 26px; background-image:url("/assets/home-door-1200.jpg");} .dremind{margin-top:14px;} }
+</style>
 </head>
 <body>
 
@@ -338,6 +360,7 @@
 <section class="door"><div class="wrap">
   <div class="stats"><!-- CATALOGUE-ROUND:START -->14,700+<!-- CATALOGUE-ROUND:END --> races · <!-- CATALOGUE-NC:START -->128<!-- CATALOGUE-NC:END --> countries<span class="sep3"> · </span><span class="chk">every date checked with the organiser</span></div>
   <h1>Find your race.<span class="g">Hear the morning it opens.</span></h1>
+  <div class="dremind" id="dremind" aria-hidden="true"><div class="rmd"><img src="/assets/appicon.png" alt=""><div class="rmt"><div class="rm1"><b>RunCalendar</b><span>now</span></div><div class="rm2">Registration opens today</div><div class="rm3" id="rmrace"></div></div></div></div>
   <p class="lede">From your local 5K to the world’s great marathons. See where each one runs from above, save the one you want, and never miss entry day.</p>
   <form class="dsearch" id="dsearch" action="/races/" method="get" role="search">
     <input type="search" name="q" id="dq" placeholder="Search for your race…" autocomplete="off" aria-label="Search for a race to see when entries open">
@@ -498,5 +521,21 @@
   <div class="flinks"><a href="/races/">Races</a><a href="/opening-this-week/">Opening this week</a><a href="/collections/">Collections</a><a href="/guides/">Race guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/add-event/">Add your event</a><a href="/entry-alerts/">For organisers</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
 
+<script>
+(function(){
+  // The reminder under the headline: what a runner who saved the race receives at 8 am on its opening day. The names
+  // are this week's real openings, read from the strip below (rebuilt nightly); nothing is typed in here.
+  var box = document.getElementById('dremind'); if (!box) return;
+  var card = box.querySelector('.rmd'), slot = document.getElementById('rmrace'), seen = {}, races = [];
+  document.querySelectorAll('.dtick .tk').forEach(function(t){
+    var st = t.querySelector('b'), nm = t.querySelector('i');
+    if (st && nm && /^Opens /.test(st.textContent) && !seen[nm.textContent]) { seen[nm.textContent] = 1; races.push(nm.textContent); }
+  });
+  if (!races.length) { box.style.display = 'none'; return; }
+  var i = 0; slot.textContent = races[0]; card.classList.add('in');
+  if (races.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
+    setInterval(function(){ i = (i + 1) % races.length; card.classList.remove('in'); void card.offsetWidth; slot.textContent = races[i]; card.classList.add('in'); }, 3600);
+})();
+</script>
 </body>
 </html>
