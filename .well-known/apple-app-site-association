@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BRHCKFR8G2.nz.netproject.runcalendar"],
+        "components": [
+          { "/": "/race/*", "comment": "A race page and its guide open in RunCalendar when the app is installed." }
+        ]
+      }
+    ]
+  }
+}
