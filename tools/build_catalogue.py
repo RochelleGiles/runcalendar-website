@@ -942,6 +942,58 @@ def home_wall(by_country, manifest):
     return f'<div class="run">{first}<span class="again" aria-hidden="true">{again}</span></div>'
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- the world Races page (owner: "Go ahead and build it", 1 Dec 2026)
+# A page called Races showed no race: a grey box of country names. Now, under the search: a row of real races a visitor
+# can still enter, then the seven main countries as photograph tiles (her picks, our own guide photographs), then the
+# rest of the directory.
+# OPEN FOR ENTRY NOW, chosen every night, never by hand: registration reads open (and not sold out), the day is
+# confirmed and at least two days off; races with a published guide lead, then core races; soonest race day first;
+# no more than two from one country; eight shown, in date order. A race leaves when it closes, sells out or is run.
+NOW_SHOW = 8
+def open_now(events, manifest):
+    pool = []
+    for e in events:
+        if not visible_in_lists(e) or not e.get("next_date_confirmed") or not frame(manifest, e): continue
+        ed = edition(e)
+        if ed.get("registration_state") != "open" or ed.get("sold_out"): continue
+        if (d(e["next_event_date"]) - TODAY).days < 2: continue
+        if e["id"] not in GUIDES and e.get("tier") != "core": continue
+        pool.append(e)
+    pool.sort(key=lambda e: (e["id"] not in GUIDES, e["next_event_date"], ename(e).lower()))
+    picks, per = [], collections.Counter()
+    for e in pool:
+        if per[iso(e)] >= 2: continue
+        picks.append(e); per[iso(e)] += 1
+        if len(picks) == NOW_SHOW: break
+    picks.sort(key=lambda e: (e["next_event_date"], ename(e).lower()))
+    cards = []
+    for e in picks:
+        reg = iso(e) in ("US", "CA"); ed = edition(e); rc = ed.get("registration_closes")
+        st = ("Registration open" if reg else "Entries open") + (f" · closes {d(rc).strftime('%a %-d %b')}" if rc and d(rc) >= TODAY else "")
+        where = place_short(e) or ""
+        cname = (e.get("country") or {}).get("name") or ""
+        if cname and iso(e) not in ("US",) and cname not in where: where = (where + ", " + cname) if where else cname
+        cards.append(f'<a class="nw" href="/race/{e["slug"]}/"><span class="im"><img src="{esc(frame(manifest, e))}" alt="{esc(ename(e))} from above"></span>'
+                     f'<b>{esc(ename(e))}</b><span class="m">{esc(weekday_date(e["next_event_date"], False))} · {esc(where)}</span><span class="s">{esc(st)}</span></a>')
+    return "".join(cards)
+
+# The seven main countries, each pictured by the race the owner named (1 Dec 2026). Matched by the race's display name,
+# never by slug (slugs roll with editions); the photograph is that race's guide photograph from our own bucket.
+TILE_RACE = {"US": "New York City Marathon", "GB": "London Marathon", "AU": "Sydney Marathon", "ZA": "Cape Town Marathon",
+             "CA": "Vancouver Marathon", "IE": "Dublin Marathon", "NZ": "Queenstown Marathon"}
+def country_tiles(by_country, country_name):
+    tiles = []
+    for k, code in enumerate(MAIN_MARKETS):
+        if code not in by_country: continue
+        want = TILE_RACE.get(code)
+        e = next((x for x in by_country[code] if ename(x) == want and (GUIDES.get(x["id"]) or {}).get("hero_image_url")), None)
+        if not e:      # the named race has no photograph today: any guide photograph from that country, else a plain tile
+            e = next((x for x in by_country[code] if (GUIDES.get(x["id"]) or {}).get("hero_image_url")), None)
+        img = f'<img src="{esc(GUIDES[e["id"]]["hero_image_url"])}" alt="{esc(ename(e))}" loading="lazy">' if e else ""
+        cap = f'<i>{esc(ename(e))}</i>' if e else ""
+        tiles.append(f'<a class="cy{" big" if k == 0 else ""}" href="/races/{cslug(code)}/">{img}<span class="sc"></span><span class="tx"><b>{esc(country_name[code])}</b>{cap}</span></a>')
+    return "".join(tiles)
+
 def main():
     os.makedirs(ROOT, exist_ok=True)
     with open(os.path.join(ROOT, "_catalogue.css"), "w") as f: f.write(open(CSS_SRC).read())
@@ -1062,14 +1114,17 @@ def main():
         others = sorted([c for c in by_country if c not in MAIN_MARKETS], key=lambda c: country_name[c])
         other_links = "".join(f'<a href="/races/{cslug(c)}/">{esc(country_name[c])}</a>' for c in others)
         total = sum(1 for e in events if visible_in_lists(e))
+        now_html = open_now(events, manifest); tiles_html = country_tiles(by_country, country_name)
         hero_e = next((e for e in by_country.get("US", []) if e["slug"] == HERO["US"]), None)
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Running races around the world", "url": SITE + "/races/"}
         body = head("Running races around the world — the RunCalendar race calendar | RunCalendar", f"{total:,} upcoming running races in {len(by_country)} countries, every date checked against the organiser. {TAGLINE}", "/races/", ld=ld, og_image=frame(manifest, hero_e) if hero_e else None) + f"""
 <div class="wrap">
   <div class="crumbs wide">Races</div>
   {hero_block("Race calendar · Worldwide", "Running races around the world", f"{total:,} upcoming races in {len(by_country)} countries, from the Majors to your own town's. Every date checked against the organiser. {TAGLINE}", f"Search {total:,} races…", "/races/search.json", frame(manifest, hero_e) if hero_e else None, place_short(hero_e) if hero_e else "")}
+  {('<div class="label nowlab">Open for entry now</div><div class="nowrow">' + now_html + '</div>') if now_html else ''}
+  <div class="label">Where RunCalendar runs most</div>
+  <div class="cygrid">{tiles_html}</div>
   <div class="box">
-    <div class="label">Where RunCalendar runs most</div><div class="pills">{main_links}</div>
     {('<div class="label">Also on the calendar</div><div class="pills">' + also_links + '</div>') if also_links else ''}
     <div class="label">Every country</div><div class="states">{other_links}</div>
   </div>

@@ -208,3 +208,26 @@ ol.things li:before{content:counter(n);width:34px;height:34px;border-radius:99px
 @media(max-width:720px){.closecard{padding:22px 20px}.closecard .tx b{font-size:23px}.closecard .get{width:100%}}
 
 .mailrow .ts{margin-top:8px}.mailrow .ts:empty{display:none}
+
+/* the world Races page: a row of races still open to enter, and the seven main countries as photograph tiles (owner, 1 Dec 2026) */
+.nowlab{margin-top:30px}
+.nowrow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px}
+.nw{display:block;text-decoration:none;color:inherit;min-width:0}
+.nw .im{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface)}
+.nw .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.nw:hover .im img{transform:scale(1.04)}
+.nw b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.25;margin-top:10px}
+.nw .m{display:block;font-size:13px;font-weight:600;color:var(--secondary);margin-top:3px}
+.nw .s{display:block;font-size:12.5px;font-weight:700;color:var(--greenDeep);margin-top:3px}
+.cygrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+.cy{position:relative;border-radius:16px;overflow:hidden;background:#2c4a3e;color:#fff;text-decoration:none;display:block}
+.cy.big{grid-column:span 2}
+.cy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.cy:hover img{transform:scale(1.04)}
+.cy .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62) 100%)}
+.cy .tx{position:absolute;left:16px;right:16px;bottom:13px}
+.cy b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cy i{display:block;font-style:normal;font-size:12.5px;font-weight:600;opacity:.9;margin-top:2px}
+.cygrid + .box{margin-top:26px}
+@media(max-width:900px){.nowrow{display:flex;overflow-x:auto;gap:12px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.nw{flex:0 0 232px;scroll-snap-align:start}
+  .cygrid{grid-template-columns:1fr 1fr;grid-auto-rows:128px;gap:10px}.cy b{font-size:17px}.cy .tx{left:12px;right:12px;bottom:10px}}
