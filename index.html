@@ -345,7 +345,9 @@
   .rmd .rmt{flex:1; min-width:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;}
   .rmd .rm1{display:flex; justify-content:space-between; font-size:13.5px;} .rmd .rm1 b{font-weight:600;} .rmd .rm1 span{opacity:.55;}
   .rmd .rm2{font-size:14.5px; font-weight:700; margin-top:1px;} .rmd .rm3{font-size:14.5px; opacity:.92; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  @media (prefers-reduced-motion:reduce){ .rmd.in{animation:none; opacity:1;} }
+  /* reduce motion (owner, 1 Dec 2026): no drop, no slide; the card fades from one race to the next */
+  @keyframes rmdfade{0%{opacity:0} 14%{opacity:1} 86%{opacity:1} 100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){ .rmd.in{animation:rmdfade 3.6s ease both;} }
   @media (max-width:720px){ .door{padding:26px 0 26px; background-image:url("/assets/home-door-1200.jpg");} .dremind{margin-top:14px;} }
 </style>
 </head>
@@ -533,7 +535,7 @@
   });
   if (!races.length) { box.style.display = 'none'; return; }
   var i = 0; slot.textContent = races[0]; card.classList.add('in');
-  if (races.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
+  if (races.length > 1)
     setInterval(function(){ i = (i + 1) % races.length; card.classList.remove('in'); void card.offsetWidth; slot.textContent = races[i]; card.classList.add('in'); }, 3600);
 })();
 </script>
