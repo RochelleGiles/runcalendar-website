@@ -356,6 +356,63 @@
   @media (prefers-reduced-motion:reduce){ .rmd.in{animation:none; opacity:1;} }   /* no drop; the name still fades */
   @media (max-width:720px){ .door{padding:26px 0 26px; background-image:url("/assets/home-door-1200.jpg");} .dremind{margin-top:14px;} }
 </style>
+<!-- BRAND LABELS (owner, 2 Dec 2026): tells search engines that RunCalendar is a name, whose site this is, and which profiles are ours.
+     No race counts in here: nothing in this block needs the nightly. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://runcalendar.com/#org",
+   "name": "RunCalendar",
+   "alternateName": [
+    "Run Calendar",
+    "RunCalendar app"
+   ],
+   "legalName": "Net Project Limited",
+   "url": "https://runcalendar.com/",
+   "logo": "https://runcalendar.com/assets/appicon.png",
+   "slogan": "Never miss entry day",
+   "sameAs": [
+    "https://apps.apple.com/app/id6726998429",
+    "https://www.youtube.com/@runcalendarapp",
+    "https://www.instagram.com/run.calendar/",
+    "https://www.tiktok.com/@run.calendar"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://runcalendar.com/#site",
+   "name": "RunCalendar",
+   "alternateName": "Run Calendar",
+   "url": "https://runcalendar.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://runcalendar.com/#org"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://runcalendar.com/#app",
+   "name": "RunCalendar",
+   "operatingSystem": "iOS",
+   "applicationCategory": "SportsApplication",
+   "url": "https://runcalendar.com/",
+   "installUrl": "https://apps.apple.com/app/id6726998429",
+   "description": "Find your running race and hear the morning entries open. A race calendar for iPhone with every date checked against the organiser's own page.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://runcalendar.com/#org"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
