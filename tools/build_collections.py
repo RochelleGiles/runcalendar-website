@@ -415,6 +415,8 @@ def write_home(cols, counts):
 
 def load():
     cols = get("/event_collections?status=eq.published&select=id,slug,title,subtitle,description,hook,countries,sort_order,hero_image_url&order=sort_order,slug")
+    for c in cols:      # the website's own words where the app's would mislead (see WEB_DESCRIPTION)
+        if c["slug"] in WEB_DESCRIPTION: c["description"] = WEB_DESCRIPTION[c["slug"]]
     members = get("/event_collection_members?select=collection_id,event_id,position&limit=5000")
     ids = sorted({m["event_id"] for m in members})
     events = {}
@@ -433,6 +435,14 @@ def load():
         iso, mood = mood_of(c); return (MOOD_ORDER.index(mood) if mood in MOOD_ORDER else 99, c["slug"])
     cols.sort(key=rank)
     return cols, events, by_col, counts
+
+# THE WEBSITE'S OWN DESCRIPTION for a collection whose database text is written for the app. The app reads the same row,
+# so the row stays as it is. Fly the course (owner, 2 Dec 2026): the row says "Tap play on the race page", and a website
+# race page has no play button: the flight runs on Apple's 3D map inside the app only.
+WEB_DESCRIPTION = {
+    "fly-the-course": "Every race here carries its real course. In the RunCalendar app you can fly it from above, pause on the hills, "
+                      "and pinch in to see the streets you will run. The flight is in the app only, free on iPhone.",
+}
 
 def main():
     cols, events, by_col, counts = load()
