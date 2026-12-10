@@ -55,13 +55,13 @@ def in_country(code, name): return ("the " + name) if code in THE else name
 US_ADJ = {"Alabama":["Florida","Georgia","Mississippi","Tennessee"],"Alaska":[],"Arizona":["California","Colorado","Nevada","New Mexico","Utah"],"Arkansas":["Louisiana","Mississippi","Missouri","Oklahoma","Tennessee","Texas"],"California":["Arizona","Nevada","Oregon"],"Colorado":["Arizona","Kansas","Nebraska","New Mexico","Oklahoma","Utah","Wyoming"],"Connecticut":["Massachusetts","New York","Rhode Island"],"Delaware":["Maryland","New Jersey","Pennsylvania"],"District of Columbia":["Maryland","Virginia"],"Florida":["Alabama","Georgia"],"Georgia":["Alabama","Florida","North Carolina","South Carolina","Tennessee"],"Hawaii":[],"Idaho":["Montana","Nevada","Oregon","Utah","Washington","Wyoming"],"Illinois":["Indiana","Iowa","Kentucky","Missouri","Wisconsin"],"Indiana":["Illinois","Kentucky","Michigan","Ohio"],"Iowa":["Illinois","Minnesota","Missouri","Nebraska","South Dakota","Wisconsin"],"Kansas":["Colorado","Missouri","Nebraska","Oklahoma"],"Kentucky":["Illinois","Indiana","Missouri","Ohio","Tennessee","Virginia","West Virginia"],"Louisiana":["Arkansas","Mississippi","Texas"],"Maine":["New Hampshire"],"Maryland":["Delaware","District of Columbia","Pennsylvania","Virginia","West Virginia"],"Massachusetts":["Connecticut","New Hampshire","New York","Rhode Island","Vermont"],"Michigan":["Indiana","Ohio","Wisconsin"],"Minnesota":["Iowa","North Dakota","South Dakota","Wisconsin"],"Mississippi":["Alabama","Arkansas","Louisiana","Tennessee"],"Missouri":["Arkansas","Illinois","Iowa","Kansas","Kentucky","Nebraska","Oklahoma","Tennessee"],"Montana":["Idaho","North Dakota","South Dakota","Wyoming"],"Nebraska":["Colorado","Iowa","Kansas","Missouri","South Dakota","Wyoming"],"Nevada":["Arizona","California","Idaho","Oregon","Utah"],"New Hampshire":["Maine","Massachusetts","Vermont"],"New Jersey":["Delaware","New York","Pennsylvania"],"New Mexico":["Arizona","Colorado","Oklahoma","Texas","Utah"],"New York":["Connecticut","Massachusetts","New Jersey","Pennsylvania","Vermont"],"North Carolina":["Georgia","South Carolina","Tennessee","Virginia"],"North Dakota":["Minnesota","Montana","South Dakota"],"Ohio":["Indiana","Kentucky","Michigan","Pennsylvania","West Virginia"],"Oklahoma":["Arkansas","Colorado","Kansas","Missouri","New Mexico","Texas"],"Oregon":["California","Idaho","Nevada","Washington"],"Pennsylvania":["Delaware","Maryland","New Jersey","New York","Ohio","West Virginia"],"Rhode Island":["Connecticut","Massachusetts"],"South Carolina":["Georgia","North Carolina"],"South Dakota":["Iowa","Minnesota","Montana","Nebraska","North Dakota","Wyoming"],"Tennessee":["Alabama","Arkansas","Georgia","Kentucky","Mississippi","Missouri","North Carolina","Virginia"],"Texas":["Arkansas","Louisiana","New Mexico","Oklahoma"],"Utah":["Arizona","Colorado","Idaho","Nevada","New Mexico","Wyoming"],"Vermont":["Massachusetts","New Hampshire","New York"],"Virginia":["District of Columbia","Kentucky","Maryland","North Carolina","Tennessee","West Virginia"],"Washington":["Idaho","Oregon"],"West Virginia":["Kentucky","Maryland","Ohio","Pennsylvania","Virginia"],"Wisconsin":["Illinois","Iowa","Michigan","Minnesota"],"Wyoming":["Colorado","Idaho","Montana","Nebraska","South Dakota","Utah"]}
 
 # ---------------------------------------------------------------- fetch
-def get(path, tries=4):
+def get(path, tries=6):
     req = urllib.request.Request(REST + path, headers={"apikey": ANON, "Authorization": "Bearer " + ANON})
     for i in range(tries):
         try: return json.loads(urllib.request.urlopen(req, timeout=120).read())
         except Exception as e:
             if i == tries - 1: raise
-            print(f"  retry {i + 1} after {e}", file=sys.stderr); import time; time.sleep(3 * (i + 1))
+            print(f"  retry {i + 1} after {e}", file=sys.stderr); import time; time.sleep(5 * (i + 1))
 
 def get_all(path):
     out, off = [], 0
@@ -81,7 +81,14 @@ def fetch_events():
     q = (f"/events?select={EVENT_SELECT}&status=eq.published&or=(tier.eq.core,tier.eq.local,tier.is.null)"
          f"&next_event_date=gte.{TODAY.isoformat()}&event_editions.event_date=gte.{TODAY.isoformat()}"
          f"&event_editions.order=event_date&event_editions.limit=1&order=id")
-    return get_all(q)
+    # Pages of 500 AFTER the last id, never by offset: an offset makes the database work through every skipped race
+    # again, and 1000-row offset pages ran at its 3 s limit for public reads (nightly run #106 failed on it, 10 Dec 2026).
+    out, last = [], None
+    while True:
+        chunk = get(q + "&limit=500" + (f"&id=gt.{last}" if last else ""))
+        out += chunk
+        if len(chunk) < 500: return out
+        last = chunk[-1]["id"]
 
 def fetch_collections():
     cols = get("/event_collections?select=id,slug,title,subtitle,hook,hero_image_url,countries,sort_order,strip_order&status=eq.published&order=sort_order")
