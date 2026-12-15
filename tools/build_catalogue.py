@@ -903,6 +903,89 @@ def opening_page(code, cname, cin, lang, listed, manifest, markets):
 # Design/website_home_door_mock.html (owner: "Yes love it all - white first screen", 30 Nov 2026). The home page's
 # first screen carries a moving strip of this week's real openings, and the band under it six of them; both live
 # between markers in index.html (OPENING-STRIP, OPENING-BAND) and are refreshed here from the United States lists.
+# ---------------------------------------------------------------- New Year's Day is entry day
+# Design/website_new_years_day_mock.html (owner: "Yes, put the New Year's Day page live", 16 Dec 2026). /new-years-day/:
+# every US race whose organiser opens registration on 1 January 2027, rebuilt nightly, so a race that moves its day
+# leaves the page by itself and the words turn to "opened" after the day. Campaign token web-us-newyear.
+NY_DAY = "2027-01-01"
+NY_LEAD = ["detroit-free-press-marathon-presented-by-msufcu", "under-armour-chicago-10k", "hap-crim-festival-of-races",
+           "vail-hillclimb", "denver-mother-s-day-5k", "erie-marathon-at-presque-isle"]
+NY_NOTE = ["Detroit Free Press Marathon", "Denver Mother’s Day 5K"]      # the two reminders drawn in the hero
+NY_CSS = """
+.nyhero{background:linear-gradient(160deg,#0B6E4D,#053F2D);color:#fff}.nyhero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:68px}
+.nyhero h1{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}.nyhero h1 span{color:#8FE6C4}
+.nyhero p{font-size:18px;line-height:1.55;color:rgba(255,255,255,.9);margin-top:18px;max-width:500px}
+.nyget{display:flex;align-items:center;gap:14px;margin-top:26px}.nyget img{height:52px;width:auto;display:block}.nyget > img{width:52px;border-radius:13px}
+.nyphone{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:26px 16px 18px}
+.nyclock{text-align:center;font-weight:600;font-size:15px;color:rgba(255,255,255,.85)}.nyclock b{display:block;font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#fff;margin:2px 0 20px}
+.nynote{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.14);border-radius:18px;padding:12px 13px;margin-top:8px}.nynote img{width:38px;height:38px;border-radius:9px}.nynote div{font-size:14px;line-height:1.3;min-width:0}.nynote b{display:block;font-weight:700}
+.ny{max-width:1040px}.nyhero .wrap{max-width:1040px}.nynarrow{max-width:860px;margin:0 auto}
+.nystats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}.nystats .tile b{font-size:26px;letter-spacing:-.02em}.nystats .tile span{font-size:13px}
+.nyh{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:48px 0 4px}.nysub{font-size:15.5px;line-height:1.5;color:var(--secondary);margin-bottom:16px}
+.nybigs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.nybig{border:1px solid var(--hairline);border-radius:14px;overflow:hidden;background:#fff;color:inherit;text-decoration:none}.nybig img{width:100%;display:block}
+.nybig span{display:block;padding:12px 14px 14px}.nybig b{display:block;font-size:17px;font-weight:800;letter-spacing:-.015em;line-height:1.2}.nybig i,.nybig em{display:block;font-style:normal;font-size:13.5px;font-weight:600;color:var(--secondary);margin-top:4px}.nybig em{color:var(--greenDeep)}
+.ny .pills a span{color:var(--muted);font-weight:600}.ny .oday{font-size:17px;margin-top:30px;scroll-margin-top:14px}.ny .races .race:first-child{border-top:0}.ny .notios{font-size:15px;font-weight:600;color:var(--secondary);margin:-8px 0 16px}.ny .fine{margin-bottom:60px}
+@media(max-width:760px){.nyhero .wrap{grid-template-columns:1fr;gap:30px;padding-top:36px;padding-bottom:36px}.nyhero h1{font-size:40px}.nyhero p{font-size:16.5px}.nyclock b{font-size:52px;margin-bottom:14px}.nystats{grid-template-columns:1fr 1fr}.nybigs{grid-template-columns:1fr}}
+@media(max-width:720px){.ny .race{grid-template-columns:60px minmax(0,1fr) auto;gap:12px}.ny .acts{grid-column:auto}}
+"""
+def ny_dist(e):
+    # our Crim half marathon row is on no page we could read (16 Dec 2026): left off here until the organiser publishes its 2027 list
+    if e["slug"] == "hap-crim-festival-of-races": return "10 Mile · 5 Mile · 5K"
+    # a US page: a kids' dash of a few hundred metres is left off, and an untitled 6.4 km is the organizer's 4 mile
+    return " · ".join("4 mile" if x == "6.4 km" else x for x in dist_line(e).split(" · ") if not re.match(r"0\.\d+ km$", x))
+
+def new_year_page(listed, manifest):
+    past = TODAY >= d(NY_DAY); ok = ("not_yet_open", None) if not past else ("not_yet_open", "open", None)
+    evs = [e for e in listed if (ed := edition(e)).get("registration_opens") == NY_DAY and ed.get("registration_state") in ok and not ed.get("sold_out")]
+    if not evs: return 0
+    token = "web-us-newyear"; path = "/new-years-day/"; n = len(evs)
+    states = sorted({e["state_name"] for e in evs if e.get("state_name")})
+    has = lambda lo, hi: sum(any(lo <= (x.get("distance_km") or 0) <= hi for x in edition(e).get("event_distances") or []) for e in evs if not (lo > 20 and e["slug"] == "hap-crim-festival-of-races"))
+    when = lambda e: weekday_date(e["next_event_date"]) if e.get("next_date_confirmed") else month_year(e["next_event_date"])
+    verb = "opened" if past else "open"
+    tiles = "".join(f'<div class="tile"><b>{k}</b><span>{l}</span></div>' for k, l in
+                    [(n, f"races {verb} January 1"), (has(4.9, 5.1), "have a 5K"), (has(20.9, 21.5), "have a half marathon"), (has(42, 42.3), "have a marathon")])
+    by = {e["slug"]: e for e in evs}
+    bigs = "".join(f'<a class="nybig" href="/race/{e["slug"]}/"><img src="{esc(frame(manifest, e))}" alt="{esc(ename(e))} seen from above"><span><b>{esc(ename(e))}</b><i>{esc(when(e))} · {esc(place_short(e))}</i><em>{esc(ny_dist(e))}</em></span></a>'
+                   for e in (by[s] for s in NY_LEAD if s in by) if frame(manifest, e))
+    def nrow(e):
+        img = frame(manifest, e); sq = f'<img src="{esc(img)}" alt="" loading="lazy">' if img else '<span class="grad"></span>'; dist = ny_dist(e)
+        return f"""<li class="race">
+  <a class="sq" href="/race/{e['slug']}/">{sq}</a>
+  <div class="t"><h3><a href="/race/{e['slug']}/">{esc(ename(e))}</a></h3><div class="meta"><b>{esc(when(e))}</b> · {esc(place_short(e))}{(" · " + esc(dist)) if dist else ""}</div></div>
+  <div class="acts"><a class="save" href="{STORE}{token}"{alt_attrs(e)}>Save</a></div>
+</li>"""
+    pills = "".join(f'<a href="#{slugify(s)}">{esc(s)} <span>{sum(e.get("state_name") == s for e in evs)}</span></a>' for s in states)
+    lists = "".join(f'<h3 class="oday" id="{slugify(s)}">{esc(s)}</h3><ul class="races">{"".join(nrow(e) for e in sorted(evs, key=lambda e: e["next_event_date"]) if e.get("state_name") == s)}</ul>' for s in states)
+    badge = f'<a href="{STORE}{token}"><img src="/assets/appstore-badge-black.svg" width="156" height="52" alt="Download on the App Store"></a>'
+    notes = "".join(f'<div class="nynote"><img src="/assets/appicon-180.png" alt=""><div><b>Registration opens today</b>{x}</div></div>' for x in NY_NOTE)
+    sub = (f"{n} races across {len(states)} states opened registration on January 1. Save yours, and RunCalendar tells you before it closes." if past
+           else f"{n} races across {len(states)} states open registration on January 1. Pick yours now, and RunCalendar tells you on New Year’s morning.")
+    title = f"{n} races {verb} registration on New Year's Day 2027"
+    desc = f"Detroit Free Press Marathon, Chicago 10K and {n - 2} more US races {verb} registration on January 1, 2027. Find yours by state and get a reminder."
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "New Year's Day is entry day", "url": SITE + path, "dateModified": TODAY.isoformat()}
+    lottery = " Waldo 100K opens its entry lottery on January 1." if "waldo-100k" in by else ""
+    body = head(title, desc, path, "en-US", ld=ld).replace("</head>", f"<style>{NY_CSS}</style>\n</head>") + f"""
+<header class="nyhero"><div class="wrap"><div><h1>New Year’s Day is <span>entry day.</span></h1>
+<p>{sub}</p>
+<div class="nyget"><img src="/assets/appicon-180.png" alt="RunCalendar app icon">{badge}</div></div>
+<div class="nyphone" aria-label="What the reminder looks like"><div class="nyclock">Friday, January 1<b>8:00</b></div>{notes}</div></div></header>
+<div class="wrap ny">
+  <div class="nystats">{tiles}</div>
+  <h2 class="nyh">Start the year with one of these</h2><p class="nysub">From a Mother’s Day 5K to a marathon that crosses into Canada and back.</p>
+  <div class="nybigs">{bigs}</div>
+  <div class="nynarrow">
+    <h2 class="nyh">Find yours by state</h2><p class="nysub">{"Registration is open. Save a race and you’ll hear before it closes." if past else "Save a race now. You’ll hear the morning it opens."}</p>
+    {"" if past else '<p class="notios" hidden>Not on iPhone? Choose a race and we’ll email you the morning it opens.</p>'}
+    <div class="pills">{pills}</div>{lists}
+    {cta(token, "Save any of these in RunCalendar and your phone tells you the morning registration opens, and again before it closes.")}
+    <p class="fine">Opening dates are the organizers’ own, and some may change.{lottery} A date shown as a month only is still to be confirmed. This page is rebuilt every night. Last updated {TODAY.strftime("%B %-d, %Y")}.</p>
+  </div>
+</div>
+""" + FOOT
+    write(path, body)
+    return n
+
 HOME = {}
 def home_cards(listed, manifest):
     opens, opened, closes, sold = opening_lists(listed)
@@ -1073,6 +1156,7 @@ def main():
             markets = [(c, country_name[c]) for c in MAIN_MARKETS if c in by_country and (not ONLY or c in ONLY)]
             counts = opening_page(code, cname, cin, lang, listed, manifest, markets)
             if code == "US": HOME["cards"] = home_cards(listed, manifest)
+            if code == "US" and new_year_page(listed, manifest): sitemap_pages.append("/new-years-day/")
             print(f"   opening this week {code}: {counts[0]} opening · {counts[1]} opened · {counts[2]} closing · {counts[3]} sold out", file=sys.stderr)
             if any(counts): sitemap_pages.append(f"/opening-this-week/{cc}/")
         # month pages
