@@ -25,7 +25,7 @@ TS_SITEKEY = "0x4AAAAAAGY9fD3N0GoiA6Zt"      # Cloudflare Turnstile, the "RunCal
 SITE = "https://runcalendar.com"
 STORE = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct="
 TAGLINE = "Save a race and RunCalendar tells you the morning entries open."      # was "Your next race, seen from above." until 30 Nov 2026 (owner): the site says one thing now
-TODAY = datetime.date.today()
+TODAY = datetime.date.fromisoformat(os.environ["RC_AS_OF"]) if os.environ.get("RC_AS_OF") else datetime.date.today()      # RC_AS_OF = a pretend day, previews only
 HORIZON_HIDE_DAYS = 60          # a provisional date inside 60 days is hidden from lists (app rule 2026-09-04)
 COMING_UP = 10
 PAGE = 1000
@@ -515,6 +515,7 @@ def hub_page(path, crumbs, eyebrow, h1, sub, placeholder, index_url, hero_img, h
 <div class="wrap">
   <div class="crumbs wide">{crumbs}</div>
   {hero_block(eyebrow, h1, sub, placeholder, index_url, hero_img, hero_cap)}
+  {ny_banner() if path == "/races/us/" else ""}
   <div class="box">
     {('<div class="label">Browse by month</div><div class="pills">' + mp + '</div>') if mp else ''}
     {('<div class="label">Browse by region</div><div class="states">' + rg + '</div>') if rg else ''}
@@ -705,6 +706,7 @@ def race_page(e, manifest, siblings, cols_for_event):
     {f'<p class="hook">{esc(e["hook"])}</p>' if e.get("hook") else ''}
     {guide_row(e)}
     {save_html}
+    {ny_line(e)}
   </div>
 </div>
 
@@ -885,6 +887,7 @@ def opening_page(code, cname, cin, lang, listed, manifest, markets):
     <p class="sub">{esc(sub)}</p>
     {f'<p class="notios" hidden>Not on iPhone? Choose a race and we’ll email you the morning {"it" if reg else "they"} open{v}.</p>' if n else ''}
     <div class="pills">{pills}</div>
+    {ny_banner() if code == "US" else ""}
     <div class="ocount">{tiles}</div>
     {sec("Opening this week", f"{races(n)} · by day", opens_html) if n else ""}
     {sec("Just opened", f"{races(len(opened))} · newest first", opened_html) if opened else ""}
@@ -934,9 +937,36 @@ def ny_dist(e):
     # a US page: a kids' dash of a few hundred metres is left off, and an untitled 6.4 km is the organizer's 4 mile
     return " · ".join("4 mile" if x == "6.4 km" else x for x in dist_line(e).split(" · ") if not re.match(r"0\.\d+ km$", x))
 
+def ny_events(listed):
+    ok = ("not_yet_open", None) if TODAY < d(NY_DAY) else ("not_yet_open", "open", None)
+    return [e for e in listed if (ed := edition(e)).get("registration_opens") == NY_DAY and ed.get("registration_state") in ok and not ed.get("sold_out")]
+
+# The doors to the page (owner: "Yes, add the banners and the race page lines", 16 Dec 2026): a bar under the home page's
+# menu (between NEWYEAR markers in index.html), a banner on /races/us/ and the US opening-this-week page, one line on each
+# listed race's page. ALL COME DOWN BY THEMSELVES after NY_BANNER_END; the page itself stays.
+NY_BANNER_END = "2027-01-10"
+NY = {"ids": set()}      # filled in main() before any page is written
+def ny_fill(us_events):
+    if TODAY <= d(NY_BANNER_END): NY["ids"] = {e["id"] for e in ny_events([e for e in us_events if visible_in_lists(e)])}
+def ny_words(): return f"{len(NY['ids'])} US races {'opened registration' if TODAY >= d(NY_DAY) else 'open registration'} January&nbsp;1"
+def ny_bar():
+    if not NY["ids"]: return ""
+    return ("<style>.nybar{display:block;background:#053F2D;color:#fff;text-decoration:none;text-align:center;font-size:15.5px;font-weight:600;line-height:1.4;padding:13px 20px}"
+            ".nybar b{font-weight:800}.nybar b span{color:#8FE6C4}.nybar:hover u{text-decoration:underline}.nybar u{text-decoration:none;white-space:nowrap}@media(max-width:720px){.nybar{font-size:14px;padding:11px 16px}.nybar b{display:block;font-size:15.5px}}</style>"
+            f'<a class="nybar" href="/new-years-day/"><b>New Year’s Day is <span>entry day.</span></b> {ny_words()} <u>›</u></a>')
+def ny_banner():
+    if not NY["ids"]: return ""
+    return ("<style>.nyban{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;background:linear-gradient(160deg,#0B6E4D,#053F2D);color:#fff;text-decoration:none;border-radius:16px;padding:18px 22px;margin-top:22px}"
+            ".nyban b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}.nyban b span{color:#8FE6C4}.nyban i{display:block;font-style:normal;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.9);margin-top:4px}"
+            ".nyban em{font-style:normal;font-size:14.5px;font-weight:700;background:#fff;color:#01754F;border-radius:999px;padding:9px 16px;white-space:nowrap}@media(max-width:720px){.nyban{padding:16px}.nyban b{font-size:18px}}</style>"
+            f'<a class="nyban" href="/new-years-day/"><div><b>New Year’s Day is <span>entry day.</span></b><i>{ny_words()}</i></div><em>See them ›</em></a>')
+def ny_line(e):
+    if e["id"] not in NY["ids"]: return ""
+    return f'<p style="margin-top:14px;font-size:15px;font-weight:700"><a href="/new-years-day/" style="color:var(--greenDeep);text-decoration:none">One of {len(NY["ids"])} US races {"that opened" if TODAY >= d(NY_DAY) else "opening"} on New Year’s Day ›</a></p>'
+
 def new_year_page(listed, manifest):
-    past = TODAY >= d(NY_DAY); ok = ("not_yet_open", None) if not past else ("not_yet_open", "open", None)
-    evs = [e for e in listed if (ed := edition(e)).get("registration_opens") == NY_DAY and ed.get("registration_state") in ok and not ed.get("sold_out")]
+    past = TODAY >= d(NY_DAY)
+    evs = ny_events(listed)
     if not evs: return 0
     token = "web-us-newyear"; path = "/new-years-day/"; n = len(evs)
     states = sorted({e["state_name"] for e in evs if e.get("state_name")})
@@ -1116,6 +1146,7 @@ def main():
 
     world_idx = []
 
+    ny_fill(by_country.get("US", []))
     for code in codes:
         if ONLY and code not in ONLY: continue
         evs = by_country[code]; cname = country_name[code]; cc = cslug(code); lang = lang_of(code); cin = in_country(code, cname)
@@ -1276,6 +1307,7 @@ def main():
                 h2 = re.sub(r"(<!-- OPENING-N:START -->).*?(<!-- OPENING-N:END -->)", lambda m: m.group(1) + str(n_open) + m.group(2), h2, flags=re.S)
             wall = home_wall(by_country, manifest)
             if wall: h2 = re.sub(r"(<!-- SAT-WALL:START -->).*?(<!-- SAT-WALL:END -->)", lambda m: m.group(1) + wall + m.group(2), h2, flags=re.S)
+            h2 = re.sub(r"(<!-- NEWYEAR:START -->).*?(<!-- NEWYEAR:END -->)", lambda m: m.group(1) + ny_bar() + m.group(2), h2, flags=re.S)
             if h2 != h:
                 open(home, "w", encoding="utf-8").write(h2); print("home page: counts, this week's openings and the satellite wall refreshed", file=sys.stderr)
         except FileNotFoundError:
