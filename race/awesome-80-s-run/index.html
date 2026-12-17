@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b8faf0c-f8ac-4100-8326-28a575246d25.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Awesome 80's Run", "sport": "Running", "url": "https://runcalendar.com/race/awesome-80-s-run/", "startDate": "2027-10-02", "endDate": "2027-10-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Neon-themed run around Mission Bay's Fiesta Island", "location": {"@type": "Place", "name": "San Diego, CA", "address": {"@type": "PostalAddress", "addressLocality": "San Diego", "addressRegion": "California", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 32.713623, "longitude": -117.16016}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b8faf0c-f8ac-4100-8326-28a575246d25.jpg", "organizer": {"@type": "Organization", "name": "Awesome 80's Run", "url": "https://www.awesome80srun.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/california/">California</a><span>›</span>Awesome 80&#x27;s Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b8faf0c-f8ac-4100-8326-28a575246d25.jpg" alt="San Diego, CA, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1b8faf0c-f8ac-4100-8326-28a575246d25";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

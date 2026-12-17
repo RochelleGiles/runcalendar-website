@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b5637dbd-ac18-49d4-93ae-87306da43786.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Wirral Marathon", "sport": "Running", "url": "https://runcalendar.com/race/love2run-wirral-marathon/", "startDate": "2027-05-09", "endDate": "2027-05-09", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Winds past villages and the Mersey Estuary on the Wirral Peninsula", "location": {"@type": "Place", "name": "Wallasey, England", "address": {"@type": "PostalAddress", "addressLocality": "Wallasey", "addressRegion": "England", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.420616, "longitude": -3.044311}}, "alternateName": "Love2run Wirral Marathon", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b5637dbd-ac18-49d4-93ae-87306da43786.jpg", "organizer": {"@type": "Organization", "name": "Love2run Wirral Marathon", "url": "https://www.love2run.uk/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.love2run.uk/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/uk/">United Kingdom</a><span>›</span><a href="/races/uk/england/">England</a><span>›</span>Wirral Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b5637dbd-ac18-49d4-93ae-87306da43786.jpg" alt="Wallasey, England, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 9 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-uk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b5637dbd-ac18-49d4-93ae-87306da43786";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

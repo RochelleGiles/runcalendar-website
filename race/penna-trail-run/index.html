@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bd89e96d-8ccf-4506-9ac2-7b758257494c.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Penna Trail Run", "sport": "Running", "url": "https://runcalendar.com/race/penna-trail-run/", "startDate": "2027-02-03", "endDate": "2027-02-03", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Climbs into the Monti Pisani hills above the spa town", "location": {"@type": "Place", "name": "San Giuliano Terme, Pisa", "address": {"@type": "PostalAddress", "addressLocality": "San Giuliano Terme", "addressRegion": "Pisa", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.762463, "longitude": 10.440601}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bd89e96d-8ccf-4506-9ac2-7b758257494c.jpg", "organizer": {"@type": "Organization", "name": "Penna Trail Run", "url": "https://www.pennatrailrun.it/?fbclid=IwAR0-kRTUpSJ-tzJGGvdeDLcxGUSxOPF1v4TnaYjSXQ_9fkvLn-fa95RcaYw"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/it/">Italy</a><span>›</span><a href="/races/it/pisa/">Pisa</a><span>›</span>Penna Trail Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bd89e96d-8ccf-4506-9ac2-7b758257494c.jpg" alt="San Giuliano Terme, Pisa, seen from above"></div>
   <div class="racehead">
     <div class="when">Wednesday 3 February 2027</div>
@@ -71,6 +72,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-it-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/bd89e96d-8ccf-4506-9ac2-7b758257494c";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

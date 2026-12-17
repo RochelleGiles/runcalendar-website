@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95408cbd-7021-4ed1-9aa4-cff031b01269.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Myrtle Beach Marathon", "sport": "Running", "url": "https://runcalendar.com/race/myrtle-beach-marathon/", "startDate": "2027-03-06", "endDate": "2027-03-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Flat, fast coastal course tracing the Myrtle Beach oceanfront", "location": {"@type": "Place", "name": "Myrtle Beach, SC", "address": {"@type": "PostalAddress", "addressLocality": "Myrtle Beach", "addressRegion": "South Carolina", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.66904, "longitude": -78.93738}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95408cbd-7021-4ed1-9aa4-cff031b01269.jpg", "organizer": {"@type": "Organization", "name": "Myrtle Beach Marathon", "url": "https://mbmarathon.com"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://mbmarathon.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/south-carolina/">South Carolina</a><span>›</span>Myrtle Beach Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95408cbd-7021-4ed1-9aa4-cff031b01269.jpg" alt="Myrtle Beach, SC, seen from above"></div>
   <div class="racehead">
     <div class="when">March 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/95408cbd-7021-4ed1-9aa4-cff031b01269";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

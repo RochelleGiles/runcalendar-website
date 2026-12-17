@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/885eda7b-67cf-41db-b7b9-1ffbb1d17514.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Dessert Dash - Fort Worth", "sport": "Running", "url": "https://runcalendar.com/race/dessert-dash-fort-worth/", "startDate": "2027-08-22", "endDate": "2027-08-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Dessert Dash is a Fort Worth-area run held in Arlington, Texas, with a 10K, 5K and 1-mile fun run. The dessert-themed event welcomes runners and walkers of all levels and finishes with sweet treat", "location": {"@type": "Place", "name": "Fort Worth, TX", "address": {"@type": "PostalAddress", "addressLocality": "Fort Worth", "addressRegion": "Texas", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 32.753521, "longitude": -97.331527}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/885eda7b-67cf-41db-b7b9-1ffbb1d17514.jpg", "organizer": {"@type": "Organization", "name": "Dessert Dash - Fort Worth", "url": "https://runsignup.com/Race/TX/FortWorth/DessertDashFortWorth"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://runsignup.com/Race/TX/FortWorth/DessertDashFortWorth"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/texas/">Texas</a><span>›</span>Dessert Dash - Fort Worth</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/885eda7b-67cf-41db-b7b9-1ffbb1d17514.jpg" alt="Fort Worth, TX, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 22 August 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/885eda7b-67cf-41db-b7b9-1ffbb1d17514";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

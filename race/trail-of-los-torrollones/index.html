@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ac2b5c31-d4b5-4727-880c-bf97ec149dff.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail Of Los Torrollones", "sport": "Running", "url": "https://runcalendar.com/race/trail-of-los-torrollones/", "startDate": "2027-04-10", "endDate": "2027-04-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Crosses the stark desert badlands of Los Monegros", "location": {"@type": "Place", "name": "Alberuela de Tubo, Huesca", "address": {"@type": "PostalAddress", "addressLocality": "Alberuela de Tubo", "addressRegion": "Huesca", "addressCountry": "ES"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.90739, "longitude": -0.214174}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ac2b5c31-d4b5-4727-880c-bf97ec149dff.jpg", "organizer": {"@type": "Organization", "name": "Trail Of Los Torrollones", "url": "https://torrollonestrail.es/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://torrollonestrail.es/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/es/">Spain</a><span>›</span><a href="/races/es/huesca/">Huesca</a><span>›</span>Trail Of Los Torrollones</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ac2b5c31-d4b5-4727-880c-bf97ec149dff.jpg" alt="Alberuela de Tubo, Huesca, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 10 April 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-es-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ac2b5c31-d4b5-4727-880c-bf97ec149dff";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

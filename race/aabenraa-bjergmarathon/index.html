@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e4818b03-33ae-4884-a86a-31c4ccea136e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Aabenraa Bjergmarathon", "sport": "Running", "url": "https://runcalendar.com/race/aabenraa-bjergmarathon/", "startDate": "2027-06-19", "endDate": "2027-06-19", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Denmark's most popular hill race, through forest", "location": {"@type": "Place", "name": "Aabenraa, Southern Denmark", "address": {"@type": "PostalAddress", "addressLocality": "Aabenraa", "addressRegion": "Southern Denmark", "addressCountry": "DK"}, "geo": {"@type": "GeoCoordinates", "latitude": 55.04222, "longitude": 9.418912}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e4818b03-33ae-4884-a86a-31c4ccea136e.jpg", "organizer": {"@type": "Organization", "name": "Aabenraa Bjergmarathon", "url": "https://bjergmarathon.dk/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/dk/">Denmark</a><span>›</span><a href="/races/dk/southern-denmark/">Southern Denmark</a><span>›</span>Aabenraa Bjergmarathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e4818b03-33ae-4884-a86a-31c4ccea136e.jpg" alt="Aabenraa, Southern Denmark, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 19 June 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-dk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e4818b03-33ae-4884-a86a-31c4ccea136e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

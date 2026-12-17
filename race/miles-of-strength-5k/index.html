@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5b7755c5-41d1-4da8-9f47-38c8ae65f6f2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Miles of Strength 5K", "sport": "Running", "url": "https://runcalendar.com/race/miles-of-strength-5k/", "startDate": "2027-01-23", "endDate": "2027-01-23", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Miles of Strength 5K is an annual event hosted by The RITA Foundation to raise funds for cancer research and support programs.", "location": {"@type": "Place", "name": "Ponte Vedra, FL", "address": {"@type": "PostalAddress", "addressLocality": "Ponte Vedra", "addressRegion": "Florida", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 30.1038, "longitude": -81.3914}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5b7755c5-41d1-4da8-9f47-38c8ae65f6f2.jpg", "organizer": {"@type": "Organization", "name": "Miles of Strength 5K", "url": "https://the-rita-foundation.org/miles-of-strength"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/florida/">Florida</a><span>›</span>Miles of Strength 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5b7755c5-41d1-4da8-9f47-38c8ae65f6f2.jpg" alt="Ponte Vedra, FL, seen from above"></div>
   <div class="racehead">
     <div class="when">January 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5b7755c5-41d1-4da8-9f47-38c8ae65f6f2";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

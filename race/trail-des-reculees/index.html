@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32f25c62-dcd4-451e-a742-51aa94c46783.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail Des Reculees", "sport": "Running", "url": "https://runcalendar.com/race/trail-des-reculees/", "startDate": "2027-04-04", "endDate": "2027-04-04", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Loops through the Jura's dramatic limestone reculée canyons", "location": {"@type": "Place", "name": "Lons-le-Saunier, Jura", "address": {"@type": "PostalAddress", "addressLocality": "Lons-le-Saunier", "addressRegion": "Jura", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.673172, "longitude": 5.554721}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32f25c62-dcd4-451e-a742-51aa94c46783.jpg", "organizer": {"@type": "Organization", "name": "Trail Des Reculees", "url": "https://www.traildesreculees.fr"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/jura/">Jura</a><span>›</span>Trail Des Reculees</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32f25c62-dcd4-451e-a742-51aa94c46783.jpg" alt="Lons-le-Saunier, Jura, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 4 April 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/32f25c62-dcd4-451e-a742-51aa94c46783";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

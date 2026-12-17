@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3eee585c-a155-40a3-92b8-9fc9764cb020.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Wayzata Boo Bash Dash", "sport": "Running", "url": "https://runcalendar.com/race/wayzata-boo-bash-dash/", "startDate": "2027-10-23", "endDate": "2027-10-23", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Downtown Wayzata, gateway to Lake Minnetonka", "location": {"@type": "Place", "name": "Wayzata, MN", "address": {"@type": "PostalAddress", "addressLocality": "Wayzata", "addressRegion": "Minnesota", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.969217, "longitude": -93.511593}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3eee585c-a155-40a3-92b8-9fc9764cb020.jpg", "organizer": {"@type": "Organization", "name": "Wayzata Boo Bash Dash", "url": "https://boobashdash.wayzatawestmetrochamber.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/minnesota/">Minnesota</a><span>›</span>Wayzata Boo Bash Dash</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3eee585c-a155-40a3-92b8-9fc9764cb020.jpg" alt="Wayzata, MN, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/3eee585c-a155-40a3-92b8-9fc9764cb020";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

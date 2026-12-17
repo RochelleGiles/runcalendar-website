@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1bc0491f-cf1d-43e2-a1a5-80fe4f6853ee.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Montrose Blueberry Festival", "sport": "Running", "url": "https://runcalendar.com/race/montrose-blueberry-festival/", "startDate": "2027-08-15", "endDate": "2027-08-15", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 5K and 8K race held as part of the Montrose Blueberry Festival. The 8K sets off at 8 a.m. followed by the 5K at 8:15 a.m., with late registration and packet pickup available from 7 a.m. on race morn", "location": {"@type": "Place", "name": "Montrose, MI", "address": {"@type": "PostalAddress", "addressLocality": "Montrose", "addressRegion": "Michigan", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.17623, "longitude": -83.893081}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1bc0491f-cf1d-43e2-a1a5-80fe4f6853ee.jpg", "organizer": {"@type": "Organization", "name": "Montrose Blueberry Festival", "url": "https://www.montroseblueberryfestival.net"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/michigan/">Michigan</a><span>›</span>Montrose Blueberry Festival</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1bc0491f-cf1d-43e2-a1a5-80fe4f6853ee.jpg" alt="Montrose, MI, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1bc0491f-cf1d-43e2-a1a5-80fe4f6853ee";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

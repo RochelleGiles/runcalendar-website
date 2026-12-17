@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b7883d58-f31a-44e4-91e7-542a5a8018ba.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Five & Dime Road Race", "sport": "Running", "url": "https://runcalendar.com/race/five-and-dime-road-race/", "startDate": "2027-06-06", "endDate": "2027-06-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "5K then 10K back-to-back — the Five & Dime Challenge", "location": {"@type": "Place", "name": "Paradise, NL", "address": {"@type": "PostalAddress", "addressLocality": "Paradise", "addressRegion": "Newfoundland and Labrador", "addressCountry": "CA"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.5333, "longitude": -52.8667}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b7883d58-f31a-44e4-91e7-542a5a8018ba.jpg", "organizer": {"@type": "Organization", "name": "Five & Dime Road Race", "url": "https://www.paradiserunningclub.com/racesevents/fiveanddime"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ca/">Canada</a><span>›</span><a href="/races/ca/newfoundland-and-labrador/">Newfoundland and Labrador</a><span>›</span>Five &amp; Dime Road Race</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b7883d58-f31a-44e4-91e7-542a5a8018ba.jpg" alt="Paradise, NL, seen from above"></div>
   <div class="racehead">
     <div class="when">June 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ca-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b7883d58-f31a-44e4-91e7-542a5a8018ba";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

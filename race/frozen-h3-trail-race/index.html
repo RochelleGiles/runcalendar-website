@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e352e9f5-027a-4879-aa14-7405ef8c7a1a.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Frozen:H3 Trail Race", "sport": "Running", "url": "https://runcalendar.com/race/frozen-h3-trail-race/", "startDate": "2027-01-08", "endDate": "2027-01-08", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Runs the Jericho Horse Trail near Charleston, SC", "location": {"@type": "Place", "name": "Bonneau, SC", "address": {"@type": "PostalAddress", "addressLocality": "Bonneau", "addressRegion": "South Carolina", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.2367, "longitude": -79.7667}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e352e9f5-027a-4879-aa14-7405ef8c7a1a.jpg", "organizer": {"@type": "Organization", "name": "Frozen:H3 Trail Race", "url": "https://www.palmettoultras.com/event-details-registration/frozen-h3-trail-race"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.palmettoultras.com/event-details-registration/frozen-h3-trail-race"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/south-carolina/">South Carolina</a><span>›</span>Frozen:H3 Trail Race</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e352e9f5-027a-4879-aa14-7405ef8c7a1a.jpg" alt="Bonneau, SC, seen from above"></div>
   <div class="racehead">
     <div class="when">Friday 8 January 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e352e9f5-027a-4879-aa14-7405ef8c7a1a";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

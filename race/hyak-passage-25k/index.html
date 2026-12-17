@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a425e736-007e-4575-b69b-eaefa12371ef.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Hyak Passage 25K", "sport": "Running", "url": "https://runcalendar.com/race/hyak-passage-25k/", "startDate": "2027-10-02", "endDate": "2027-10-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Through the pitch-dark 2.25-mile Snoqualmie Tunnel", "location": {"@type": "Place", "name": "Snoqualmie Pass, WA", "address": {"@type": "PostalAddress", "addressLocality": "Snoqualmie Pass", "addressRegion": "Washington", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.3914448, "longitude": -121.3926843}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a425e736-007e-4575-b69b-eaefa12371ef.jpg", "organizer": {"@type": "Organization", "name": "Hyak Passage 25K", "url": "https://www.cielorunning.com/races/hyak-passage"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/washington/">Washington</a><span>›</span>Hyak Passage 25K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a425e736-007e-4575-b69b-eaefa12371ef.jpg" alt="Snoqualmie Pass, WA, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a425e736-007e-4575-b69b-eaefa12371ef";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

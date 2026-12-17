@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7a839c97-32dc-49a9-b588-bf00aeb0bd30.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mount Difficulty Ascent", "sport": "Running", "url": "https://runcalendar.com/race/mount-difficulty-ascent/", "startDate": "2027-06-11", "endDate": "2027-06-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Dirt, mud, rock and snow high above the Cromwell basin", "location": {"@type": "Place", "name": "Cromwell, Otago", "address": {"@type": "PostalAddress", "addressLocality": "Cromwell", "addressRegion": "Otago", "addressCountry": "NZ"}, "geo": {"@type": "GeoCoordinates", "latitude": -45.0351, "longitude": 169.1524}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7a839c97-32dc-49a9-b588-bf00aeb0bd30.jpg", "organizer": {"@type": "Organization", "name": "Mount Difficulty Ascent", "url": "https://www.highlandevents.co.nz/mt-difficulty-ascent"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/nz/">New Zealand</a><span>›</span><a href="/races/nz/otago/">Otago</a><span>›</span>Mount Difficulty Ascent</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7a839c97-32dc-49a9-b588-bf00aeb0bd30.jpg" alt="Cromwell, Otago, seen from above"></div>
   <div class="racehead">
     <div class="when">June 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-nz-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/7a839c97-32dc-49a9-b588-bf00aeb0bd30";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

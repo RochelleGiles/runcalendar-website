@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/546ccf79-1e42-40c5-a75d-711d5c356bf0.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Traverse City Trail Running Festival", "sport": "Running", "url": "https://runcalendar.com/race/traverse-city-trail-running-festival/", "startDate": "2027-05-08", "endDate": "2027-05-08", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Trail races from 10K to 100K through Pere Marquette Forest", "location": {"@type": "Place", "name": "Traverse City, MI", "address": {"@type": "PostalAddress", "addressLocality": "Traverse City", "addressRegion": "Michigan", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.762912, "longitude": -85.621014}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/546ccf79-1e42-40c5-a75d-711d5c356bf0.jpg", "organizer": {"@type": "Organization", "name": "Traverse City Trail Running Festival", "url": "https://www.tctrailrunningfestival.com"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.tctrailrunningfestival.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/michigan/">Michigan</a><span>›</span>Traverse City Trail Running Festival</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/546ccf79-1e42-40c5-a75d-711d5c356bf0.jpg" alt="Traverse City, MI, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 8 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/546ccf79-1e42-40c5-a75d-711d5c356bf0";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

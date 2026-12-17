@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1a205aec-422d-431b-acd2-05e1a58ad232.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Valsrivier 21.1km", "sport": "Running", "url": "https://runcalendar.com/race/valsrivier-21km/", "startDate": "2027-05-22", "endDate": "2027-05-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Half marathon along the Vals River farmlands", "location": {"@type": "Place", "name": "Bothaville, Free State", "address": {"@type": "PostalAddress", "addressLocality": "Bothaville", "addressRegion": "Free State", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -27.3833, "longitude": 26.6167}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1a205aec-422d-431b-acd2-05e1a58ad232.jpg", "organizer": {"@type": "Organization", "name": "Valsrivier 21.1km", "url": "https://www.racespace.co.za/races/all/free-state/2026"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/za/">South Africa</a><span>›</span><a href="/races/za/free-state/">Free State</a><span>›</span>Valsrivier 21.1km</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1a205aec-422d-431b-acd2-05e1a58ad232.jpg" alt="Bothaville, Free State, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-za-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1a205aec-422d-431b-acd2-05e1a58ad232";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

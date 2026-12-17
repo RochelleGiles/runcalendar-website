@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1e63e6b1-77c7-47fe-ab97-e7107eaae5e0.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Send Me Missions 5K", "sport": "Running", "url": "https://runcalendar.com/race/send-me-missions-5k/", "startDate": "2027-05-07", "endDate": "2027-05-07", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Send Me Missions 5K is an annual running event that raises funds for global missions work. Runners of all levels are welcome to participate in this scenic and community-focused race.", "location": {"@type": "Place", "name": "Wauchula, FL", "address": {"@type": "PostalAddress", "addressLocality": "Wauchula", "addressRegion": "Florida", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 27.546936, "longitude": -81.815139}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1e63e6b1-77c7-47fe-ab97-e7107eaae5e0.jpg", "organizer": {"@type": "Organization", "name": "Send Me Missions 5K", "url": "https://www.smm5k.com"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.smm5k.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/florida/">Florida</a><span>›</span>Send Me Missions 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1e63e6b1-77c7-47fe-ab97-e7107eaae5e0.jpg" alt="Wauchula, FL, seen from above"></div>
   <div class="racehead">
     <div class="when">Friday 7 May 2027</div>
@@ -42,7 +43,7 @@
 </div>
 
 <div class="content">
-  <h2>Course</h2><div class="tiles"><div class="tile"><b>5K</b><span>5 km</span></div><div class="tile"><b>1 Mile Fun Run</b><span>1 mi</span></div></div>
+  <h2>Course</h2><p>The 5K runs through historic downtown Wauchula and finishes at Heritage Park on Main Street. It is run in the evening. A 1-mile fun run, a kids half-dash and a virtual option are offered alongside the timed 5K.</p><div class="tiles"><div class="tile"><b>5K</b><span>5 km</span></div><div class="tile"><b>1 Mile Fun Run</b><span>1 mi</span></div></div>
 
   
 
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1e63e6b1-77c7-47fe-ab97-e7107eaae5e0";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

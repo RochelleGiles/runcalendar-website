@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e16d7c8e-af42-4227-8e2e-bb3c5a4fabbc.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "the \"VUE\" ~ Vortex Ultra Experience in the Red Rocks of Sedona", "sport": "Running", "url": "https://runcalendar.com/race/the-vue-vortex-ultra-experience-in-the-red-rocks-of-sedona/", "startDate": "2027-04-17", "endDate": "2027-04-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Through Sedona's red rock vortex trails", "location": {"@type": "Place", "name": "Sedona, AZ", "address": {"@type": "PostalAddress", "addressLocality": "Sedona", "addressRegion": "Arizona", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.861922, "longitude": -111.813006}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e16d7c8e-af42-4227-8e2e-bb3c5a4fabbc.jpg", "organizer": {"@type": "Organization", "name": "the \"VUE\" ~ Vortex Ultra Experience in the Red Rocks of Sedona", "url": "https://www.trailrunningescapes.com/vue.html"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/arizona/">Arizona</a><span>›</span>the &quot;VUE&quot; ~ Vortex Ultra Experience in the Red Rocks of Sedona</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e16d7c8e-af42-4227-8e2e-bb3c5a4fabbc.jpg" alt="Sedona, AZ, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 17 April 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e16d7c8e-af42-4227-8e2e-bb3c5a4fabbc";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

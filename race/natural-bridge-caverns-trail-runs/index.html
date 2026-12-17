@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/46c4abb4-77b0-40fe-b0d2-70c4777aecb0.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Natural Bridge Caverns Trail Runs", "sport": "Running", "url": "https://runcalendar.com/race/natural-bridge-caverns-trail-runs/", "startDate": "2027-01-31", "endDate": "2027-01-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The only race in Texas that starts inside a living cave", "location": {"@type": "Place", "name": "San Antonio, TX", "address": {"@type": "PostalAddress", "addressLocality": "San Antonio", "addressRegion": "Texas", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.424534, "longitude": -98.491484}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/46c4abb4-77b0-40fe-b0d2-70c4777aecb0.jpg", "organizer": {"@type": "Organization", "name": "Natural Bridge Caverns Trail Runs", "url": "https://personalbestevents.com"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://personalbestevents.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/texas/">Texas</a><span>›</span>Natural Bridge Caverns Trail Runs</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/46c4abb4-77b0-40fe-b0d2-70c4777aecb0.jpg" alt="San Antonio, TX, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 31 January 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/46c4abb4-77b0-40fe-b0d2-70c4777aecb0";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

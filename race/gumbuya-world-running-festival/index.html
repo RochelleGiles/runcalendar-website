@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba2fc734-5b03-4539-8de8-43c27a4dce1e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Gumbuya World Running Festival", "sport": "Running", "url": "https://runcalendar.com/race/gumbuya-world-running-festival/", "startDate": "2027-04-11", "endDate": "2027-04-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Explore the natural beauty of Victoria at the Gumbuya World Running Festival! This scenic event offers a range of distances, from a challenging 10km race to a fun 2km Family Dash, allowing runners of ", "location": {"@type": "Place", "name": "Tynong North, VIC", "address": {"@type": "PostalAddress", "addressLocality": "Tynong North", "addressRegion": "Victoria", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -38.02605, "longitude": 145.63197}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba2fc734-5b03-4539-8de8-43c27a4dce1e.jpg", "organizer": {"@type": "Organization", "name": "Gumbuya World Running Festival", "url": "https://racehubaustralia.com/gumbuyaworldrunningfestival/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/victoria/">Victoria</a><span>›</span>Gumbuya World Running Festival</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba2fc734-5b03-4539-8de8-43c27a4dce1e.jpg" alt="Tynong North, VIC, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ba2fc734-5b03-4539-8de8-43c27a4dce1e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

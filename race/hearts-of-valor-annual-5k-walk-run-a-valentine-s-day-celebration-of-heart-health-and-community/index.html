@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d535a8b5-0822-4c7b-9bc7-d9930a9c2b7e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Hearts of Valor Annual 5K Walk/Run — A Valentine's Day Celebration of Heart Health and Community", "sport": "Running", "url": "https://runcalendar.com/race/hearts-of-valor-annual-5k-walk-run-a-valentine-s-day-celebration-of-heart-health-and-community/", "startDate": "2027-02-06", "endDate": "2027-02-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Hearts of Valor 5K Walk/Run is a family-friendly event in Tampa dedicated to raising awareness for heart health, held at Al Lopez Park on Valentine's Day. Participants and their loved ones take part i", "location": {"@type": "Place", "name": "Tampa, FL", "address": {"@type": "PostalAddress", "addressLocality": "Tampa", "addressRegion": "Florida", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 27.947974, "longitude": -82.457098}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d535a8b5-0822-4c7b-9bc7-d9930a9c2b7e.jpg", "organizer": {"@type": "Organization", "name": "Hearts of Valor Annual 5K Walk/Run — A Valentine's Day Celebration of Heart Health and Community", "url": "https://www.zeffy.com/ticketing/hearts-of-valor-annual-5k-walkrun-a-valentines-day-celebration-of-heart-health-and-community"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.zeffy.com/ticketing/hearts-of-valor-annual-5k-walkrun-a-valentines-day-celebration-of-heart-health-and-community"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/florida/">Florida</a><span>›</span>Hearts of Valor Annual 5K Walk/Run — A Valentine&#x27;s Day Celebration of Heart Health and Community</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d535a8b5-0822-4c7b-9bc7-d9930a9c2b7e.jpg" alt="Tampa, FL, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 6 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/d535a8b5-0822-4c7b-9bc7-d9930a9c2b7e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

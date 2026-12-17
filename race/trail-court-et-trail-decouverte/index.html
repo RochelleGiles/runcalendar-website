@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dd11bafd-035d-4a04-8787-880dfe38e77f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail Court Et Trail Decouverte", "sport": "Running", "url": "https://runcalendar.com/race/trail-court-et-trail-decouverte/", "startDate": "2027-09-19", "endDate": "2027-09-19", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Trail Court et Trail Découverte is a trail running event in Saint-Martin-la-Plaine, part of the Courir pour des pommes series. It offers a competitive trail race and a more relaxed discovery route", "location": {"@type": "Place", "name": "Saint-Martin-la-Plaine, Loire", "address": {"@type": "PostalAddress", "addressLocality": "Saint-Martin-la-Plaine", "addressRegion": "Loire", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 45.546093, "longitude": 4.593193}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dd11bafd-035d-4a04-8787-880dfe38e77f.jpg", "organizer": {"@type": "Organization", "name": "Trail Court Et Trail Decouverte", "url": "https://courirpourdespommes.fr/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/loire/">Loire</a><span>›</span>Trail Court Et Trail Decouverte</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dd11bafd-035d-4a04-8787-880dfe38e77f.jpg" alt="Saint-Martin-la-Plaine, Loire, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/dd11bafd-035d-4a04-8787-880dfe38e77f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

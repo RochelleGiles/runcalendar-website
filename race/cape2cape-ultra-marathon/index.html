@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/492b25a1-243b-44f5-9eb9-dfdad8952fa3.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Cape2Cape Ultra Marathon", "sport": "Running", "url": "https://runcalendar.com/race/cape2cape-ultra-marathon/", "startDate": "2027-06-12", "endDate": "2027-06-12", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Point-to-point ultra along wild coast and forest in Western Australia", "location": {"@type": "Place", "name": "Augusta, WA", "address": {"@type": "PostalAddress", "addressLocality": "Augusta", "addressRegion": "Western Australia", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -34.31592, "longitude": 115.15977}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/492b25a1-243b-44f5-9eb9-dfdad8952fa3.jpg", "organizer": {"@type": "Organization", "name": "Cape2Cape Ultra Marathon", "url": "https://www.cape2capeultra.com.au/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.cape2capeultra.com.au/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/western-australia/">Western Australia</a><span>›</span>Cape2Cape Ultra Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/492b25a1-243b-44f5-9eb9-dfdad8952fa3.jpg" alt="Augusta, WA, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 12 June 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/492b25a1-243b-44f5-9eb9-dfdad8952fa3";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0883a7cf-c5a7-4741-b93d-fd61ea84fd22.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "WausaUltra Limitless", "sport": "Running", "url": "https://runcalendar.com/race/wausaultra-limitless/", "startDate": "2027-05-07", "endDate": "2027-05-07", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "WausaUltra Limitless is a Backyard Ultra event held at Sylvan Hill park in Wausau, WI, where participants run a 4.167-mile (6.707 km) loop every hour starting at 9 am until only one remains. It follow", "location": {"@type": "Place", "name": "Wausau, WI", "address": {"@type": "PostalAddress", "addressLocality": "Wausau", "addressRegion": "Wisconsin", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.960571, "longitude": -89.626654}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0883a7cf-c5a7-4741-b93d-fd61ea84fd22.jpg", "organizer": {"@type": "Organization", "name": "WausaUltra Limitless", "url": "https://www.wausaultra.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/wisconsin/">Wisconsin</a><span>›</span>WausaUltra Limitless</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0883a7cf-c5a7-4741-b93d-fd61ea84fd22.jpg" alt="Wausau, WI, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/0883a7cf-c5a7-4741-b93d-fd61ea84fd22";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

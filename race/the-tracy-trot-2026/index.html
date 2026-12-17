@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8118cefb-f260-4c6c-b003-14ae152ef32e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "The Tracy Trot", "sport": "Running", "url": "https://runcalendar.com/race/the-tracy-trot-2026/", "startDate": "2027-07-17", "endDate": "2027-07-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "5K run/walk event in memory of Tracy Wills-Hall. All proceeds go towards a scholarship in Tracy's name that will be given annually to a Menominee High School student planning to study abroad.", "location": {"@type": "Place", "name": "Menominee, MI", "address": {"@type": "PostalAddress", "addressLocality": "Menominee", "addressRegion": "Michigan", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 45.1072, "longitude": -87.6358}}, "alternateName": "The Tracy Trot 2026", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8118cefb-f260-4c6c-b003-14ae152ef32e.jpg", "organizer": {"@type": "Organization", "name": "The Tracy Trot 2026", "url": "https://runsignup.com/thetracytrot"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/michigan/">Michigan</a><span>›</span>The Tracy Trot</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8118cefb-f260-4c6c-b003-14ae152ef32e.jpg" alt="Menominee, MI, seen from above"></div>
   <div class="racehead">
     <div class="when">July 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/8118cefb-f260-4c6c-b003-14ae152ef32e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb7e00b6-5418-4c91-8fc2-752c31b37d04.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Siebengebirgsmarathon", "sport": "Running", "url": "https://runcalendar.com/race/siebengebirgsmarathon/", "startDate": "2027-12-05", "endDate": "2027-12-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Marathon through the Siebengebirge hills by the Rhine", "location": {"@type": "Place", "name": "Bad Honnef, North Rhine-Westphalia", "address": {"@type": "PostalAddress", "addressLocality": "Bad Honnef", "addressRegion": "North Rhine-Westphalia", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.644238, "longitude": 7.227962}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb7e00b6-5418-4c91-8fc2-752c31b37d04.jpg", "organizer": {"@type": "Organization", "name": "Siebengebirgsmarathon", "url": "https://www.tripower-rs.de/siebengebirgsmarathon/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/north-rhine-westphalia/">North Rhine-Westphalia</a><span>›</span>Siebengebirgsmarathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb7e00b6-5418-4c91-8fc2-752c31b37d04.jpg" alt="Bad Honnef, North Rhine-Westphalia, seen from above"></div>
   <div class="racehead">
     <div class="when">December 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/bb7e00b6-5418-4c91-8fc2-752c31b37d04";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e07f1046-4073-48a1-8b13-49dabea919ed.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Lola Challenge Weekend", "sport": "Running", "url": "https://runcalendar.com/race/lola-challenge-weekend/", "startDate": "2027-11-05", "endDate": "2027-11-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Lola Challenge Weekend", "location": {"@type": "Place", "name": "San Juan, Puerto Rico", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "Puerto Rico", "addressCountry": "PR"}, "geo": {"@type": "GeoCoordinates", "latitude": 18.360394, "longitude": -66.078019}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e07f1046-4073-48a1-8b13-49dabea919ed.jpg", "organizer": {"@type": "Organization", "name": "Lola Challenge Weekend", "url": "https://www.lolachallenge.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/pr/">Puerto Rico</a><span>›</span><a href="/races/pr/puerto-rico/">Puerto Rico</a><span>›</span>Lola Challenge Weekend</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e07f1046-4073-48a1-8b13-49dabea919ed.jpg" alt="San Juan, Puerto Rico, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-pr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e07f1046-4073-48a1-8b13-49dabea919ed";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

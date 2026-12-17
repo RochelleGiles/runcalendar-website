@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/278fc6f9-9c1c-45a5-9acb-20ce980f30ee.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Ouarzazate International Marathon", "sport": "Running", "url": "https://runcalendar.com/race/ouarzazate-international-marathon/", "startDate": "2027-10-08", "endDate": "2027-10-08", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Through Ouarzazate, Morocco's gateway to the Sahara", "location": {"@type": "Place", "name": "Ouarzazate, Drâa-Tafilalet", "address": {"@type": "PostalAddress", "addressLocality": "Ouarzazate", "addressRegion": "Drâa-Tafilalet", "addressCountry": "MA"}, "geo": {"@type": "GeoCoordinates", "latitude": 30.921404, "longitude": -6.914479}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/278fc6f9-9c1c-45a5-9acb-20ce980f30ee.jpg", "organizer": {"@type": "Organization", "name": "Ouarzazate International Marathon", "url": "https://www.assorelais.com/marathon-ouarzazate/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ma/">Morocco</a><span>›</span><a href="/races/ma/draa-tafilalet/">Drâa-Tafilalet</a><span>›</span>Ouarzazate International Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/278fc6f9-9c1c-45a5-9acb-20ce980f30ee.jpg" alt="Ouarzazate, Drâa-Tafilalet, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ma-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/278fc6f9-9c1c-45a5-9acb-20ce980f30ee";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

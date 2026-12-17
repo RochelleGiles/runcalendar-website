@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a567fa2-f094-4d0e-9d5a-5e258c24d4d2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "O24 - Kirtland, OH", "sport": "Running", "url": "https://runcalendar.com/race/o24-kirtland-oh/", "startDate": "2027-05-01", "endDate": "2027-05-01", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "O24 is a 24-hour fixed-time trail race at Lake Metroparks Chapin Forest Reservation in Kirtland, Ohio. Runners repeat a USATF-certified one-mile loop of crushed limestone, dirt and a short asphalt sec", "location": {"@type": "Place", "name": "Kirtland, OH", "address": {"@type": "PostalAddress", "addressLocality": "Kirtland", "addressRegion": "Ohio", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.629863, "longitude": -81.363009}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a567fa2-f094-4d0e-9d5a-5e258c24d4d2.jpg", "organizer": {"@type": "Organization", "name": "O24 - Kirtland, OH", "url": "https://gotrail.run/en/race/o24-kirtland-oh"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/ohio/">Ohio</a><span>›</span>O24 - Kirtland, OH</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a567fa2-f094-4d0e-9d5a-5e258c24d4d2.jpg" alt="Kirtland, OH, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/6a567fa2-f094-4d0e-9d5a-5e258c24d4d2";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

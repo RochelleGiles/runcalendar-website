@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fa6de0d8-bbb1-403e-9709-7e58c6f52621.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Sand to Serengeti", "sport": "Running", "url": "https://runcalendar.com/race/sand-to-serengeti/", "startDate": "2027-05-16", "endDate": "2027-05-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A well marked course with beautiful views of beach, lakes, fields, and friends. Free race day photos and a chance to support local businesses.", "location": {"@type": "Place", "name": "Fayetteville, NY", "address": {"@type": "PostalAddress", "addressLocality": "Fayetteville", "addressRegion": "New York", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.03001, "longitude": -76.004547}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fa6de0d8-bbb1-403e-9709-7e58c6f52621.jpg", "organizer": {"@type": "Organization", "name": "Sand to Serengeti", "url": "https://www.milesandmacros.net/sandtoserengeti"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.milesandmacros.net/sandtoserengeti"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/new-york/">New York</a><span>›</span>Sand to Serengeti</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fa6de0d8-bbb1-403e-9709-7e58c6f52621.jpg" alt="Fayetteville, NY, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 16 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/fa6de0d8-bbb1-403e-9709-7e58c6f52621";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

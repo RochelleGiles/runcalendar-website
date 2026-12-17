@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2f29f8ec-98f9-42cd-862a-df688e29ec8f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Run Crosshaven", "sport": "Running", "url": "https://runcalendar.com/race/run-crosshaven/", "startDate": "2027-03-07", "endDate": "2027-03-07", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Explore the picturesque coastal town of Crosshaven, Ireland during the annual Run Crosshaven event. This fast-paced road race features both 5km and 10km courses, offering a scenic challenge for runner", "location": {"@type": "Place", "name": "Templebreedy, Cork", "address": {"@type": "PostalAddress", "addressLocality": "Templebreedy", "addressRegion": "Cork", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 51.80281, "longitude": -8.297312}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2f29f8ec-98f9-42cd-862a-df688e29ec8f.jpg", "organizer": {"@type": "Organization", "name": "Run Crosshaven", "url": "https://www.runcrosshaven.ie/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.runcrosshaven.ie/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/cork/">Cork</a><span>›</span>Run Crosshaven</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2f29f8ec-98f9-42cd-862a-df688e29ec8f.jpg" alt="Templebreedy, Cork, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 7 March 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/2f29f8ec-98f9-42cd-862a-df688e29ec8f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

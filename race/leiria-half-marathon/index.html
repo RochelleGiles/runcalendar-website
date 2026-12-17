@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fddf387c-0309-4bf7-be24-9f09d3b9dda7.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Leiria Half Marathon", "sport": "Running", "url": "https://runcalendar.com/race/leiria-half-marathon/", "startDate": "2027-10-16", "endDate": "2027-10-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A half marathon past Leiria's hilltop medieval castle", "location": {"@type": "Place", "name": "Leiria", "address": {"@type": "PostalAddress", "addressLocality": "Leiria", "addressRegion": "Leiria", "addressCountry": "PT"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.74443, "longitude": -8.808616}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fddf387c-0309-4bf7-be24-9f09d3b9dda7.jpg", "organizer": {"@type": "Organization", "name": "Leiria Half Marathon", "url": "https://www.cm-leiria.pt/areas-de-atividade/desporto/eventos/meia-maratona-de-leiria"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/pt/">Portugal</a><span>›</span><a href="/races/pt/leiria/">Leiria</a><span>›</span>Leiria Half Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fddf387c-0309-4bf7-be24-9f09d3b9dda7.jpg" alt="Leiria, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-pt-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/fddf387c-0309-4bf7-be24-9f09d3b9dda7";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

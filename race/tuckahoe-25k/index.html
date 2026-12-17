@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a0027476-22f6-4331-b1f8-7e17bf6f43f0.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Tuckahoe 25K", "sport": "Running", "url": "https://runcalendar.com/race/tuckahoe-25k/", "startDate": "2027-11-20", "endDate": "2027-11-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Tuckahoe 25K", "location": {"@type": "Place", "name": "Queen Anne, MD", "address": {"@type": "PostalAddress", "addressLocality": "Queen Anne", "addressRegion": "Maryland", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.9584, "longitude": -75.9541}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a0027476-22f6-4331-b1f8-7e17bf6f43f0.jpg", "organizer": {"@type": "Organization", "name": "Tuckahoe 25K", "url": "https://runsignup.com/Race/MD/QueenAnne/Tuckahoe25K"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/maryland/">Maryland</a><span>›</span>Tuckahoe 25K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a0027476-22f6-4331-b1f8-7e17bf6f43f0.jpg" alt="Queen Anne, MD, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a0027476-22f6-4331-b1f8-7e17bf6f43f0";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

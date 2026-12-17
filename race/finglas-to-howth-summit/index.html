@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/59fcc749-fa41-47d5-8c90-b14edd296d08.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Finglas to Howth Summit", "sport": "Running", "url": "https://runcalendar.com/race/finglas-to-howth-summit/", "startDate": "2027-07-10", "endDate": "2027-07-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A half marathon from Finglas up to Howth Summit", "location": {"@type": "Place", "name": "Finglas, Dublin", "address": {"@type": "PostalAddress", "addressLocality": "Finglas", "addressRegion": "Dublin", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.3906, "longitude": -6.2986}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/59fcc749-fa41-47d5-8c90-b14edd296d08.jpg", "organizer": {"@type": "Organization", "name": "Finglas to Howth Summit", "url": "https://www.popupraces.ie/race/finglas-to-howth-summit-2026/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/dublin/">Dublin</a><span>›</span>Finglas to Howth Summit</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/59fcc749-fa41-47d5-8c90-b14edd296d08.jpg" alt="Finglas, Dublin, seen from above"></div>
   <div class="racehead">
     <div class="when">July 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/59fcc749-fa41-47d5-8c90-b14edd296d08";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

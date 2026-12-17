@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4ca3c818-b086-4146-85b9-e7a2b448404f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Louie Bluie Music & Arts Festival", "sport": "Running", "url": "https://runcalendar.com/race/louie-bluie-music-arts-festival/", "startDate": "2027-09-11", "endDate": "2027-09-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Honors blues legend Howard 'Louie Bluie' Armstrong", "location": {"@type": "Place", "name": "Caryville, TN", "address": {"@type": "PostalAddress", "addressLocality": "Caryville", "addressRegion": "Tennessee", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.299867, "longitude": -84.221135}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4ca3c818-b086-4146-85b9-e7a2b448404f.jpg", "organizer": {"@type": "Organization", "name": "Louie Bluie Music & Arts Festival", "url": "https://louiebluie.org"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/tennessee/">Tennessee</a><span>›</span>Louie Bluie Music &amp; Arts Festival</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/4ca3c818-b086-4146-85b9-e7a2b448404f.jpg" alt="Caryville, TN, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/4ca3c818-b086-4146-85b9-e7a2b448404f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

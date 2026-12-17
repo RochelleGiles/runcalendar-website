@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/eac496df-4ed1-415f-abcd-4c744e51cce8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Soweto Spring Colour Run", "sport": "Running", "url": "https://runcalendar.com/race/soweto-spring-colour-run/", "startDate": "2027-09-11", "endDate": "2027-09-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 5km colour run through Soweto, one of South Africa's most iconic townships, with runners doused in coloured powder along the route.", "location": {"@type": "Place", "name": "Soweto, Gauteng", "address": {"@type": "PostalAddress", "addressLocality": "Soweto", "addressRegion": "Gauteng", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -26.2678, "longitude": 27.8585}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/eac496df-4ed1-415f-abcd-4c744e51cce8.jpg", "organizer": {"@type": "Organization", "name": "Soweto Spring Colour Run", "url": "https://startingline.co.za/events/soweto-spring-colour-run-2026-01286e1e"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/za/">South Africa</a><span>›</span><a href="/races/za/gauteng/">Gauteng</a><span>›</span>Soweto Spring Colour Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/eac496df-4ed1-415f-abcd-4c744e51cce8.jpg" alt="Soweto, Gauteng, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-za-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/eac496df-4ed1-415f-abcd-4c744e51cce8";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

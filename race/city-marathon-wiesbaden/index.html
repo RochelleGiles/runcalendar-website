@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/18e239d4-0dfb-456f-8733-9f4059d8cee8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "City Marathon Wiesbaden", "sport": "Running", "url": "https://runcalendar.com/race/city-marathon-wiesbaden/", "startDate": "2027-06-19", "endDate": "2027-06-19", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Past Wiesbaden's grand Kurhaus spa", "location": {"@type": "Place", "name": "Wiesbaden, Hesse", "address": {"@type": "PostalAddress", "addressLocality": "Wiesbaden", "addressRegion": "Hesse", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.0825, "longitude": 8.24}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/18e239d4-0dfb-456f-8733-9f4059d8cee8.jpg", "organizer": {"@type": "Organization", "name": "City Marathon Wiesbaden", "url": "https://sporthilfe-wiesbaden.de/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/hesse/">Hesse</a><span>›</span>City Marathon Wiesbaden</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/18e239d4-0dfb-456f-8733-9f4059d8cee8.jpg" alt="Wiesbaden, Hesse, seen from above"></div>
   <div class="racehead">
     <div class="when">June 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/18e239d4-0dfb-456f-8733-9f4059d8cee8";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

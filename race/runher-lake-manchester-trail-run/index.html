@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e80dce4c-ba69-4c1d-84d3-8b819973d2cb.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "runher Lake Manchester Trail Run", "sport": "Running", "url": "https://runcalendar.com/race/runher-lake-manchester-trail-run/", "startDate": "2027-05-16", "endDate": "2027-05-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Women's-only trail race around Lake Manchester, Brisbane", "location": {"@type": "Place", "name": "Lake Manchester, QLD", "address": {"@type": "PostalAddress", "addressLocality": "Lake Manchester", "addressRegion": "Queensland", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -27.476603, "longitude": 152.74776}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e80dce4c-ba69-4c1d-84d3-8b819973d2cb.jpg", "organizer": {"@type": "Organization", "name": "runher Lake Manchester Trail Run", "url": "https://www.runher.com.au/runher-lake-manchester-trail-run/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/queensland/">Queensland</a><span>›</span>runher Lake Manchester Trail Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e80dce4c-ba69-4c1d-84d3-8b819973d2cb.jpg" alt="Lake Manchester, QLD, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e80dce4c-ba69-4c1d-84d3-8b819973d2cb";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

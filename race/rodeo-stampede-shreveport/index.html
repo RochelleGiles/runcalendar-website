@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31f6496f-220c-40a2-8407-50f5542fe15e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Rodeo Stampede - Shreveport", "sport": "Running", "url": "https://runcalendar.com/race/rodeo-stampede-shreveport/", "startDate": "2027-03-21", "endDate": "2027-03-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Howdy, partner! Saddle up and get ready for the wildest race in Louisiana—the Rodeo Stampede! This ain't your average foot race; it's a full-blown adventure through the stunning parks and greenbelts o", "location": {"@type": "Place", "name": "Bossier City, LA", "address": {"@type": "PostalAddress", "addressLocality": "Bossier City", "addressRegion": "Louisiana", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 32.515791, "longitude": -93.732226}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31f6496f-220c-40a2-8407-50f5542fe15e.jpg", "organizer": {"@type": "Organization", "name": "Rodeo Stampede - Shreveport", "url": "https://runsignup.com/Race/LA/BossierCity/RodeoStampedeShreveport"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://runsignup.com/Race/LA/BossierCity/RodeoStampedeShreveport"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/louisiana/">Louisiana</a><span>›</span>Rodeo Stampede - Shreveport</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/31f6496f-220c-40a2-8407-50f5542fe15e.jpg" alt="Bossier City, LA, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 21 March 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/31f6496f-220c-40a2-8407-50f5542fe15e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

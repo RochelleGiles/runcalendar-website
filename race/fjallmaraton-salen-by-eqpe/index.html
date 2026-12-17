@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e5fd220e-7c2c-4813-916d-a662bec61d63.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Fjallmaraton Salen By Eqpe", "sport": "Running", "url": "https://runcalendar.com/race/fjallmaraton-salen-by-eqpe/", "startDate": "2027-08-27", "endDate": "2027-08-27", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Mountain marathon through Sälen, home of the Vasaloppet", "location": {"@type": "Place", "name": "Sälen, Dalarna", "address": {"@type": "PostalAddress", "addressLocality": "Sälen", "addressRegion": "Dalarna", "addressCountry": "SE"}, "geo": {"@type": "GeoCoordinates", "latitude": 61.15497, "longitude": 13.267838}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e5fd220e-7c2c-4813-916d-a662bec61d63.jpg", "organizer": {"@type": "Organization", "name": "Fjallmaraton Salen By Eqpe", "url": "https://www.fjallmaratonsalen.se/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/se/">Sweden</a><span>›</span><a href="/races/se/dalarna/">Dalarna</a><span>›</span>Fjallmaraton Salen By Eqpe</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e5fd220e-7c2c-4813-916d-a662bec61d63.jpg" alt="Sälen, Dalarna, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-se-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e5fd220e-7c2c-4813-916d-a662bec61d63";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

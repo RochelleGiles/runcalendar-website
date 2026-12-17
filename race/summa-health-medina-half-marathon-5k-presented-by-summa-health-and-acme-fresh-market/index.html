@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/867909fa-6eec-4f58-862c-db46da60dc66.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Medina Half Marathon & 5K presented by Summa Health and ACME Fresh Market", "sport": "Running", "url": "https://runcalendar.com/race/summa-health-medina-half-marathon-5k-presented-by-summa-health-and-acme-fresh-market/", "startDate": "2027-05-29", "endDate": "2027-05-29", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run Medina is a runner-focused event that offers quality swag and race experiences while staying connected to the community. The goal is to provide the 'big race' feel in the quaint, small town of Med", "location": {"@type": "Place", "name": "Medina, OH", "address": {"@type": "PostalAddress", "addressLocality": "Medina", "addressRegion": "Ohio", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.1367, "longitude": -81.8533}}, "alternateName": "Summa Health Medina Half Marathon & 5K presented by Summa Health and ACME Fresh Market", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/867909fa-6eec-4f58-862c-db46da60dc66.jpg", "organizer": {"@type": "Organization", "name": "Summa Health Medina Half Marathon & 5K presented by Summa Health and ACME Fresh Market", "url": "https://runmedina.org"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://runmedina.org"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/ohio/">Ohio</a><span>›</span>Medina Half Marathon &amp; 5K presented by Summa Health and ACME Fresh Market</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/867909fa-6eec-4f58-862c-db46da60dc66.jpg" alt="Medina, OH, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 29 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/867909fa-6eec-4f58-862c-db46da60dc66";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

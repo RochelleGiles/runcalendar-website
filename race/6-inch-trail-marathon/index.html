@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/662f0425-7e58-49ee-afb7-a834c9131bb8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "6 Inch Trail Marathon", "sport": "Running", "url": "https://runcalendar.com/race/6-inch-trail-marathon/", "startDate": "2026-12-20", "endDate": "2026-12-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Follows the Munda Biddi Trail through WA's jarrah forest", "location": {"@type": "Place", "name": "North Dandalup, WA", "address": {"@type": "PostalAddress", "addressLocality": "North Dandalup", "addressRegion": "Western Australia", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -32.5211, "longitude": 115.9739}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/662f0425-7e58-49ee-afb7-a834c9131bb8.jpg", "organizer": {"@type": "Organization", "name": "6 Inch Trail Marathon", "url": "https://www.6inchtrailmarathon.com/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.6inchtrailmarathon.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/western-australia/">Western Australia</a><span>›</span>6 Inch Trail Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/662f0425-7e58-49ee-afb7-a834c9131bb8.jpg" alt="North Dandalup, WA, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 20 December 2026</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/662f0425-7e58-49ee-afb7-a834c9131bb8";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

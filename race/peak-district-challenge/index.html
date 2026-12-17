@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a1b2c471-169d-48d3-8ea3-b1dc9c4e7c76.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Peak District Challenge", "sport": "Running", "url": "https://runcalendar.com/race/peak-district-challenge/", "startDate": "2027-09-10", "endDate": "2027-09-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Ultra loop through the Peak District, up to 100 miles", "location": {"@type": "Place", "name": "Hope Valley, England", "address": {"@type": "PostalAddress", "addressLocality": "Hope Valley", "addressRegion": "England", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.34815, "longitude": -1.742558}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a1b2c471-169d-48d3-8ea3-b1dc9c4e7c76.jpg", "organizer": {"@type": "Organization", "name": "Peak District Challenge", "url": "https://www.peak-district-challenge.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/uk/">United Kingdom</a><span>›</span><a href="/races/uk/england/">England</a><span>›</span>Peak District Challenge</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a1b2c471-169d-48d3-8ea3-b1dc9c4e7c76.jpg" alt="Hope Valley, England, seen from above"></div>
   <div class="racehead">
     <div class="when">Friday 10 September 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-uk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a1b2c471-169d-48d3-8ea3-b1dc9c4e7c76";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

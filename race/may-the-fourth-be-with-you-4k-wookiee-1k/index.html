@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7205fb9-5816-46c2-aa2b-5bdbc8bf8eb2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "MAY THE FOURTH BE WITH YOU 4K & WOOKIEE 1K", "sport": "Running", "url": "https://runcalendar.com/race/may-the-fourth-be-with-you-4k-wookiee-1k/", "startDate": "2027-05-04", "endDate": "2027-05-04", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The May the Fourth Be With You 4K and Wookiee 1K is a Star Wars themed evening race in Perrysburg, Ohio, hosted by the Second Sole store at Levis Commons. The chip-timed 4K is run on flat paved roads;", "location": {"@type": "Place", "name": "Perrysburg, OH", "address": {"@type": "PostalAddress", "addressLocality": "Perrysburg", "addressRegion": "Ohio", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.558181, "longitude": -83.628556}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7205fb9-5816-46c2-aa2b-5bdbc8bf8eb2.jpg", "organizer": {"@type": "Organization", "name": "MAY THE FOURTH BE WITH YOU 4K & WOOKIEE 1K", "url": "https://runsignup.com/Race/OH/Perrysburg/MAYTHEFOURTHBEWITHYOU4KWOOKIE1K"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/ohio/">Ohio</a><span>›</span>MAY THE FOURTH BE WITH YOU 4K &amp; WOOKIEE 1K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c7205fb9-5816-46c2-aa2b-5bdbc8bf8eb2.jpg" alt="Perrysburg, OH, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/c7205fb9-5816-46c2-aa2b-5bdbc8bf8eb2";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

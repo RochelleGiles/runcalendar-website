@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://runcalendar.com/assets/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Get Your Mutt Movin' 5K", "sport": "Running", "url": "https://runcalendar.com/race/get-your-mutt-movin-5k/", "startDate": "2027-02-20", "endDate": "2027-02-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A flat 5K through Payne Park with your dog beside you", "location": {"@type": "Place", "name": "Sarasota, FL", "address": {"@type": "PostalAddress", "addressLocality": "Sarasota", "addressRegion": "Florida", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 27.3364, "longitude": -82.4948}}, "alternateName": "Satchel's 7th Annual Get Your Mutt Movin' 5K", "organizer": {"@type": "Organization", "name": "Satchel's 7th Annual Get Your Mutt Movin' 5K", "url": "https://runsignup.com/Race/FL/Sarasota/GetYourMuttMovin5KRaceandFunWalk"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://runsignup.com/Race/FL/Sarasota/GetYourMuttMovin5KRaceandFunWalk", "validThrough": "2027-02-20"}}</script>
 </head>
 <body>
@@ -28,12 +28,13 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/florida/">Florida</a><span>›</span>Get Your Mutt Movin&#x27; 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero nopic"><span class="grad"></span></div>
   <div class="racehead">
     <div class="when">Saturday 20 February 2027</div>
     <h1>Get Your Mutt Movin&#x27; 5K</h1>
     <div class="place">Sarasota, Florida · United States</div>
-    <div class="chips"><span class="chip ">Fun run</span></div>
+    <div class="chips"><span class="chip ">Fun run</span><span class="chip ">Urban</span></div>
     <p class="hook">A flat 5K through Payne Park with your dog beside you</p>
     
     <div class="entry"><div class="q">2027 registration</div><div class="a">Open now</div><div class="b">Closes Saturday 20 February, in 9 weeks.</div><div class="go"><a class="savebtn" id="open" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race">Remind me before it closes</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div><a class="org" href="https://runsignup.com/Race/FL/Sarasota/GetYourMuttMovin5KRaceandFunWalk" rel="nofollow noopener">Enter on the organiser’s website ›</a><form class="mailrow" id="email" data-event="d6de1438-e097-434e-bafe-c85f579188a4" novalidate><div class="lab">Not on iPhone? <span>Get the reminder by email.</span></div><div class="f"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Your email address" required><input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Email me</button></div><div class="fine">One email, three days before registration closes. We use your address for nothing else. <a href="/privacy/">Privacy</a></div><div class="ts"></div><div class="merr" role="alert"></div></form></div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/d6de1438-e097-434e-bafe-c85f579188a4";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

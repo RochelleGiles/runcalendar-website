@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/532a7b06-3afc-43b3-90a4-57ac9ae4ada5.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Death by 5k Las Vegas", "sport": "Running", "url": "https://runcalendar.com/race/death-by-5k-las-vegas/", "startDate": "2027-01-16", "endDate": "2027-01-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Ten 5Ks in 24 hours at Henderson's Cornerstone Park", "location": {"@type": "Place", "name": "Henderson, NV", "address": {"@type": "PostalAddress", "addressLocality": "Henderson", "addressRegion": "Nevada", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.0395, "longitude": -115.0553}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/532a7b06-3afc-43b3-90a4-57ac9ae4ada5.jpg", "organizer": {"@type": "Organization", "name": "Death by 5k Las Vegas", "url": "https://runsignup.com/Race/NV/Henderson/DeathBy5kLasVegas"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/nevada/">Nevada</a><span>›</span>Death by 5k Las Vegas</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/532a7b06-3afc-43b3-90a4-57ac9ae4ada5.jpg" alt="Henderson, NV, seen from above"></div>
   <div class="racehead">
     <div class="when">January 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/532a7b06-3afc-43b3-90a4-57ac9ae4ada5";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

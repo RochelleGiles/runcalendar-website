@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/77c651eb-8f98-42c0-a114-e2f7706fd1dd.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mississippi River Marathon", "sport": "Running", "url": "https://runcalendar.com/race/mississippi-river-marathon/", "startDate": "2027-02-06", "endDate": "2027-02-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The only marathon winding through the Mississippi Delta", "location": {"@type": "Place", "name": "Greenville, MS", "address": {"@type": "PostalAddress", "addressLocality": "Greenville", "addressRegion": "Mississippi", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.4038423, "longitude": -91.0536445}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/77c651eb-8f98-42c0-a114-e2f7706fd1dd.jpg", "organizer": {"@type": "Organization", "name": "Mississippi River Marathon", "url": "https://msrivermarathon.raceroster.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/mississippi/">Mississippi</a><span>›</span>Mississippi River Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/77c651eb-8f98-42c0-a114-e2f7706fd1dd.jpg" alt="Greenville, MS, seen from above"></div>
   <div class="racehead">
     <div class="when">February 2027 · date to be announced</div>
@@ -50,7 +51,7 @@
   <ul class="dates"><li><div class="k n">·</div><div class="w">Registration</div><div class="v ">Not open yet</div></li><li><div class="k gold">★</div><div class="w">Race day</div><div class="v ">February 2027 · date to be announced</div></li></ul>
   <div class="trust"><span class="dot n"></span>Provisional date, projected from last year — the organiser has not announced this edition yet. We show the month only.</div>
 
-  <h2>About</h2><p>The Mississippi River Marathon offers the only marathon in the Mississippi Delta and a variety of opportunities that no other race in the world can offer. Our goal is first, for people across the nation, especially in the Delta communities, to get excited about healthy lifestyles by supporting and participating in our running events. Second, this marathon was created to help all children receive an excellent education by donating funds raised to the Washington County and Southeast Arkansas Community Foundations.</p>
+  <h2>About</h2><p>The Mississippi River Marathon is a point-to-point road race from Lake Village, Arkansas across the river to Greenville, Mississippi, the only marathon staged in the Mississippi Delta. Alongside the marathon it offers a half, a half-marathon relay, a 5K and the Delta Double Down back-to-back halves. Proceeds support education charities in the Delta.</p>
 
   <div class="tintcard closecard">
     <div class="tx"><b>Never miss <span>entry day.</span></b><p>Save Mississippi River Marathon in RunCalendar and your phone tells you the morning registration opens, and again before it closes.</p></div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/77c651eb-8f98-42c0-a114-e2f7706fd1dd";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

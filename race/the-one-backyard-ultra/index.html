@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c6da7d9-1234-4011-8db0-d5f6507aa565.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "The One Backyard Ultra", "sport": "Running", "url": "https://runcalendar.com/race/the-one-backyard-ultra/", "startDate": "2027-09-12", "endDate": "2027-09-12", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A last one standing backyard ultra in Rabat-Sale-Kenitra", "location": {"@type": "Place", "name": "Sidi Taibi, Rabat-Salé-Kénitra", "address": {"@type": "PostalAddress", "addressLocality": "Sidi Taibi", "addressRegion": "Rabat-Salé-Kénitra", "addressCountry": "MA"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.191525, "longitude": -6.684112}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c6da7d9-1234-4011-8db0-d5f6507aa565.jpg", "organizer": {"@type": "Organization", "name": "The One Backyard Ultra", "url": "https://www.moroccobackyardultra.com/?fbclid=IwAR1ixMlmcVQA2SwBBdkDBqRxSXgh7VDG09T_JAbMA4oA9HTuNr1PuoAZXRs"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ma/">Morocco</a><span>›</span><a href="/races/ma/rabat-sale-kenitra/">Rabat-Salé-Kénitra</a><span>›</span>The One Backyard Ultra</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c6da7d9-1234-4011-8db0-d5f6507aa565.jpg" alt="Sidi Taibi, Rabat-Salé-Kénitra, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ma-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5c6da7d9-1234-4011-8db0-d5f6507aa565";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

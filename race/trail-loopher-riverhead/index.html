@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b395961-b108-440a-bf3a-acae3227b527.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail LoopHER Riverhead", "sport": "Running", "url": "https://runcalendar.com/race/trail-loopher-riverhead/", "startDate": "2027-02-27", "endDate": "2027-02-27", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Women-only trail laps through Auckland's Riverhead Forest", "location": {"@type": "Place", "name": "Helensville, Auckland", "address": {"@type": "PostalAddress", "addressLocality": "Helensville", "addressRegion": "Auckland", "addressCountry": "NZ"}, "geo": {"@type": "GeoCoordinates", "latitude": -36.676205, "longitude": 174.45073}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b395961-b108-440a-bf3a-acae3227b527.jpg", "organizer": {"@type": "Organization", "name": "Trail LoopHER Riverhead", "url": "https://www.lacticturkey.co.nz/trailloopher/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/nz/">New Zealand</a><span>›</span><a href="/races/nz/auckland/">Auckland</a><span>›</span>Trail LoopHER Riverhead</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1b395961-b108-440a-bf3a-acae3227b527.jpg" alt="Helensville, Auckland, seen from above"></div>
   <div class="racehead">
     <div class="when">February 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-nz-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1b395961-b108-440a-bf3a-acae3227b527";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

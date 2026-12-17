@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97b04a70-92f0-48df-94a9-606669143df8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Spring Fever 5 &10K with 15K Challenge Run both for the price of one", "sport": "Running", "url": "https://runcalendar.com/race/spring-fever-5-10k-with-15k-challenge-run-both-for-the-price-of-one/", "startDate": "2027-04-11", "endDate": "2027-04-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Spring Fever 5K & 10K race offers a 15K challenge option by running both distances for the price of one. It starts and finishes at Altoona Hobbs Ice Arena in Altoona, Wisconsin, with the 5K at 8:3", "location": {"@type": "Place", "name": "Altoona, WI", "address": {"@type": "PostalAddress", "addressLocality": "Altoona", "addressRegion": "Wisconsin", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.8089, "longitude": -91.4443}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97b04a70-92f0-48df-94a9-606669143df8.jpg", "organizer": {"@type": "Organization", "name": "Spring Fever 5 &10K with 15K Challenge Run both for the price of one", "url": "https://runsignup.com/Race/WI/Altoona/SpringFever5K10Kor15KChallenge"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/wisconsin/">Wisconsin</a><span>›</span>Spring Fever 5 &amp;10K with 15K Challenge Run both for the price of one</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97b04a70-92f0-48df-94a9-606669143df8.jpg" alt="Altoona, WI, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/97b04a70-92f0-48df-94a9-606669143df8";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/83744360-5219-4e58-85eb-f7a8189c1b35.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mount Cameroon Race of Hope", "sport": "Running", "url": "https://runcalendar.com/race/mount-cameroon-race-of-hope/", "startDate": "2027-02-20", "endDate": "2027-02-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Climbs Mount Cameroon, West Africa's highest peak", "location": {"@type": "Place", "name": "Buea, South-West", "address": {"@type": "PostalAddress", "addressLocality": "Buea", "addressRegion": "South-West", "addressCountry": "CM"}, "geo": {"@type": "GeoCoordinates", "latitude": 4.1527, "longitude": 9.241}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/83744360-5219-4e58-85eb-f7a8189c1b35.jpg", "organizer": {"@type": "Organization", "name": "Mount Cameroon Race of Hope", "url": "https://en.wikipedia.org/wiki/Mount_Cameroon_Race_of_Hope"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/cm/">Cameroon</a><span>›</span><a href="/races/cm/south-west/">South-West</a><span>›</span>Mount Cameroon Race of Hope</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/83744360-5219-4e58-85eb-f7a8189c1b35.jpg" alt="Buea, South-West, seen from above"></div>
   <div class="racehead">
     <div class="when">February 2027 · date to be announced</div>
@@ -71,6 +72,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-cm-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/83744360-5219-4e58-85eb-f7a8189c1b35";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

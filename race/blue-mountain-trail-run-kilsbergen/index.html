@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2fdf575c-7c96-4aee-a3be-9090090d4684.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Blue Mountain Trail Run", "sport": "Running", "url": "https://runcalendar.com/race/blue-mountain-trail-run-kilsbergen/", "startDate": "2027-05-29", "endDate": "2027-05-29", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Forest singletrack in Kilsbergen, and no cut-off: they wait for everyone at the finish", "location": {"@type": "Place", "name": "Ånnaboda, Örebro", "address": {"@type": "PostalAddress", "addressLocality": "Ånnaboda", "addressRegion": "Örebro", "addressCountry": "SE"}, "geo": {"@type": "GeoCoordinates", "latitude": 59.3366, "longitude": 14.9436}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2fdf575c-7c96-4aee-a3be-9090090d4684.jpg", "organizer": {"@type": "Organization", "name": "Blue Mountain Trail Run", "url": "https://bluemountaintrail.run/en/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://bluemountaintrail.run/en/", "validThrough": "2027-05-22"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/se/">Sweden</a><span>›</span><a href="/races/se/orebro/">Örebro</a><span>›</span>Blue Mountain Trail Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2fdf575c-7c96-4aee-a3be-9090090d4684.jpg" alt="Ånnaboda, Örebro, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 29 May 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-se-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/2fdf575c-7c96-4aee-a3be-9090090d4684";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

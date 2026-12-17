@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95d94581-537b-4dfa-b40e-65cfc233c46f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Jungle Ultra", "sport": "Running", "url": "https://runcalendar.com/race/jungle-ultra-peru/", "startDate": "2027-05-30", "endDate": "2027-05-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "From the Andes down into the Peruvian Amazon", "location": {"@type": "Place", "name": "Pilcopata, Cusco", "address": {"@type": "PostalAddress", "addressLocality": "Pilcopata", "addressRegion": "Cusco", "addressCountry": "PE"}, "geo": {"@type": "GeoCoordinates", "latitude": -12.9089, "longitude": -71.4133}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95d94581-537b-4dfa-b40e-65cfc233c46f.jpg", "organizer": {"@type": "Organization", "name": "Jungle Ultra", "url": "https://www.beyondtheultimate.co.uk/race/jungle-ultra/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/pe/">Peru</a><span>›</span><a href="/races/pe/cusco/">Cusco</a><span>›</span>Jungle Ultra</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/95d94581-537b-4dfa-b40e-65cfc233c46f.jpg" alt="Pilcopata, Cusco, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-pe-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/95d94581-537b-4dfa-b40e-65cfc233c46f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

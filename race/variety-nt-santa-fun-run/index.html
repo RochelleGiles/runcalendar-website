@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/79be9bb2-7198-4e36-998d-e5f181c44373.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Variety NT Santa Fun Run", "sport": "Running", "url": "https://runcalendar.com/race/variety-nt-santa-fun-run/", "startDate": "2027-11-28", "endDate": "2027-11-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Darwin's Santa-suited fun run for kids' charity", "location": {"@type": "Place", "name": "Darwin, NT", "address": {"@type": "PostalAddress", "addressLocality": "Darwin", "addressRegion": "Northern Territory", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -12.464953, "longitude": 130.8417}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/79be9bb2-7198-4e36-998d-e5f181c44373.jpg", "organizer": {"@type": "Organization", "name": "Variety NT Santa Fun Run", "url": "https://www.variety.org.au/nt/event/santa-fun-run-walk/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/northern-territory/">Northern Territory</a><span>›</span>Variety NT Santa Fun Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/79be9bb2-7198-4e36-998d-e5f181c44373.jpg" alt="Darwin, NT, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/79be9bb2-7198-4e36-998d-e5f181c44373";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ee4ca512-a357-4dc7-ba35-9a1964082d7e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trails Of The Peninsula", "sport": "Running", "url": "https://runcalendar.com/race/trails-of-the-peninsula/", "startDate": "2027-09-11", "endDate": "2027-09-11", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Trails of the Peninsula is a trail running event based in Fouras, France, offering 43km, 26km and 13km distances through the region's coastal and natural landscapes.", "location": {"@type": "Place", "name": "Fouras, Charente-Maritime", "address": {"@type": "PostalAddress", "addressLocality": "Fouras", "addressRegion": "Charente-Maritime", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 45.987022, "longitude": -1.09492}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ee4ca512-a357-4dc7-ba35-9a1964082d7e.jpg", "organizer": {"@type": "Organization", "name": "Trails Of The Peninsula", "url": "http://www.poussepiedsfouras.fr/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/charente-maritime/">Charente-Maritime</a><span>›</span>Trails Of The Peninsula</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ee4ca512-a357-4dc7-ba35-9a1964082d7e.jpg" alt="Fouras, Charente-Maritime, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ee4ca512-a357-4dc7-ba35-9a1964082d7e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

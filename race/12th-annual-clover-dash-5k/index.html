@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/efaf04da-5c27-43e3-8907-60d1d23a9f7c.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Clover Dash 5K", "sport": "Running", "url": "https://runcalendar.com/race/12th-annual-clover-dash-5k/", "startDate": "2027-03-14", "endDate": "2027-03-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Clover Dash 5K is a St Patrick's Day run and walk through the north woods of Crosslake, Minnesota, starting and finishing in Crosslake Town Square. Alongside the 5K run, walk and ruck division the", "location": {"@type": "Place", "name": "Breezy Point, MN", "address": {"@type": "PostalAddress", "addressLocality": "Breezy Point", "addressRegion": "Minnesota", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.6235, "longitude": -94.2025}}, "alternateName": "12th Annual Clover Dash 5K", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/efaf04da-5c27-43e3-8907-60d1d23a9f7c.jpg", "organizer": {"@type": "Organization", "name": "12th Annual Clover Dash 5K", "url": "https://www.cloverdash5k.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/minnesota/">Minnesota</a><span>›</span>Clover Dash 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/efaf04da-5c27-43e3-8907-60d1d23a9f7c.jpg" alt="Breezy Point, MN, seen from above"></div>
   <div class="racehead">
     <div class="when">March 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/efaf04da-5c27-43e3-8907-60d1d23a9f7c";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

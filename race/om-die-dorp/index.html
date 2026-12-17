@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba335c9b-b399-469f-84f2-16907803cbfe.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Om die Dorp", "sport": "Running", "url": "https://runcalendar.com/race/om-die-dorp/", "startDate": "2027-01-09", "endDate": "2027-01-09", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Its name means 'around the town' in Afrikaans", "location": {"@type": "Place", "name": "Centurion, Gauteng", "address": {"@type": "PostalAddress", "addressLocality": "Centurion", "addressRegion": "Gauteng", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -25.8603, "longitude": 28.1894}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba335c9b-b399-469f-84f2-16907803cbfe.jpg", "organizer": {"@type": "Organization", "name": "Om die Dorp", "url": "https://www.entryninja.com/events/84723-om-die-dorp"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.entryninja.com/events/84723-om-die-dorp", "validThrough": "2027-01-05"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/za/">South Africa</a><span>›</span><a href="/races/za/gauteng/">Gauteng</a><span>›</span>Om die Dorp</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ba335c9b-b399-469f-84f2-16907803cbfe.jpg" alt="Centurion, Gauteng, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 9 January 2027</div>
@@ -62,7 +63,7 @@
   <div class="label">More races in Gauteng <a class="r" href="/races/za/gauteng/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/biogen-21k-half-marathon-and-smectago-5km-fun-run/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a428d637-3840-416a-8c60-7d31f1f52719.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/biogen-21k-half-marathon-and-smectago-5km-fun-run/">Biogen 21K / Half Marathon and SmectaGo 5KM Fun Run</a></h3><div class="meta"><b>Sun 10 Jan 2027</b> · Tembisa, Gauteng · Half Marathon · 5K</div></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-za-race" data-alt="/race/biogen-21k-half-marathon-and-smectago-5km-fun-run/#email" data-altlabel="Email me">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-za-race" data-alt="/race/biogen-21k-half-marathon-and-smectago-5km-fun-run/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/varsity-kudus-15km-race/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e26143f9-bf11-4603-917c-1c02fb870cbc.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/varsity-kudus-15km-race/">Varsity Kudus 15km Race</a></h3><div class="meta"><b>Sun 17 Jan 2027</b> · Johannesburg, Gauteng · 15km · 10km</div><p class="hook">15km club race based at Wits University</p></div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-za-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ba335c9b-b399-469f-84f2-16907803cbfe";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

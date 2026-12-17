@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e70cd01d-9519-48a0-a6fc-82410dbd5cf6.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Colour Frenzy Canberra", "sport": "Running", "url": "https://runcalendar.com/race/colour-frenzy-canberra/", "startDate": "2027-10-10", "endDate": "2027-10-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A colour-powder 5K through Weston Park", "location": {"@type": "Place", "name": "Yarralumla, ACT", "address": {"@type": "PostalAddress", "addressLocality": "Yarralumla", "addressRegion": "Australian Capital Territory", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -35.3053, "longitude": 149.1}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e70cd01d-9519-48a0-a6fc-82410dbd5cf6.jpg", "organizer": {"@type": "Organization", "name": "Colour Frenzy Canberra", "url": "https://colourfrenzy.com.au/colour-frenzy-canberra/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/australian-capital-territory/">Australian Capital Territory</a><span>›</span>Colour Frenzy Canberra</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e70cd01d-9519-48a0-a6fc-82410dbd5cf6.jpg" alt="Yarralumla, ACT, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e70cd01d-9519-48a0-a6fc-82410dbd5cf6";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c9f60cd-6c10-48a2-b6e3-94cd9006c568.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Sabrina Love Trail Run", "sport": "Running", "url": "https://runcalendar.com/race/sabrina-love-trail-run/", "startDate": "2026-12-30", "endDate": "2026-12-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A festive-season fundraising event in Plettenberg Bay on the Garden Route, held by the Sabrina Love Foundation, with 6km, 12km and 21km running routes.", "location": {"@type": "Place", "name": "Plettenberg Bay, Western Cape", "address": {"@type": "PostalAddress", "addressLocality": "Plettenberg Bay", "addressRegion": "Western Cape", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -34.0527, "longitude": 23.3716}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c9f60cd-6c10-48a2-b6e3-94cd9006c568.jpg", "organizer": {"@type": "Organization", "name": "Sabrina Love Trail Run", "url": "https://easyentry.africa/sabrinalove"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/za/">South Africa</a><span>›</span><a href="/races/za/western-cape/">Western Cape</a><span>›</span>Sabrina Love Trail Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5c9f60cd-6c10-48a2-b6e3-94cd9006c568.jpg" alt="Plettenberg Bay, Western Cape, seen from above"></div>
   <div class="racehead">
     <div class="when">December 2026 · date to be announced</div>
@@ -42,7 +43,7 @@
 </div>
 
 <div class="content">
-  <h2>Course</h2><div class="tiles"><div class="tile"><b>21km</b><span>21 km</span></div><div class="tile"><b>12km</b><span>12 km</span></div><div class="tile"><b>6km</b><span>6 km</span></div></div>
+  <h2>Course</h2><p>Trail routes of 6km, 12km and 21km from Plettenberg Bay on the Garden Route, started in waves from 06:30 with the longest distance first. A Kids of Steel run/swim/run is held alongside. The event closes the Sabrina Love Foundation summer challenge series.</p><div class="tiles"><div class="tile"><b>21km</b><span>21 km</span></div><div class="tile"><b>12km</b><span>12 km</span></div><div class="tile"><b>6km</b><span>6 km</span></div></div>
 
   
 
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-za-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5c9f60cd-6c10-48a2-b6e3-94cd9006c568";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

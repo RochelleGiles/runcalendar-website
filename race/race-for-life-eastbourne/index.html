@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2b995663-ca7e-48cb-8e8e-cdadfdae51bc.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Race for Life Eastbourne", "sport": "Running", "url": "https://runcalendar.com/race/race-for-life-eastbourne/", "startDate": "2027-05-30", "endDate": "2027-05-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "This Race for Life takes place at Eastbourne's Sports Park in the seaside town below the South Downs. Choose the 10K or 5K and run, jog or walk to raise money for Cancer Research UK.", "location": {"@type": "Place", "name": "Eastbourne, England", "address": {"@type": "PostalAddress", "addressLocality": "Eastbourne", "addressRegion": "England", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.769048, "longitude": 0.281397}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2b995663-ca7e-48cb-8e8e-cdadfdae51bc.jpg", "organizer": {"@type": "Organization", "name": "Race for Life Eastbourne", "url": "https://raceforlife.cancerresearchuk.org/find-an-event/sports-park-5k-2026-05-24-1100"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://raceforlife.cancerresearchuk.org/find-an-event/sports-park-5k-2026-05-24-1100"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/uk/">United Kingdom</a><span>›</span><a href="/races/uk/england/">England</a><span>›</span>Race for Life Eastbourne</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2b995663-ca7e-48cb-8e8e-cdadfdae51bc.jpg" alt="Eastbourne, England, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 30 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-uk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/2b995663-ca7e-48cb-8e8e-cdadfdae51bc";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

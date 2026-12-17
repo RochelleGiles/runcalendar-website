@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c98fd8dc-f596-43d9-816f-024198fe4e3f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "St. Paddy's Day Race", "sport": "Running", "url": "https://runcalendar.com/race/st-paddy-s-day-race/", "startDate": "2027-03-13", "endDate": "2027-03-13", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The St. Paddy's Day Race is an annual fun running event organized by the Ancient Order of Hibernians in Anaconda, MT, welcoming runners and walkers. It starts at 11:00 AM from AOH Hall with race packe", "location": {"@type": "Place", "name": "Anaconda, MT", "address": {"@type": "PostalAddress", "addressLocality": "Anaconda", "addressRegion": "Montana", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.128, "longitude": -112.941}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c98fd8dc-f596-43d9-816f-024198fe4e3f.jpg", "organizer": {"@type": "Organization", "name": "St. Paddy's Day Race", "url": "http://www.anacondaaoh.com/race-info.html"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/montana/">Montana</a><span>›</span>St. Paddy&#x27;s Day Race</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c98fd8dc-f596-43d9-816f-024198fe4e3f.jpg" alt="Anaconda, MT, seen from above"></div>
   <div class="racehead">
     <div class="when">March 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/c98fd8dc-f596-43d9-816f-024198fe4e3f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dff4349d-c98a-4bf0-9f55-af5f00319376.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Gaelforce 10K Wicklow", "sport": "Running", "url": "https://runcalendar.com/race/gaelforce-10k-wicklow/", "startDate": "2027-11-06", "endDate": "2027-11-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Trail 10K through Wicklow's Garden of Ireland hills", "location": {"@type": "Place", "name": "Trooperstown, Wicklow", "address": {"@type": "PostalAddress", "addressLocality": "Trooperstown", "addressRegion": "Wicklow", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.999653, "longitude": -6.248088}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dff4349d-c98a-4bf0-9f55-af5f00319376.jpg", "organizer": {"@type": "Organization", "name": "Gaelforce 10K Wicklow", "url": "https://gaelforceevents.com/en/gaelforce-10k-wicklow-trail-run"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/wicklow/">Wicklow</a><span>›</span>Gaelforce 10K Wicklow</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/dff4349d-c98a-4bf0-9f55-af5f00319376.jpg" alt="Trooperstown, Wicklow, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/dff4349d-c98a-4bf0-9f55-af5f00319376";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

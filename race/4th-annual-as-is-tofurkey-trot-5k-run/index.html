@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a07bd2ac-22d3-46cb-8642-5aea244f5dfb.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "As Is Tofurkey Trot 5K Run", "sport": "Running", "url": "https://runcalendar.com/race/4th-annual-as-is-tofurkey-trot-5k-run/", "startDate": "2027-11-22", "endDate": "2027-11-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The 4th Annual As Is Tofurkey Trot 5K Run is a fun and festive event that takes place in New York City. Runners and walkers of all levels are welcome to participate and enjoy the lively atmosphere.", "location": {"@type": "Place", "name": "New York, NY", "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "New York", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.73061, "longitude": -73.935242}}, "alternateName": "4th Annual As Is Tofurkey Trot 5K Run", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a07bd2ac-22d3-46cb-8642-5aea244f5dfb.jpg", "organizer": {"@type": "Organization", "name": "4th Annual As Is Tofurkey Trot 5K Run", "url": "https://events.elitefeats.com/26tofurkey"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/new-york/">New York</a><span>›</span>As Is Tofurkey Trot 5K Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a07bd2ac-22d3-46cb-8642-5aea244f5dfb.jpg" alt="New York, NY, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a07bd2ac-22d3-46cb-8642-5aea244f5dfb";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

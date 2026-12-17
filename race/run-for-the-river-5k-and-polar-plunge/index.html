@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21e07a67-31e0-4d92-9975-d91fa9ac579f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Run for the River 5K and Polar Plunge", "sport": "Running", "url": "https://runcalendar.com/race/run-for-the-river-5k-and-polar-plunge/", "startDate": "2027-02-20", "endDate": "2027-02-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Follows the Broad River up to forested valley vistas", "location": {"@type": "Place", "name": "Bowman, GA", "address": {"@type": "PostalAddress", "addressLocality": "Bowman", "addressRegion": "Georgia", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.205016, "longitude": -83.030842}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21e07a67-31e0-4d92-9975-d91fa9ac579f.jpg", "organizer": {"@type": "Organization", "name": "Run for the River 5K and Polar Plunge", "url": "https://www.classicraceservices.com/event-details/run-for-the-river-5k-and-polar-plunge"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.classicraceservices.com/event-details/run-for-the-river-5k-and-polar-plunge"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/georgia/">Georgia</a><span>›</span>Run for the River 5K and Polar Plunge</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21e07a67-31e0-4d92-9975-d91fa9ac579f.jpg" alt="Bowman, GA, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 20 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/21e07a67-31e0-4d92-9975-d91fa9ac579f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ccdfb0ab-3ecf-4991-9a88-b0f3fff286ec.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Cologne Carnival Marathon", "sport": "Running", "url": "https://runcalendar.com/race/karneval-marathon-koln/", "startDate": "2027-11-08", "endDate": "2027-11-08", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run 26.2 miles through Colognes wildest carnival celebration", "location": {"@type": "Place", "name": "Köln, North Rhine-Westphalia", "address": {"@type": "PostalAddress", "addressLocality": "Köln", "addressRegion": "North Rhine-Westphalia", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.93804, "longitude": 6.960162}}, "alternateName": "Karneval Marathon Koln", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ccdfb0ab-3ecf-4991-9a88-b0f3fff286ec.jpg", "organizer": {"@type": "Organization", "name": "Karneval Marathon Koln", "url": "https://www.karneval-marathon.de/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/north-rhine-westphalia/">North Rhine-Westphalia</a><span>›</span>Cologne Carnival Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ccdfb0ab-3ecf-4991-9a88-b0f3fff286ec.jpg" alt="Köln, North Rhine-Westphalia, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ccdfb0ab-3ecf-4991-9a88-b0f3fff286ec";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

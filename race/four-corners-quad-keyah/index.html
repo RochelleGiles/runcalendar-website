@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/40682457-1879-4bb2-a02c-2db66a7bba43.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Four Corners Quad Keyah", "sport": "Running", "url": "https://runcalendar.com/race/four-corners-quad-keyah/", "startDate": "2027-12-02", "endDate": "2027-12-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run a marathon in four states over four days at Four Corners", "location": {"@type": "Place", "name": "Teec Nos Pos, AZ", "address": {"@type": "PostalAddress", "addressLocality": "Teec Nos Pos", "addressRegion": "Arizona", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.92074, "longitude": -109.087019}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/40682457-1879-4bb2-a02c-2db66a7bba43.jpg", "organizer": {"@type": "Organization", "name": "Four Corners Quad Keyah", "url": "https://www.navajoyes.org/events/four-corners-quad-keyah"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/arizona/">Arizona</a><span>›</span>Four Corners Quad Keyah</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/40682457-1879-4bb2-a02c-2db66a7bba43.jpg" alt="Teec Nos Pos, AZ, seen from above"></div>
   <div class="racehead">
     <div class="when">December 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/40682457-1879-4bb2-a02c-2db66a7bba43";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

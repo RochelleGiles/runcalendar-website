@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb0b92db-5c51-42d5-a7f8-4d02020a0acd.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Semi-Marathon International de Fort-de-France", "sport": "Running", "url": "https://runcalendar.com/race/semi-marathon-international-de-fort-de-france/", "startDate": "2027-11-28", "endDate": "2027-11-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Half marathon through the vibrant heart of Martinique", "location": {"@type": "Place", "name": "Fort-de-France, Martinique", "address": {"@type": "PostalAddress", "addressLocality": "Fort-de-France", "addressRegion": "Martinique", "addressCountry": "MQ"}, "geo": {"@type": "GeoCoordinates", "latitude": 14.603556, "longitude": -61.071274}}, "alternateName": "Semi Marathon International De Fort De France", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb0b92db-5c51-42d5-a7f8-4d02020a0acd.jpg", "organizer": {"@type": "Organization", "name": "Semi Marathon International De Fort De France", "url": "https://www.semimartinique.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/mq/">Martinique</a><span>›</span><a href="/races/mq/martinique/">Martinique</a><span>›</span>Semi-Marathon International de Fort-de-France</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bb0b92db-5c51-42d5-a7f8-4d02020a0acd.jpg" alt="Fort-de-France, Martinique, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-mq-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/bb0b92db-5c51-42d5-a7f8-4d02020a0acd";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

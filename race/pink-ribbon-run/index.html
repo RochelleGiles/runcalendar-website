@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f39c0320-a6d6-4791-98c0-12ac152a98f8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Pink Ribbon Run", "sport": "Running", "url": "https://runcalendar.com/race/pink-ribbon-run/", "startDate": "2027-09-25", "endDate": "2027-09-25", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Pink Ribbon Run is a family-friendly event offering 10K, 5K, and Memorial Mile races, with a challenge option to complete all three for an extra medal. It raises funds and awareness for breast can", "location": {"@type": "Place", "name": "North Myrtle Beach, SC", "address": {"@type": "PostalAddress", "addressLocality": "North Myrtle Beach", "addressRegion": "South Carolina", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.8188, "longitude": -78.6734}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f39c0320-a6d6-4791-98c0-12ac152a98f8.jpg", "organizer": {"@type": "Organization", "name": "Pink Ribbon Run", "url": "https://bfpinkribbonrun.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/south-carolina/">South Carolina</a><span>›</span>Pink Ribbon Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f39c0320-a6d6-4791-98c0-12ac152a98f8.jpg" alt="North Myrtle Beach, SC, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/f39c0320-a6d6-4791-98c0-12ac152a98f8";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

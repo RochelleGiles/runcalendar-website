@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6fe96894-9935-442a-8fa0-322bc3523eb1.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Hempstead Turkey Trot 5K", "sport": "Running", "url": "https://runcalendar.com/race/24-tyree-curry-5k/", "startDate": "2027-11-20", "endDate": "2027-11-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 5K run and walk hosted by the Village of Hempstead on Long Island, starting at Kennedy Memorial Park. It began as the Tyree Curry 5K each June and became a November turkey trot in 2026, still raisin", "location": {"@type": "Place", "name": "Hempstead, NY", "address": {"@type": "PostalAddress", "addressLocality": "Hempstead", "addressRegion": "New York", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.7062, "longitude": -73.6187}}, "alternateName": "Tyree Curry 5K (Village of Hempstead Turkey Trot)", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6fe96894-9935-442a-8fa0-322bc3523eb1.jpg", "organizer": {"@type": "Organization", "name": "Tyree Curry 5K (Village of Hempstead Turkey Trot)", "url": "https://events.elitefeats.com/27hempsteadtt"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/new-york/">New York</a><span>›</span>Hempstead Turkey Trot 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6fe96894-9935-442a-8fa0-322bc3523eb1.jpg" alt="Hempstead, NY, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/6fe96894-9935-442a-8fa0-322bc3523eb1";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

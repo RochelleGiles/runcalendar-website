@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8bccda43-d4a4-4da3-8bf4-76c41dcd5e5b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Nocturne Entre Deux", "sport": "Running", "url": "https://runcalendar.com/race/nocturne-entre-deux/", "startDate": "2027-01-30", "endDate": "2027-01-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Night 10K through Réunion's mountain village", "location": {"@type": "Place", "name": "Entre-Deux, Reunion", "address": {"@type": "PostalAddress", "addressLocality": "Entre-Deux", "addressRegion": "Reunion", "addressCountry": "RE"}, "geo": {"@type": "GeoCoordinates", "latitude": -21.249163, "longitude": 55.470493}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8bccda43-d4a4-4da3-8bf4-76c41dcd5e5b.jpg", "organizer": {"@type": "Organization", "name": "Nocturne Entre Deux", "url": "https://www.sportpro.re/courses/epreuves/01938-10-km/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/re/">Reunion</a><span>›</span><a href="/races/re/reunion/">Reunion</a><span>›</span>Nocturne Entre Deux</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/8bccda43-d4a4-4da3-8bf4-76c41dcd5e5b.jpg" alt="Entre-Deux, Reunion, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 30 January 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-re-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/8bccda43-d4a4-4da3-8bf4-76c41dcd5e5b";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

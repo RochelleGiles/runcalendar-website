@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/17444143-3633-4211-9865-1642ce372903.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Dog Days 8K Cross Country Run", "sport": "Running", "url": "https://runcalendar.com/race/dog-days-8k-cross-country-run/", "startDate": "2027-08-01", "endDate": "2027-08-01", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Cross-country throwback at Anne Arundel Community College", "location": {"@type": "Place", "name": "Arnold, MD", "address": {"@type": "PostalAddress", "addressLocality": "Arnold", "addressRegion": "Maryland", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.0329, "longitude": -76.5024}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/17444143-3633-4211-9865-1642ce372903.jpg", "organizer": {"@type": "Organization", "name": "Dog Days 8K Cross Country Run", "url": "https://runsignup.com/Race/MD/Arnold/AnnapolisStridersDogDays8K"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/maryland/">Maryland</a><span>›</span>Dog Days 8K Cross Country Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/17444143-3633-4211-9865-1642ce372903.jpg" alt="Arnold, MD, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/17444143-3633-4211-9865-1642ce372903";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

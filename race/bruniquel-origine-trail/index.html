@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f106a28a-7c04-422b-a2fa-82e12f9d0185.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Bruniquel Origine Trail", "sport": "Running", "url": "https://runcalendar.com/race/bruniquel-origine-trail/", "startDate": "2027-02-15", "endDate": "2027-02-15", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Legs named after evolutionary stages: Habilis, Neandertal", "location": {"@type": "Place", "name": "Bruniquel, Tarn-et-Garonne", "address": {"@type": "PostalAddress", "addressLocality": "Bruniquel", "addressRegion": "Tarn-et-Garonne", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.1167, "longitude": 1.65}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f106a28a-7c04-422b-a2fa-82e12f9d0185.jpg", "organizer": {"@type": "Organization", "name": "Bruniquel Origine Trail", "url": "http://www.bruniqueloriginetrail.fr/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/tarn-et-garonne/">Tarn-et-Garonne</a><span>›</span>Bruniquel Origine Trail</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f106a28a-7c04-422b-a2fa-82e12f9d0185.jpg" alt="Bruniquel, Tarn-et-Garonne, seen from above"></div>
   <div class="racehead">
     <div class="when">Monday 15 February 2027</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/f106a28a-7c04-422b-a2fa-82e12f9d0185";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

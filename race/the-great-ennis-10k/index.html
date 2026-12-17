@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/90945d10-6940-4673-90fc-95c0307ae994.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "The Great Ennis 10K", "sport": "Running", "url": "https://runcalendar.com/race/the-great-ennis-10k/", "startDate": "2027-03-28", "endDate": "2027-03-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Great Ennis 10K is a beloved 10km road race in the charming town of Ennis, Ireland. Runners will wind through the historic streets and scenic countryside, taking in the picturesque views that make", "location": {"@type": "Place", "name": "Ennis, Clare", "address": {"@type": "PostalAddress", "addressLocality": "Ennis", "addressRegion": "Clare", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.843685, "longitude": -8.9844}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/90945d10-6940-4673-90fc-95c0307ae994.jpg", "organizer": {"@type": "Organization", "name": "The Great Ennis 10K", "url": "https://ennistrackathleticclub.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/clare/">Clare</a><span>›</span>The Great Ennis 10K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/90945d10-6940-4673-90fc-95c0307ae994.jpg" alt="Ennis, Clare, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 28 March 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/90945d10-6940-4673-90fc-95c0307ae994";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

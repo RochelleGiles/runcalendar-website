@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0fa6e6e2-f579-4e0e-8322-9e3474a6ed3f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Angkor Empire Marathon", "sport": "Running", "url": "https://runcalendar.com/race/khmer-empire-marathon/", "startDate": "2027-08-08", "endDate": "2027-08-08", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A marathon through the ancient temples of Angkor Thom", "location": {"@type": "Place", "name": "Angkor Thum, Siem Reap", "address": {"@type": "PostalAddress", "addressLocality": "Angkor Thum", "addressRegion": "Siem Reap", "addressCountry": "KH"}, "geo": {"@type": "GeoCoordinates", "latitude": 13.4837, "longitude": 103.873665}}, "alternateName": "Khmer Empire Marathon", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0fa6e6e2-f579-4e0e-8322-9e3474a6ed3f.jpg", "organizer": {"@type": "Organization", "name": "Khmer Empire Marathon", "url": "https://www.cambodia-events.org/angkor-empire-full-marathon/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.cambodia-events.org/angkor-empire-full-marathon/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/kh/">Cambodia</a><span>›</span><a href="/races/kh/siem-reap/">Siem Reap</a><span>›</span>Angkor Empire Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0fa6e6e2-f579-4e0e-8322-9e3474a6ed3f.jpg" alt="Angkor Thum, Siem Reap, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 8 August 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-kh-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/0fa6e6e2-f579-4e0e-8322-9e3474a6ed3f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

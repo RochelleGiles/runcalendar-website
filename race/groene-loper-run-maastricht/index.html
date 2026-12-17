@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d45bc26f-32d9-4c53-afac-2ec01a008b47.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Groene Loper Run", "sport": "Running", "url": "https://runcalendar.com/race/groene-loper-run-maastricht/", "startDate": "2027-04-25", "endDate": "2027-04-25", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run Maastricht's green boulevard, built where the motorway used to be", "location": {"@type": "Place", "name": "Maastricht, Limburg", "address": {"@type": "PostalAddress", "addressLocality": "Maastricht", "addressRegion": "Limburg", "addressCountry": "NL"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.8483, "longitude": 5.6889}}, "alternateName": "Groene Loper Run Maastricht", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d45bc26f-32d9-4c53-afac-2ec01a008b47.jpg", "organizer": {"@type": "Organization", "name": "Groene Loper Run Maastricht", "url": "https://www.groeneloperrun.nl/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.groeneloperrun.nl/", "validThrough": "2027-04-24"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/nl/">Netherlands</a><span>›</span><a href="/races/nl/limburg/">Limburg</a><span>›</span>Groene Loper Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d45bc26f-32d9-4c53-afac-2ec01a008b47.jpg" alt="Maastricht, Limburg, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 25 April 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-nl-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/d45bc26f-32d9-4c53-afac-2ec01a008b47";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

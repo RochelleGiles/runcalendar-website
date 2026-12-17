@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1172f9fa-56d2-4ae8-94af-6245e04f3e8e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Lost Lake Breath of Life Run", "sport": "Running", "url": "https://runcalendar.com/race/lost-lake-breath-of-life-run/", "startDate": "2027-08-28", "endDate": "2027-08-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Climbs to an alpine lake in the Chugach National Forest", "location": {"@type": "Place", "name": "Seward, AK", "address": {"@type": "PostalAddress", "addressLocality": "Seward", "addressRegion": "Alaska", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 60.1042, "longitude": -149.4422}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1172f9fa-56d2-4ae8-94af-6245e04f3e8e.jpg", "organizer": {"@type": "Organization", "name": "Lost Lake Breath of Life Run", "url": "https://lostlakerun.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/alaska/">Alaska</a><span>›</span>Lost Lake Breath of Life Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1172f9fa-56d2-4ae8-94af-6245e04f3e8e.jpg" alt="Seward, AK, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1172f9fa-56d2-4ae8-94af-6245e04f3e8e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

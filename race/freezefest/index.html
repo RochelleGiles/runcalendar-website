@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/84b48e18-b0be-4c81-9b08-88530bbe490a.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Freezefest", "sport": "Running", "url": "https://runcalendar.com/race/freezefest/", "startDate": "2027-02-20", "endDate": "2027-02-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Freezefest 5K race has become a traditional \"must run\" event for Eastern Iowans. If you are ready, shake off the cabin fever and get out and hit the roads for a fun 5K. There's a post-race social ", "location": {"@type": "Place", "name": "Marion, IA", "address": {"@type": "PostalAddress", "addressLocality": "Marion", "addressRegion": "Iowa", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 42.033313, "longitude": -91.59931}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/84b48e18-b0be-4c81-9b08-88530bbe490a.jpg", "organizer": {"@type": "Organization", "name": "Freezefest", "url": "https://corridorrunning.com/freezefest"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/iowa/">Iowa</a><span>›</span>Freezefest</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/84b48e18-b0be-4c81-9b08-88530bbe490a.jpg" alt="Marion, IA, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 20 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/84b48e18-b0be-4c81-9b08-88530bbe490a";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

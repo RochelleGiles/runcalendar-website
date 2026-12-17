@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5a506bdb-7e89-4ed0-9684-ac961de00e90.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "This Run's For Jack 5K", "sport": "Running", "url": "https://runcalendar.com/race/this-run-s-for-jack-5k/", "startDate": "2027-10-17", "endDate": "2027-10-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The tradition continues for this annual 5K event to raise awareness and funds for melanoma research, education, and support programs.", "location": {"@type": "Place", "name": "Glen, Waterford", "address": {"@type": "PostalAddress", "addressLocality": "Glen", "addressRegion": "Waterford", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.32245, "longitude": -7.543918}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5a506bdb-7e89-4ed0-9684-ac961de00e90.jpg", "organizer": {"@type": "Organization", "name": "This Run's For Jack 5K", "url": "https://jacksfund.org/events/this-runs-for-jack-5k"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/waterford/">Waterford</a><span>›</span>This Run&#x27;s For Jack 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5a506bdb-7e89-4ed0-9684-ac961de00e90.jpg" alt="Glen, Waterford, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5a506bdb-7e89-4ed0-9684-ac961de00e90";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

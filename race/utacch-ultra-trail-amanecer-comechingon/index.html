@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f93fc668-a2fe-42e0-9dfc-7f36c5ae8da0.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "UTACCH Ultra Trail Amanecer Comechingon", "sport": "Running", "url": "https://runcalendar.com/race/utacch-ultra-trail-amanecer-comechingon/", "startDate": "2027-10-01", "endDate": "2027-10-01", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A historic Argentine ultra climbing to the highest peak in Cordoba", "location": {"@type": "Place", "name": "Córdoba", "address": {"@type": "PostalAddress", "addressLocality": "Córdoba", "addressRegion": "Córdoba", "addressCountry": "AR"}, "geo": {"@type": "GeoCoordinates", "latitude": -31.42047, "longitude": -64.18739}}, "alternateName": "Utacch Ultra Trail Amanecer Comechingon", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f93fc668-a2fe-42e0-9dfc-7f36c5ae8da0.jpg", "organizer": {"@type": "Organization", "name": "Utacch Ultra Trail Amanecer Comechingon", "url": "https://www.utacchultratrail.com/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ar/">Argentina</a><span>›</span><a href="/races/ar/cordoba/">Córdoba</a><span>›</span>UTACCH Ultra Trail Amanecer Comechingon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f93fc668-a2fe-42e0-9dfc-7f36c5ae8da0.jpg" alt="Córdoba, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ar-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/f93fc668-a2fe-42e0-9dfc-7f36c5ae8da0";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

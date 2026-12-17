@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c8f20277-a056-4b74-82d9-3e4957404a5b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Course Pour La Vue", "sport": "Running", "url": "https://runcalendar.com/race/course-pour-la-vue/", "startDate": "2027-04-19", "endDate": "2027-04-19", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Lions Club charity run raising awareness for sight", "location": {"@type": "Place", "name": "Carpentras, Vaucluse", "address": {"@type": "PostalAddress", "addressLocality": "Carpentras", "addressRegion": "Vaucluse", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.054817, "longitude": 5.047479}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c8f20277-a056-4b74-82d9-3e4957404a5b.jpg", "organizer": {"@type": "Organization", "name": "Course Pour La Vue", "url": "https://www.helloasso.com/associations/lions-club-carpentras-comtat-venaissin/evenements/course-pour-la-vue-lions-international"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/vaucluse/">Vaucluse</a><span>›</span>Course Pour La Vue</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c8f20277-a056-4b74-82d9-3e4957404a5b.jpg" alt="Carpentras, Vaucluse, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/c8f20277-a056-4b74-82d9-3e4957404a5b";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

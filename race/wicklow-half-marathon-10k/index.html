@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a51200f2-9141-47ba-8489-9b3523f01fd9.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Wicklow Half Marathon & 10K", "sport": "Running", "url": "https://runcalendar.com/race/wicklow-half-marathon-10k/", "startDate": "2027-03-21", "endDate": "2027-03-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Coastal course past historic Wicklow Gaol", "location": {"@type": "Place", "name": "Wicklow", "address": {"@type": "PostalAddress", "addressLocality": "Wicklow", "addressRegion": "Wicklow", "addressCountry": "IE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.9807, "longitude": -6.043837}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a51200f2-9141-47ba-8489-9b3523f01fd9.jpg", "organizer": {"@type": "Organization", "name": "Wicklow Half Marathon & 10K", "url": "https://www.bearraces.ie/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.bearraces.ie/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ie/">Ireland</a><span>›</span><a href="/races/ie/wicklow/">Wicklow</a><span>›</span>Wicklow Half Marathon &amp; 10K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a51200f2-9141-47ba-8489-9b3523f01fd9.jpg" alt="Wicklow, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 21 March 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ie-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a51200f2-9141-47ba-8489-9b3523f01fd9";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

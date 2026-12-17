@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b15fa233-ca93-4069-abc2-e31b39c72c8b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Lamijoggrun", "sport": "Running", "url": "https://runcalendar.com/race/lamijoggrun/", "startDate": "2027-04-23", "endDate": "2027-04-23", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The AmiJogg'Run is a community road running event in Saint-Ghislain, in Belgium's Hainaut province. Runners can choose between 6K and 11K distances on local roads, in a race organised for participants", "location": {"@type": "Place", "name": "Saint-Ghislain, Hainaut", "address": {"@type": "PostalAddress", "addressLocality": "Saint-Ghislain", "addressRegion": "Hainaut", "addressCountry": "BE"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.447748, "longitude": 3.819524}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b15fa233-ca93-4069-abc2-e31b39c72c8b.jpg", "organizer": {"@type": "Organization", "name": "Lamijoggrun", "url": "http://www.amijoggrun.be/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/be/">Belgium</a><span>›</span><a href="/races/be/hainaut/">Hainaut</a><span>›</span>Lamijoggrun</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b15fa233-ca93-4069-abc2-e31b39c72c8b.jpg" alt="Saint-Ghislain, Hainaut, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-be-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b15fa233-ca93-4069-abc2-e31b39c72c8b";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

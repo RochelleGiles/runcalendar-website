@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8c63590-c70c-4799-b574-d71946adb486.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Treg Algeria Trail", "sport": "Running", "url": "https://runcalendar.com/race/treg-algeria-trail/", "startDate": "2028-11-29", "endDate": "2028-11-29", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Race across Saharan dunes to the palm-fringed oasis of Timimoun", "location": {"@type": "Place", "name": "Timimoun", "address": {"@type": "PostalAddress", "addressLocality": "Timimoun", "addressRegion": "Timimoun", "addressCountry": "DZ"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.260561, "longitude": 0.228496}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8c63590-c70c-4799-b574-d71946adb486.jpg", "organizer": {"@type": "Organization", "name": "Treg Algeria Trail", "url": "https://www.le-treg.com/algeria-accueil-fr"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.le-treg.com/algeria-accueil-fr"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/dz/">Algeria</a><span>›</span><a href="/races/dz/timimoun/">Timimoun</a><span>›</span>Treg Algeria Trail</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8c63590-c70c-4799-b574-d71946adb486.jpg" alt="Timimoun, seen from above"></div>
   <div class="racehead">
     <div class="when">Wednesday 29 November 2028</div>
@@ -71,6 +72,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-dz-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a8c63590-c70c-4799-b574-d71946adb486";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

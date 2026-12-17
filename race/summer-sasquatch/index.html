@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/071c8b00-bd88-4bac-888e-31ef86297261.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Summer Sasquatch", "sport": "Running", "url": "https://runcalendar.com/race/summer-sasquatch/", "startDate": "2027-06-12", "endDate": "2027-06-12", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Rolling 10.4-mile loops in Ohio's largest park", "location": {"@type": "Place", "name": "Lore City, OH", "address": {"@type": "PostalAddress", "addressLocality": "Lore City", "addressRegion": "Ohio", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.984851, "longitude": -81.459238}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/071c8b00-bd88-4bac-888e-31ef86297261.jpg", "organizer": {"@type": "Organization", "name": "Summer Sasquatch", "url": "https://www.westernreserveracing.com/races/summer-sasquatch"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.westernreserveracing.com/races/summer-sasquatch"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/ohio/">Ohio</a><span>›</span>Summer Sasquatch</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/071c8b00-bd88-4bac-888e-31ef86297261.jpg" alt="Lore City, OH, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 12 June 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/071c8b00-bd88-4bac-888e-31ef86297261";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0c115c64-bde0-48a3-b2e3-11fadb29fdfc.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Seoul International Ultra Trail Running Race", "sport": "Running", "url": "https://runcalendar.com/race/seoul-international-ultra-trail-running-race/", "startDate": "2027-10-16", "endDate": "2027-10-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "An ultra trail crossing Seoul rugged trails and urban landscapes", "location": {"@type": "Place", "name": "Seoul", "address": {"@type": "PostalAddress", "addressLocality": "Seoul", "addressRegion": "Seoul", "addressCountry": "KR"}, "geo": {"@type": "GeoCoordinates", "latitude": 37.566679, "longitude": 126.978291}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0c115c64-bde0-48a3-b2e3-11fadb29fdfc.jpg", "organizer": {"@type": "Organization", "name": "Seoul International Ultra Trail Running Race", "url": "https://seoul100k.com/en/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/kr/">South Korea</a><span>›</span><a href="/races/kr/seoul/">Seoul</a><span>›</span>Seoul International Ultra Trail Running Race</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0c115c64-bde0-48a3-b2e3-11fadb29fdfc.jpg" alt="Seoul, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-kr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/0c115c64-bde0-48a3-b2e3-11fadb29fdfc";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

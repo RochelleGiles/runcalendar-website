@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b00560e9-1eb0-4e08-bf96-cb3bef253494.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mossarun", "sport": "Running", "url": "https://runcalendar.com/race/mossarun/", "startDate": "2027-09-16", "endDate": "2027-09-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Mossarun is an ultra-distance trail race held in the forested Småland region of southern Sweden, based near Lindås. Routes range from a 17km race up to a 101km ultra, with a 51km option in between.", "location": {"@type": "Place", "name": "Lindås, Kalmar", "address": {"@type": "PostalAddress", "addressLocality": "Lindås", "addressRegion": "Kalmar", "addressCountry": "SE"}, "geo": {"@type": "GeoCoordinates", "latitude": 56.614643, "longitude": 15.568888}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b00560e9-1eb0-4e08-bf96-cb3bef253494.jpg", "organizer": {"@type": "Organization", "name": "Mossarun", "url": "https://www.mossarun.com/mossarun-2019/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/se/">Sweden</a><span>›</span><a href="/races/se/kalmar/">Kalmar</a><span>›</span>Mossarun</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b00560e9-1eb0-4e08-bf96-cb3bef253494.jpg" alt="Lindås, Kalmar, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-se-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b00560e9-1eb0-4e08-bf96-cb3bef253494";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

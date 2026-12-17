@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8919149-2d70-44de-b77c-3f5eeb3d0b3e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Run for Salem Free Clinics", "sport": "Running", "url": "https://runcalendar.com/race/run-for-salem-free-clinics/", "startDate": "2027-08-14", "endDate": "2027-08-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run for Salem Free Clinics is a road race in Salem raising funds for free medical, dental and mental health care for uninsured and underinsured community members. It offers 10K, 5K and 2-mile distance", "location": {"@type": "Place", "name": "Salem, OR", "address": {"@type": "PostalAddress", "addressLocality": "Salem", "addressRegion": "Oregon", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.951, "longitude": -123.118}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8919149-2d70-44de-b77c-3f5eeb3d0b3e.jpg", "organizer": {"@type": "Organization", "name": "Run for Salem Free Clinics", "url": "https://salemfreeclinics.org/run-for-sfc"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/oregon/">Oregon</a><span>›</span>Run for Salem Free Clinics</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a8919149-2d70-44de-b77c-3f5eeb3d0b3e.jpg" alt="Salem, OR, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a8919149-2d70-44de-b77c-3f5eeb3d0b3e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9fcd683-d1c8-49bf-83e8-f5b4f8f1e4bc.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "B&O Half Marathon & 10K", "sport": "Running", "url": "https://runcalendar.com/race/b-and-o-half-marathon-10k/", "startDate": "2027-07-18", "endDate": "2027-07-18", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A net-downhill half on the paved Foothills Trail, Buckley to Orting", "location": {"@type": "Place", "name": "Orting, WA", "address": {"@type": "PostalAddress", "addressLocality": "Orting", "addressRegion": "Washington", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.1307626, "longitude": -122.2366229}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9fcd683-d1c8-49bf-83e8-f5b4f8f1e4bc.jpg", "organizer": {"@type": "Organization", "name": "B&O Half Marathon & 10K", "url": "https://bnohalf.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/washington/">Washington</a><span>›</span>B&amp;O Half Marathon &amp; 10K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f9fcd683-d1c8-49bf-83e8-f5b4f8f1e4bc.jpg" alt="Orting, WA, seen from above"></div>
   <div class="racehead">
     <div class="when">July 2027 · date to be announced</div>
@@ -74,7 +75,7 @@
 </li><li class="race">
   <a class="sq" href="/race/jack-and-jill-half-and-full-marathon/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c84201db-3aad-4ea3-9069-c73db2253b2a.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/jack-and-jill-half-and-full-marathon/">Jack and Jill Half and Full Marathon</a></h3><div class="meta"><b>Sat 24 Jul 2027</b> · North Bend, WA · Marathon · Half Marathon</div><p class="hook">Downhill through the historic Snoqualmie Tunnel</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/jack-and-jill-half-and-full-marathon/" data-altlabel="See race">Save</a></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/jack-and-jill-half-and-full-marathon/#email" data-altlabel="Email me">Save</a></div>
 </li></ul>
 
   <div class="foot">
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/f9fcd683-d1c8-49bf-83e8-f5b4f8f1e4bc";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

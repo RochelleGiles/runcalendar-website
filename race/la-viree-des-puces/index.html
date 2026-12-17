@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f58003e6-23cb-4f81-8e28-5bb1ae5e2bff.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "La Viree Des Puces", "sport": "Running", "url": "https://runcalendar.com/race/la-viree-des-puces/", "startDate": "2027-11-07", "endDate": "2027-11-07", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "La Virée des Puces is an annual running event held in the Vendée region of France, between the cities of La Roche-sur-Yon and Challans. Organized by the ALCSL Athletics Section, this event offers a 10", "location": {"@type": "Place", "name": "Saint-Christophe-du-Ligneron, Vendée", "address": {"@type": "PostalAddress", "addressLocality": "Saint-Christophe-du-Ligneron", "addressRegion": "Vendée", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.824028, "longitude": -1.762157}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f58003e6-23cb-4f81-8e28-5bb1ae5e2bff.jpg", "organizer": {"@type": "Organization", "name": "La Viree Des Puces", "url": "https://www.ac-pucesligneronnaises.org/la-viree-des-puces/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/vendee/">Vendée</a><span>›</span>La Viree Des Puces</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/f58003e6-23cb-4f81-8e28-5bb1ae5e2bff.jpg" alt="Saint-Christophe-du-Ligneron, Vendée, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/f58003e6-23cb-4f81-8e28-5bb1ae5e2bff";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

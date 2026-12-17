@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/862c095c-156a-4129-a143-5824519b77ec.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "School Bus Run", "sport": "Running", "url": "https://runcalendar.com/race/school-bus-run-kimberley/", "startDate": "2027-08-14", "endDate": "2027-08-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The School Bus Run is a community road race in Kimberley, Northern Cape, with half marathon, 10km and 5km distances for local club and social runners.", "location": {"@type": "Place", "name": "Kimberley, Northern Cape", "address": {"@type": "PostalAddress", "addressLocality": "Kimberley", "addressRegion": "Northern Cape", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -28.7282, "longitude": 24.7499}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/862c095c-156a-4129-a143-5824519b77ec.jpg", "organizer": {"@type": "Organization", "name": "School Bus Run", "url": "https://www.racespace.co.za/races/running/northern-cape/2026"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/za/">South Africa</a><span>›</span><a href="/races/za/northern-cape/">Northern Cape</a><span>›</span>School Bus Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/862c095c-156a-4129-a143-5824519b77ec.jpg" alt="Kimberley, Northern Cape, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-za-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/862c095c-156a-4129-a143-5824519b77ec";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

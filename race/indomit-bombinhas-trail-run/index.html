@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e843d9fa-b3a7-4674-aa7a-ac7317d32422.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Indomit Bombinhas Trail Run", "sport": "Running", "url": "https://runcalendar.com/race/indomit-bombinhas-trail-run/", "startDate": "2027-10-15", "endDate": "2027-10-15", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A classic Brazilian trail race along Bombinhas coastal cliffs", "location": {"@type": "Place", "name": "Bombinhas, Santa Catarina", "address": {"@type": "PostalAddress", "addressLocality": "Bombinhas", "addressRegion": "Santa Catarina", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -27.1495, "longitude": -48.487537}}, "alternateName": "INDOMIT Bombinhas Trail Run", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e843d9fa-b3a7-4674-aa7a-ac7317d32422.jpg", "organizer": {"@type": "Organization", "name": "INDOMIT Bombinhas Trail Run", "url": "https://indomit.com.br/bombinhas"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/br/">Brazil</a><span>›</span><a href="/races/br/santa-catarina/">Santa Catarina</a><span>›</span>Indomit Bombinhas Trail Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/e843d9fa-b3a7-4674-aa7a-ac7317d32422.jpg" alt="Bombinhas, Santa Catarina, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -79,6 +80,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-br-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/e843d9fa-b3a7-4674-aa7a-ac7317d32422";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

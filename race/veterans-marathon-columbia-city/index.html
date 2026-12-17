@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/61521eb7-4a61-40c7-acd4-787cb9b0d68e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Veterans Marathon", "sport": "Running", "url": "https://runcalendar.com/race/veterans-marathon-columbia-city/", "startDate": "2027-11-13", "endDate": "2027-11-13", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Veterans Marathon is a marathon and half marathon held in Columbia City, Indiana, benefiting causes that support military veterans. The race also includes a companion 5K and draws runners from across ", "location": {"@type": "Place", "name": "Columbia City, IN", "address": {"@type": "PostalAddress", "addressLocality": "Columbia City", "addressRegion": "Indiana", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.1573, "longitude": -85.4861}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/61521eb7-4a61-40c7-acd4-787cb9b0d68e.jpg", "organizer": {"@type": "Organization", "name": "Veterans Marathon", "url": "https://www.runveteransmarathon.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/indiana/">Indiana</a><span>›</span>Veterans Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/61521eb7-4a61-40c7-acd4-787cb9b0d68e.jpg" alt="Columbia City, IN, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/61521eb7-4a61-40c7-acd4-787cb9b0d68e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

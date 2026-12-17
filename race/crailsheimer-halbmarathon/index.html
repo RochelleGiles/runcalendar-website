@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/36678400-dc2d-41cb-9c6a-12b4f445a21e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Crailsheimer Halbmarathon", "sport": "Running", "url": "https://runcalendar.com/race/crailsheimer-halbmarathon/", "startDate": "2027-06-26", "endDate": "2027-06-26", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Forest and meadow paths through the Burgbergwald", "location": {"@type": "Place", "name": "Crailsheim, Baden-Württemberg", "address": {"@type": "PostalAddress", "addressLocality": "Crailsheim", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 49.137287, "longitude": 10.071148}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/36678400-dc2d-41cb-9c6a-12b4f445a21e.jpg", "organizer": {"@type": "Organization", "name": "Crailsheimer Halbmarathon", "url": "https://syntegon-burgberglauf.de/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/baden-wurttemberg/">Baden-Württemberg</a><span>›</span>Crailsheimer Halbmarathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/36678400-dc2d-41cb-9c6a-12b4f445a21e.jpg" alt="Crailsheim, Baden-Württemberg, seen from above"></div>
   <div class="racehead">
     <div class="when">June 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/36678400-dc2d-41cb-9c6a-12b4f445a21e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fdc17e9f-388b-412a-82b1-374f8789da4d.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "The Great Island Trek", "sport": "Running", "url": "https://runcalendar.com/race/the-great-island-trek/", "startDate": "2027-08-06", "endDate": "2027-08-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Coastal trek across Magnetic Island, ending at Nelly Bay", "location": {"@type": "Place", "name": "Picnic Bay, QLD", "address": {"@type": "PostalAddress", "addressLocality": "Picnic Bay", "addressRegion": "Queensland", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -19.17865, "longitude": 146.83974}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fdc17e9f-388b-412a-82b1-374f8789da4d.jpg", "organizer": {"@type": "Organization", "name": "The Great Island Trek", "url": "https://www.destinationadventure.com.au/the-great-island-trek.html"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/queensland/">Queensland</a><span>›</span>The Great Island Trek</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fdc17e9f-388b-412a-82b1-374f8789da4d.jpg" alt="Picnic Bay, QLD, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/fdc17e9f-388b-412a-82b1-374f8789da4d";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

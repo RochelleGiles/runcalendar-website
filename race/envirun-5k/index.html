@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32d48872-1082-47e8-ac12-59528bc057ad.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "ENVIRUN 5K", "sport": "Running", "url": "https://runcalendar.com/race/envirun-5k/", "startDate": "2027-04-17", "endDate": "2027-04-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Follows the Niagara River near the Falls", "location": {"@type": "Place", "name": "Niagara Falls, NY", "address": {"@type": "PostalAddress", "addressLocality": "Niagara Falls", "addressRegion": "New York", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.0793847, "longitude": -79.0613988}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32d48872-1082-47e8-ac12-59528bc057ad.jpg", "organizer": {"@type": "Organization", "name": "ENVIRUN 5K", "url": "https://awmanfs.wildapricot.org/Envirun"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/new-york/">New York</a><span>›</span>ENVIRUN 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32d48872-1082-47e8-ac12-59528bc057ad.jpg" alt="Niagara Falls, NY, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -42,7 +43,7 @@
 </div>
 
 <div class="content">
-  <h2>Course</h2><p>A single 5K in Niagara Falls State Park at Niagara Falls, New York. The route is traffic-free and paced, running alongside the Niagara River.</p><div class="tiles"><div class="tile"><b>5K</b><span>5 km</span></div></div>
+  <h2>Course</h2><p>Starts near Three Sisters Island on Goat Island in Niagara Falls State Park and runs a traffic-free paved route along the Niagara River. The 5K is USATF certified (NY22001JJ) and goes off mid-morning, with awards, food and live music at the finish.</p><div class="tiles"><div class="tile"><b>5K</b><span>5 km</span></div></div>
 
   
 
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/32d48872-1082-47e8-ac12-59528bc057ad";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

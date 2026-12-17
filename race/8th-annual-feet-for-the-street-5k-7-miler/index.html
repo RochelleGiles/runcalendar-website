@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97eb6f91-2e4c-4ff8-88ad-d6110a8c3e2e.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Feet for the Street 5K & 7 Miler", "sport": "Running", "url": "https://runcalendar.com/race/8th-annual-feet-for-the-street-5k-7-miler/", "startDate": "2027-04-24", "endDate": "2027-04-24", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Around Salem Lake in Winston-Salem", "location": {"@type": "Place", "name": "Winston-Salem, NC", "address": {"@type": "PostalAddress", "addressLocality": "Winston-Salem", "addressRegion": "North Carolina", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.0998, "longitude": -80.2463}}, "alternateName": "8th Annual Feet for the Street 5K & 7 Miler", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97eb6f91-2e4c-4ff8-88ad-d6110a8c3e2e.jpg", "organizer": {"@type": "Organization", "name": "8th Annual Feet for the Street 5K & 7 Miler", "url": "https://wsstreetschool.org"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/north-carolina/">North Carolina</a><span>›</span>Feet for the Street 5K &amp; 7 Miler</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/97eb6f91-2e4c-4ff8-88ad-d6110a8c3e2e.jpg" alt="Winston-Salem, NC, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 24 April 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/97eb6f91-2e4c-4ff8-88ad-d6110a8c3e2e";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

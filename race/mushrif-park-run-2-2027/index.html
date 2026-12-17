@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/241ed1de-4444-491f-b7f3-7e6481bea5ec.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Mushrif Park Run 2", "sport": "Running", "url": "https://runcalendar.com/race/mushrif-park-run-2-2027/", "startDate": "2027-04-25", "endDate": "2027-04-25", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Mushrif Park's woodland roads and cycle track, 16K to 3K", "location": {"@type": "Place", "name": "Dubai", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressRegion": "Dubai", "addressCountry": "AE"}, "geo": {"@type": "GeoCoordinates", "latitude": 25.25809, "longitude": 55.297558}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/241ed1de-4444-491f-b7f3-7e6481bea5ec.jpg", "organizer": {"@type": "Organization", "name": "Mushrif Park Run 2", "url": "https://supersportsuae.com/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://supersportsuae.com/", "validThrough": "2027-04-25"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ae/">United Arab Emirates</a><span>›</span><a href="/races/ae/dubai/">Dubai</a><span>›</span>Mushrif Park Run 2</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/241ed1de-4444-491f-b7f3-7e6481bea5ec.jpg" alt="Dubai, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 25 April 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ae-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/241ed1de-4444-491f-b7f3-7e6481bea5ec";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

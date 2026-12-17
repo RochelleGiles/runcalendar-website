@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32058974-bad4-4c81-958c-f3c77a2d8c4f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Rockland GAA Memorial 5K", "sport": "Running", "url": "https://runcalendar.com/race/rockland-gaa-memorial-5k/", "startDate": "2027-03-27", "endDate": "2027-03-27", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Run in memory of Rockland Gaelic Athletic Club members", "location": {"@type": "Place", "name": "Rockland, ME", "address": {"@type": "PostalAddress", "addressLocality": "Rockland", "addressRegion": "Maine", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.102138, "longitude": -69.109051}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32058974-bad4-4c81-958c-f3c77a2d8c4f.jpg", "organizer": {"@type": "Organization", "name": "Rockland GAA Memorial 5K", "url": "https://rocklandgaa.com/rockland-gaa-memorial-5k-2"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/maine/">Maine</a><span>›</span>Rockland GAA Memorial 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/32058974-bad4-4c81-958c-f3c77a2d8c4f.jpg" alt="Rockland, ME, seen from above"></div>
   <div class="racehead">
     <div class="when">March 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/32058974-bad4-4c81-958c-f3c77a2d8c4f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

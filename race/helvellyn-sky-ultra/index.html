@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5e36ea46-120f-4718-a7e4-3bf7f7777087.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Helvellyn Sky Ultra", "sport": "Running", "url": "https://runcalendar.com/race/helvellyn-sky-ultra/", "startDate": "2027-07-17", "endDate": "2027-07-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "England's most technical ultra, 3,700m of Lakeland ascent", "location": {"@type": "Place", "name": "Penrith, England", "address": {"@type": "PostalAddress", "addressLocality": "Penrith", "addressRegion": "England", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 54.66407, "longitude": -2.752319}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5e36ea46-120f-4718-a7e4-3bf7f7777087.jpg", "organizer": {"@type": "Organization", "name": "Helvellyn Sky Ultra", "url": "https://www.lakedistrictskytrails.com/helvellyn-sky-ultra-57k-3700m-vert"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.lakedistrictskytrails.com/helvellyn-sky-ultra-57k-3700m-vert"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/uk/">United Kingdom</a><span>›</span><a href="/races/uk/england/">England</a><span>›</span>Helvellyn Sky Ultra</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5e36ea46-120f-4718-a7e4-3bf7f7777087.jpg" alt="Penrith, England, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 17 July 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-uk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5e36ea46-120f-4718-a7e4-3bf7f7777087";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

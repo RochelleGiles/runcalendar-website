@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/216321d4-976d-4ddd-a603-befda8ee8e9f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Foulees Vitaliennes", "sport": "Running", "url": "https://runcalendar.com/race/foulees-vitaliennes/", "startDate": "2027-02-13", "endDate": "2027-02-13", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Course crosses private land only open on race day", "location": {"@type": "Place", "name": "Saint-Viaud, Loire-Atlantique", "address": {"@type": "PostalAddress", "addressLocality": "Saint-Viaud", "addressRegion": "Loire-Atlantique", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.259632, "longitude": -2.016292}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/216321d4-976d-4ddd-a603-befda8ee8e9f.jpg", "organizer": {"@type": "Organization", "name": "Foulees Vitaliennes", "url": "https://www.timepulse.fr/evenements/voir/3212/les-foulees-vitaliennes-saint-viaud"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/loire-atlantique/">Loire-Atlantique</a><span>›</span>Foulees Vitaliennes</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/216321d4-976d-4ddd-a603-befda8ee8e9f.jpg" alt="Saint-Viaud, Loire-Atlantique, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 13 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/216321d4-976d-4ddd-a603-befda8ee8e9f";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/00d026fe-e02d-4733-950c-444dfe8c1bf1.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "93e Regiment D Artillerie De Montagne", "sport": "Running", "url": "https://runcalendar.com/race/93e-regiment-d-artillerie-de-montagne/", "startDate": "2027-06-16", "endDate": "2027-06-16", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Up Alpe d'Huez's 21 hairpins, for wounded troops", "location": {"@type": "Place", "name": "Huez, Isère", "address": {"@type": "PostalAddress", "addressLocality": "Huez", "addressRegion": "Isère", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 45.0822, "longitude": 6.059714}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/00d026fe-e02d-4733-950c-444dfe8c1bf1.jpg", "organizer": {"@type": "Organization", "name": "93e Regiment D Artillerie De Montagne", "url": "https://www.defense.gouv.fr/nos-blesses/actualites/nos-blesses-10e-edition-montee-lalpe-dhuez-2022-0#:~:text=La dixième édition de la,de l'armée de terre."}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/isere/">Isère</a><span>›</span>93e Regiment D Artillerie De Montagne</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/00d026fe-e02d-4733-950c-444dfe8c1bf1.jpg" alt="Huez, Isère, seen from above"></div>
   <div class="racehead">
     <div class="when">June 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/00d026fe-e02d-4733-950c-444dfe8c1bf1";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

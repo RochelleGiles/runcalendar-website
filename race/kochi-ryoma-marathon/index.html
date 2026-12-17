@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0ade17aa-1868-4ed4-b3ac-7e1b205f3eaf.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Kochi Ryoma Marathon", "sport": "Running", "url": "https://runcalendar.com/race/kochi-ryoma-marathon/", "startDate": "2027-02-21", "endDate": "2027-02-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Named for Kochi's samurai hero, Sakamoto Ryoma", "location": {"@type": "Place", "name": "Kochi", "address": {"@type": "PostalAddress", "addressLocality": "Kochi", "addressRegion": "Kochi", "addressCountry": "JP"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.55, "longitude": 133.5333}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0ade17aa-1868-4ed4-b3ac-7e1b205f3eaf.jpg", "organizer": {"@type": "Organization", "name": "Kochi Ryoma Marathon", "url": "https://ryoma-marathon.jp/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/jp/">Japan</a><span>›</span><a href="/races/jp/kochi/">Kochi</a><span>›</span>Kochi Ryoma Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0ade17aa-1868-4ed4-b3ac-7e1b205f3eaf.jpg" alt="Kochi, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 21 February 2027</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-jp-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/0ade17aa-1868-4ed4-b3ac-7e1b205f3eaf";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

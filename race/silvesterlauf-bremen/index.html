@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0cd26807-d1f0-4c2d-999a-3ec5e2327c11.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Silvesterlauf Bremen", "sport": "Running", "url": "https://runcalendar.com/race/silvesterlauf-bremen/", "startDate": "2026-12-31", "endDate": "2026-12-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "New Year's Eve run through Bremen's Bürgerpark", "location": {"@type": "Place", "name": "Bremen", "address": {"@type": "PostalAddress", "addressLocality": "Bremen", "addressRegion": "Bremen", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.075363, "longitude": 8.806355}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0cd26807-d1f0-4c2d-999a-3ec5e2327c11.jpg", "organizer": {"@type": "Organization", "name": "Silvesterlauf Bremen", "url": "https://silvesterlauf-bremen.de/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://silvesterlauf-bremen.de/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/bremen/">Bremen</a><span>›</span>Silvesterlauf Bremen</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/0cd26807-d1f0-4c2d-999a-3ec5e2327c11.jpg" alt="Bremen, seen from above"></div>
   <div class="racehead">
     <div class="when">Thursday 31 December 2026</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/0cd26807-d1f0-4c2d-999a-3ec5e2327c11";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

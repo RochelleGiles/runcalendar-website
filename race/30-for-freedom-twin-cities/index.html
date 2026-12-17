@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2cb6ffa5-60a9-4a48-b74e-f686eb889a29.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "30 For Freedom - Twin Cities", "sport": "Running", "url": "https://runcalendar.com/race/30-for-freedom-twin-cities/", "startDate": "2027-05-22", "endDate": "2027-05-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 30-mile ultra raising funds against sex trafficking", "location": {"@type": "Place", "name": "Bloomington, MN", "address": {"@type": "PostalAddress", "addressLocality": "Bloomington", "addressRegion": "Minnesota", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.8516, "longitude": -93.4985}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2cb6ffa5-60a9-4a48-b74e-f686eb889a29.jpg", "organizer": {"@type": "Organization", "name": "30 For Freedom - Twin Cities", "url": "https://30forfreedom.org"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/minnesota/">Minnesota</a><span>›</span>30 For Freedom - Twin Cities</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2cb6ffa5-60a9-4a48-b74e-f686eb889a29.jpg" alt="Bloomington, MN, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/2cb6ffa5-60a9-4a48-b74e-f686eb889a29";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

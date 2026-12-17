@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/af062f18-3ac0-4f6f-b2ac-845c110e3e2d.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail de Fontaine de Vaucluse", "sport": "Running", "url": "https://runcalendar.com/race/trail-de-fontaine-de-vaucluse/", "startDate": "2027-02-03", "endDate": "2027-02-03", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Technical trails winding past the famous spring of Vaucluse", "location": {"@type": "Place", "name": "Fontaine-de-Vaucluse, Vaucluse", "address": {"@type": "PostalAddress", "addressLocality": "Fontaine-de-Vaucluse", "addressRegion": "Vaucluse", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.92214, "longitude": 5.126848}}, "alternateName": "Trail De Fontaine De Vaucluse", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/af062f18-3ac0-4f6f-b2ac-845c110e3e2d.jpg", "organizer": {"@type": "Organization", "name": "Trail De Fontaine De Vaucluse", "url": "https://www.vaucluse-aventures.fr/la-course-2/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/vaucluse/">Vaucluse</a><span>›</span>Trail de Fontaine de Vaucluse</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/af062f18-3ac0-4f6f-b2ac-845c110e3e2d.jpg" alt="Fontaine-de-Vaucluse, Vaucluse, seen from above"></div>
   <div class="racehead">
     <div class="when">Wednesday 3 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/af062f18-3ac0-4f6f-b2ac-845c110e3e2d";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

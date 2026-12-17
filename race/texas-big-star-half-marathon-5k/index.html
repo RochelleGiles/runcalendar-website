@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2af05741-2785-47c8-80ba-c579288a09a2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Texas Big Star Half Marathon & 5K", "sport": "Running", "url": "https://runcalendar.com/race/texas-big-star-half-marathon-5k/", "startDate": "2027-10-23", "endDate": "2027-10-23", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Texas Big Star Half Marathon & 5K takes place in Frisco, Texas, offering half marathon and 5K distance options. Proceeds benefit the Frisco Chamber Foundation and the Collin College Foundation.", "location": {"@type": "Place", "name": "Frisco, TX", "address": {"@type": "PostalAddress", "addressLocality": "Frisco", "addressRegion": "Texas", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.150439, "longitude": -96.823958}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2af05741-2785-47c8-80ba-c579288a09a2.jpg", "organizer": {"@type": "Organization", "name": "Texas Big Star Half Marathon & 5K", "url": "https://runtexasbigstar.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/texas/">Texas</a><span>›</span>Texas Big Star Half Marathon &amp; 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/2af05741-2785-47c8-80ba-c579288a09a2.jpg" alt="Frisco, TX, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 23 October 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/2af05741-2785-47c8-80ba-c579288a09a2";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

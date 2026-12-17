@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b2831e25-1802-4f2f-8d2d-1053230c0e71.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Southern Cross 24 Hour", "sport": "Running", "url": "https://runcalendar.com/race/southern-cross-24-hour/", "startDate": "2027-04-10", "endDate": "2027-04-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Timed loop ultra on the flat, AIMS-certified Torrens", "location": {"@type": "Place", "name": "Adelaide, SA", "address": {"@type": "PostalAddress", "addressLocality": "Adelaide", "addressRegion": "South Australia", "addressCountry": "AU"}, "geo": {"@type": "GeoCoordinates", "latitude": -34.9164, "longitude": 138.6007}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b2831e25-1802-4f2f-8d2d-1053230c0e71.jpg", "organizer": {"@type": "Organization", "name": "Southern Cross 24 Hour", "url": "https://southerncross24hour.com.au/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://southerncross24hour.com.au/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/au/">Australia</a><span>›</span><a href="/races/au/south-australia/">South Australia</a><span>›</span>Southern Cross 24 Hour</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b2831e25-1802-4f2f-8d2d-1053230c0e71.jpg" alt="Adelaide, SA, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 10 April 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-au-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b2831e25-1802-4f2f-8d2d-1053230c0e71";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/540f824f-2762-443b-a305-2c4f88bc2ca2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Geneva Marathon", "sport": "Running", "url": "https://runcalendar.com/race/geneve-marathon/", "startDate": "2027-05-09", "endDate": "2027-05-09", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Vineyards, the lake, a finish by the Jet d'Eau", "location": {"@type": "Place", "name": "Genève, Geneva", "address": {"@type": "PostalAddress", "addressLocality": "Genève", "addressRegion": "Geneva", "addressCountry": "CH"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.20477, "longitude": 6.146314}}, "alternateName": "Genève Marathon", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/540f824f-2762-443b-a305-2c4f88bc2ca2.jpg", "subjectOf": {"@type": "Article", "headline": "Geneva Marathon race guide", "url": "https://runcalendar.com/race/geneve-marathon/guide/"}, "organizer": {"@type": "Organization", "name": "Genève Marathon", "url": "https://www.generaligenevemarathon.com/en"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.generaligenevemarathon.com/en", "validThrough": "2027-05-08"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ch/">Switzerland</a><span>›</span><a href="/races/ch/geneva/">Geneva</a><span>›</span>Geneva Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/540f824f-2762-443b-a305-2c4f88bc2ca2.jpg" alt="Genève, Geneva, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 9 May 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ch-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/540f824f-2762-443b-a305-2c4f88bc2ca2";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

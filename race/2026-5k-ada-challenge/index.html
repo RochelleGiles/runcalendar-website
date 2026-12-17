@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c17b52f9-2469-415a-a41d-9484f43cf8d7.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "5K@ADA Challenge", "sport": "Running", "url": "https://runcalendar.com/race/2026-5k-ada-challenge/", "startDate": "2027-06-20", "endDate": "2027-06-20", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The 5K@ADA Challenge raises diabetes awareness alongside the American Diabetes Association Scientific Sessions. The 2027 group run is in Washington, DC on Sunday 20 June at 6:30am, open to conference ", "location": {"@type": "Place", "name": "Washington, DC", "address": {"@type": "PostalAddress", "addressLocality": "Washington", "addressRegion": "District of Columbia", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.9072, "longitude": -77.0369}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c17b52f9-2469-415a-a41d-9484f43cf8d7.jpg", "organizer": {"@type": "Organization", "name": "5K@ADA Challenge", "url": "https://runsignup.com/Race/DC/Washington/5KADAChallenge"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/district-of-columbia/">District of Columbia</a><span>›</span>5K@ADA Challenge</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/c17b52f9-2469-415a-a41d-9484f43cf8d7.jpg" alt="Washington, DC, seen from above"></div>
   <div class="racehead">
     <div class="when">Sunday 20 June 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/c17b52f9-2469-415a-a41d-9484f43cf8d7";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

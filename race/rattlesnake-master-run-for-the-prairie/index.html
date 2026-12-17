@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/346a66d3-224b-43b7-a14d-5fdcd70b765b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Rattlesnake Master Run for the Prairie", "sport": "Running", "url": "https://runcalendar.com/race/rattlesnake-master-run-for-the-prairie/", "startDate": "2027-11-07", "endDate": "2027-11-07", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Through native tallgrass prairie near Urbana", "location": {"@type": "Place", "name": "Urbana, IL", "address": {"@type": "PostalAddress", "addressLocality": "Urbana", "addressRegion": "Illinois", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.1106, "longitude": -88.2073}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/346a66d3-224b-43b7-a14d-5fdcd70b765b.jpg", "organizer": {"@type": "Organization", "name": "Rattlesnake Master Run for the Prairie", "url": "https://runsignup.com/Race/IL/Urbana/RattlesnakeMaster"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/illinois/">Illinois</a><span>›</span>Rattlesnake Master Run for the Prairie</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/346a66d3-224b-43b7-a14d-5fdcd70b765b.jpg" alt="Urbana, IL, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/346a66d3-224b-43b7-a14d-5fdcd70b765b";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

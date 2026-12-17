@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ff2d3bbe-1e22-4854-8c4a-05e152b03427.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Hardmoors 30", "sport": "Running", "url": "https://runcalendar.com/race/hardmoors-30-trail-ultra/", "startDate": "2027-01-09", "endDate": "2027-01-09", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Cliff top trail ultra past Ravenscar and Scarborough", "location": {"@type": "Place", "name": "Bangor, Wales", "address": {"@type": "PostalAddress", "addressLocality": "Bangor", "addressRegion": "Wales", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.227719, "longitude": -4.126882}}, "alternateName": "Hardmoors 30 Trail Ultra", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ff2d3bbe-1e22-4854-8c4a-05e152b03427.jpg", "organizer": {"@type": "Organization", "name": "Hardmoors 30 Trail Ultra", "url": "https://www.hardmoors110.org.uk/hardmoors-30/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/SoldOut", "url": "https://www.hardmoors110.org.uk/hardmoors-30/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/uk/">United Kingdom</a><span>›</span><a href="/races/uk/wales/">Wales</a><span>›</span>Hardmoors 30</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/ff2d3bbe-1e22-4854-8c4a-05e152b03427.jpg" alt="Bangor, Wales, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 9 January 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-uk-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/ff2d3bbe-1e22-4854-8c4a-05e152b03427";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

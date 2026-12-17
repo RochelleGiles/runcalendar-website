@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a9639ed3-2a57-4de5-b67c-e482fa40be62.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "CHKD RunWalk for the Kids", "sport": "Running", "url": "https://runcalendar.com/race/chkd-runwalk-for-the-kids/", "startDate": "2027-08-28", "endDate": "2027-08-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "20 years of raising funds for Norfolk's Children's Hospital", "location": {"@type": "Place", "name": "Norfolk, VA", "address": {"@type": "PostalAddress", "addressLocality": "Norfolk", "addressRegion": "Virginia", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.8508, "longitude": -76.2859}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a9639ed3-2a57-4de5-b67c-e482fa40be62.jpg", "organizer": {"@type": "Organization", "name": "CHKD RunWalk for the Kids", "url": "https://runwalkforthekids.org/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/virginia/">Virginia</a><span>›</span>CHKD RunWalk for the Kids</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/a9639ed3-2a57-4de5-b67c-e482fa40be62.jpg" alt="Norfolk, VA, seen from above"></div>
   <div class="racehead">
     <div class="when">August 2027 · date to be announced</div>
@@ -61,8 +62,8 @@
 
   <div class="label">More races in Virginia <a class="r" href="/races/us/virginia/">All ›</a></div><ul class="races"><li class="race">
   <a class="sq" href="/race/ashland-half-marathon-5k/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/08084a5b-1e7c-4d4f-8035-9639129312c1.jpg" alt="" loading="lazy"></a>
-  <div class="t"><h3><a href="/race/ashland-half-marathon-5k/">Ashland Half Marathon &amp; 5K</a></h3><div class="meta"><b>August 2027</b> · Ashland, VA · Half Marathon · 5K</div><p class="hook">Runs past passing trains through downtown Ashland</p></div>
-  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/ashland-half-marathon-5k/#email" data-altlabel="Email me">Save</a></div>
+  <div class="t"><h3><a href="/race/ashland-half-marathon-5k/">Ashland Half Marathon &amp; 5K</a></h3><div class="meta"><b>Sat 28 Aug 2027</b> · Ashland, VA · Half Marathon · 5K</div><p class="hook">Runs past passing trains through downtown Ashland</p></div>
+  <div class="acts"><a class="save" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-us-race" data-alt="/race/ashland-half-marathon-5k/" data-altlabel="See race">Save</a></div>
 </li><li class="race">
   <a class="sq" href="/race/quantico-12k/"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/d30eaa70-c026-4fb4-89c9-1af6fcb21664.jpg" alt="" loading="lazy"></a>
   <div class="t"><h3><a href="/race/quantico-12k/">Quantico 12K</a></h3><div class="meta"><b>August 2027</b> · Quantico, VA · 12K</div><p class="hook">Through the base that trains FBI agents and Marines</p></div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/a9639ed3-2a57-4de5-b67c-e482fa40be62";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

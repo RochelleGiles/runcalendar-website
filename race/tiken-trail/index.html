@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fbdce842-177d-4d1d-81d1-cbfca280ebab.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Tiken Trail", "sport": "Running", "url": "https://runcalendar.com/race/tiken-trail/", "startDate": "2027-04-17", "endDate": "2027-04-17", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Past a zipline and Tarzan jump on the Oust canal", "location": {"@type": "Place", "name": "Saint-Vincent-sur-Oust, Morbihan", "address": {"@type": "PostalAddress", "addressLocality": "Saint-Vincent-sur-Oust", "addressRegion": "Morbihan", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.6996, "longitude": -2.146601}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fbdce842-177d-4d1d-81d1-cbfca280ebab.jpg", "organizer": {"@type": "Organization", "name": "Tiken Trail", "url": "https://www.tikentrail.fr/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/morbihan/">Morbihan</a><span>›</span>Tiken Trail</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fbdce842-177d-4d1d-81d1-cbfca280ebab.jpg" alt="Saint-Vincent-sur-Oust, Morbihan, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/fbdce842-177d-4d1d-81d1-cbfca280ebab";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

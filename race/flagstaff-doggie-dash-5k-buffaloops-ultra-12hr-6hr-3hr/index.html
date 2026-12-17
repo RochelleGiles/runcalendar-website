@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9276aad2-7b0c-4fcf-83ea-bccfd67f1bfd.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Flagstaff Doggie Dash 5k & BuffaLoops Ultra (12HR,6HR,3HR)", "sport": "Running", "url": "https://runcalendar.com/race/flagstaff-doggie-dash-5k-buffaloops-ultra-12hr-6hr-3hr/", "startDate": "2027-05-24", "endDate": "2027-05-24", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Loop Buffalo Park with your dog, or for 12 hours", "location": {"@type": "Place", "name": "Flagstaff, AZ", "address": {"@type": "PostalAddress", "addressLocality": "Flagstaff", "addressRegion": "Arizona", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.1945, "longitude": -111.5006}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9276aad2-7b0c-4fcf-83ea-bccfd67f1bfd.jpg", "organizer": {"@type": "Organization", "name": "Flagstaff Doggie Dash 5k & BuffaLoops Ultra (12HR,6HR,3HR)", "url": "https://trailgangstaz.com/pages/events"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/arizona/">Arizona</a><span>›</span>Flagstaff Doggie Dash 5k &amp; BuffaLoops Ultra (12HR,6HR,3HR)</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/9276aad2-7b0c-4fcf-83ea-bccfd67f1bfd.jpg" alt="Flagstaff, AZ, seen from above"></div>
   <div class="racehead">
     <div class="when">May 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/9276aad2-7b0c-4fcf-83ea-bccfd67f1bfd";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

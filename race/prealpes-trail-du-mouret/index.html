@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3541947e-cd49-4f5e-a9e7-5478a57cd3f3.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Prealpes Trail Du Mouret", "sport": "Running", "url": "https://runcalendar.com/race/prealpes-trail-du-mouret/", "startDate": "2027-09-18", "endDate": "2027-09-18", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Prealpes Trail Du Mouret is a must-experience trail running event set against the stunning backdrop of the Swiss Préalpes. Runners can expect a challenging yet rewarding course through picturesque", "location": {"@type": "Place", "name": "Fribourg", "address": {"@type": "PostalAddress", "addressLocality": "Fribourg", "addressRegion": "Fribourg", "addressCountry": "CH"}, "geo": {"@type": "GeoCoordinates", "latitude": 46.804447, "longitude": 7.154344}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3541947e-cd49-4f5e-a9e7-5478a57cd3f3.jpg", "organizer": {"@type": "Organization", "name": "Prealpes Trail Du Mouret", "url": "http://prealpes-trail-du-mouret.ch/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ch/">Switzerland</a><span>›</span><a href="/races/ch/fribourg/">Fribourg</a><span>›</span>Prealpes Trail Du Mouret</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/3541947e-cd49-4f5e-a9e7-5478a57cd3f3.jpg" alt="Fribourg, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ch-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/3541947e-cd49-4f5e-a9e7-5478a57cd3f3";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

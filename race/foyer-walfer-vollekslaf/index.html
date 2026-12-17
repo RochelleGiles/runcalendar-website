@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b67a1e3-faa7-482e-8d03-303ca1c02b15.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Foyer Walfer Vollekslaf", "sport": "Running", "url": "https://runcalendar.com/race/foyer-walfer-vollekslaf/", "startDate": "2027-10-03", "endDate": "2027-10-03", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Foyer Walfer Vollekslaf is an annual road race in Walferdange, Luxembourg, sponsored by insurer Foyer. Runners choose between a 12km and a 5.4km route through the commune.", "location": {"@type": "Place", "name": "Lorentzweiler, Mersch", "address": {"@type": "PostalAddress", "addressLocality": "Lorentzweiler", "addressRegion": "Mersch", "addressCountry": "LU"}, "geo": {"@type": "GeoCoordinates", "latitude": 49.701157, "longitude": 6.143952}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b67a1e3-faa7-482e-8d03-303ca1c02b15.jpg", "organizer": {"@type": "Organization", "name": "Foyer Walfer Vollekslaf", "url": "https://walfy.lu/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/lu/">Luxembourg</a><span>›</span><a href="/races/lu/mersch/">Mersch</a><span>›</span>Foyer Walfer Vollekslaf</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b67a1e3-faa7-482e-8d03-303ca1c02b15.jpg" alt="Lorentzweiler, Mersch, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-lu-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/7b67a1e3-faa7-482e-8d03-303ca1c02b15";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

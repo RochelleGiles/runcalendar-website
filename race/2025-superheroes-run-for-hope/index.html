@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a63a1f0-62d7-4608-a53b-737b72ade3a3.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Superheroes Run For Hope", "sport": "Running", "url": "https://runcalendar.com/race/2025-superheroes-run-for-hope/", "startDate": "2027-09-18", "endDate": "2027-09-18", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Superheroes Run for Hope is a community run and walk in Chattanooga benefiting Bethel Bible Village, followed by a pancake breakfast for participants. Runners, walkers, volunteers and donors all s", "location": {"@type": "Place", "name": "Chattanooga, TN", "address": {"@type": "PostalAddress", "addressLocality": "Chattanooga", "addressRegion": "Tennessee", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.045767, "longitude": -85.308281}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a63a1f0-62d7-4608-a53b-737b72ade3a3.jpg", "organizer": {"@type": "Organization", "name": "Superheroes Run For Hope", "url": "https://bethelbiblevillage.org/run-for-hope"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/tennessee/">Tennessee</a><span>›</span>Superheroes Run For Hope</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/6a63a1f0-62d7-4608-a53b-737b72ade3a3.jpg" alt="Chattanooga, TN, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/6a63a1f0-62d7-4608-a53b-737b72ade3a3";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

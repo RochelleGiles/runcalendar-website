@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fe5c31c7-d3d5-4d77-818b-c59f44146913.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Spiridon Mainova Silvesterlauf", "sport": "Running", "url": "https://runcalendar.com/race/spiridon-mainova-silvesterlauf/", "startDate": "2026-12-31", "endDate": "2026-12-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A flat New Year's Eve run through Frankfurt's old town", "location": {"@type": "Place", "name": "Frankfurt, Hesse", "address": {"@type": "PostalAddress", "addressLocality": "Frankfurt", "addressRegion": "Hesse", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.110594, "longitude": 8.683012}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fe5c31c7-d3d5-4d77-818b-c59f44146913.jpg", "organizer": {"@type": "Organization", "name": "Spiridon Mainova Silvesterlauf", "url": "https://www.spiridon-silvesterlauf.de/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.spiridon-silvesterlauf.de/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/de/">Germany</a><span>›</span><a href="/races/de/hesse/">Hesse</a><span>›</span>Spiridon Mainova Silvesterlauf</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/fe5c31c7-d3d5-4d77-818b-c59f44146913.jpg" alt="Frankfurt, Hesse, seen from above"></div>
   <div class="racehead">
     <div class="when">Thursday 31 December 2026</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-de-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/fe5c31c7-d3d5-4d77-818b-c59f44146913";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

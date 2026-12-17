@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5007179c-3d71-43af-8c49-ba578a7d74da.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Flo Who? Flo What? Flovilla 5K for Klassy Kats of Butts County", "sport": "Running", "url": "https://runcalendar.com/race/flo-who-flo-what-flovilla-5k-for-klassy-kats-of-butts-county/", "startDate": "2027-04-10", "endDate": "2027-04-10", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "The Flo Who? Flo What? Flovilla 5K is an annual benefit run and walk starting on Heard Street in Flovilla, Georgia. All proceeds go to Klassy Kats of Butts County, which rehomes stray cats in the loca", "location": {"@type": "Place", "name": "Flovilla, GA", "address": {"@type": "PostalAddress", "addressLocality": "Flovilla", "addressRegion": "Georgia", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.255069, "longitude": -83.893301}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5007179c-3d71-43af-8c49-ba578a7d74da.jpg", "organizer": {"@type": "Organization", "name": "Flo Who? Flo What? Flovilla 5K for Klassy Kats of Butts County", "url": "https://runsignup.com/Race/GA/Flovilla/FloWhoFloWhatFlovilla5KforKimmiHosford"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/georgia/">Georgia</a><span>›</span>Flo Who? Flo What? Flovilla 5K for Klassy Kats of Butts County</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/5007179c-3d71-43af-8c49-ba578a7d74da.jpg" alt="Flovilla, GA, seen from above"></div>
   <div class="racehead">
     <div class="when">April 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/5007179c-3d71-43af-8c49-ba578a7d74da";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

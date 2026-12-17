@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1376cb29-9f3b-41d5-8ed6-4602d4f8f911.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Grin 'N Bear It: Brewster 5K", "sport": "Running", "url": "https://runcalendar.com/race/grin-n-bear-it-brewster-5k/", "startDate": "2027-10-23", "endDate": "2027-10-23", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Join us for the Second Annual Brewster Teachers' Association 5K Run/Walk event, a community event designed for runners and walkers of all ages and abilities! Set in the scenic Hudson Valley, this 5-ki", "location": {"@type": "Place", "name": "Brewster, NY", "address": {"@type": "PostalAddress", "addressLocality": "Brewster", "addressRegion": "New York", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.4326, "longitude": -73.6151}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1376cb29-9f3b-41d5-8ed6-4602d4f8f911.jpg", "organizer": {"@type": "Organization", "name": "Grin 'N Bear It: Brewster 5K", "url": "https://runsignup.com/Race/NY/Brewster/BrewsterRunWalk"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/new-york/">New York</a><span>›</span>Grin &#x27;N Bear It: Brewster 5K</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/1376cb29-9f3b-41d5-8ed6-4602d4f8f911.jpg" alt="Brewster, NY, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/1376cb29-9f3b-41d5-8ed6-4602d4f8f911";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

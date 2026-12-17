@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/909bff0b-71bd-4756-889b-263bb8777e6a.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Clam Trail", "sport": "Running", "url": "https://runcalendar.com/race/clam-trail/", "startDate": "2027-11-28", "endDate": "2027-11-28", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Clam Trail is a trail race held in Clamart, a suburb southwest of Paris in the Hauts-de-Seine, with distances of 20km, 10km and 1km.", "location": {"@type": "Place", "name": "Clamart, Hauts-de-Seine", "address": {"@type": "PostalAddress", "addressLocality": "Clamart", "addressRegion": "Hauts-de-Seine", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.802185, "longitude": 2.264616}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/909bff0b-71bd-4756-889b-263bb8777e6a.jpg", "organizer": {"@type": "Organization", "name": "Clam Trail", "url": "http://csmclamartathletisme.athle.fr/"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/hauts-de-seine/">Hauts-de-Seine</a><span>›</span>Clam Trail</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/909bff0b-71bd-4756-889b-263bb8777e6a.jpg" alt="Clamart, Hauts-de-Seine, seen from above"></div>
   <div class="racehead">
     <div class="when">November 2027 · date to be announced</div>
@@ -75,6 +76,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/909bff0b-71bd-4756-889b-263bb8777e6a";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

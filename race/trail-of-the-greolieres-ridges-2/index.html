@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/39565adc-689d-4bd2-9974-1f22360a34c3.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Trail Of The Greolieres Ridges 2", "sport": "Running", "url": "https://runcalendar.com/race/trail-of-the-greolieres-ridges-2/", "startDate": "2027-01-30", "endDate": "2027-01-30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Trail Of The Greolieres Ridges 2", "location": {"@type": "Place", "name": "Gréolières, Alpes-Maritimes", "address": {"@type": "PostalAddress", "addressLocality": "Gréolières", "addressRegion": "Alpes-Maritimes", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.795174, "longitude": 6.942802}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/39565adc-689d-4bd2-9974-1f22360a34c3.jpg", "organizer": {"@type": "Organization", "name": "Trail Of The Greolieres Ridges 2", "url": "https://cheironmontagne.club"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/alpes-maritimes/">Alpes-Maritimes</a><span>›</span>Trail Of The Greolieres Ridges 2</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/39565adc-689d-4bd2-9974-1f22360a34c3.jpg" alt="Gréolières, Alpes-Maritimes, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 30 January 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/39565adc-689d-4bd2-9974-1f22360a34c3";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

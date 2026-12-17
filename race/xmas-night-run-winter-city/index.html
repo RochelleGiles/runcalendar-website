@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d5f4626-31c0-4c68-b0a1-f1cf7525e926.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Xmas Night Run at Winter City", "sport": "Running", "url": "https://runcalendar.com/race/xmas-night-run-winter-city/", "startDate": "2026-12-19", "endDate": "2026-12-19", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 10K, 5K, 3K and 1K under the lights the week before Christmas", "location": {"@type": "Place", "name": "Dubai", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressRegion": "Dubai", "addressCountry": "AE"}, "geo": {"@type": "GeoCoordinates", "latitude": 25.25809, "longitude": 55.297558}}, "alternateName": "SKECHERS Xmas Night Run at Winter City", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d5f4626-31c0-4c68-b0a1-f1cf7525e926.jpg", "organizer": {"@type": "Organization", "name": "SKECHERS Xmas Night Run at Winter City", "url": "https://supersportsuae.com/"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://supersportsuae.com/", "validThrough": "2026-12-19"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ae/">United Arab Emirates</a><span>›</span><a href="/races/ae/dubai/">Dubai</a><span>›</span>Xmas Night Run at Winter City</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7d5f4626-31c0-4c68-b0a1-f1cf7525e926.jpg" alt="Dubai, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 19 December 2026</div>
@@ -36,7 +37,7 @@
     <div class="chips"><span class="chip ">Fun run</span><span class="chip ">Urban</span></div>
     <p class="hook">A 10K, 5K, 3K and 1K under the lights the week before Christmas</p>
     
-    <div class="entry"><div class="q">2026 entries</div><div class="a">Open now</div><div class="b">Closes Saturday 19 December, in 2 days.</div><div class="go"><a class="savebtn" id="open" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ae-race">Save to my season</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div><a class="org" href="https://supersportsuae.com/" rel="nofollow noopener">Enter on the organiser’s website ›</a></div>
+    <div class="entry"><div class="q">2026 entries</div><div class="a">Open now</div><div class="b">Closes Saturday 19 December, tomorrow.</div><div class="go"><a class="savebtn" id="open" href="https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=web-ae-race">Save to my season</a><div class="small">Opens in RunCalendar.<br>Free on iPhone · No account needed.</div></div><a class="org" href="https://supersportsuae.com/" rel="nofollow noopener">Enter on the organiser’s website ›</a></div>
     
   </div>
 </div>
@@ -47,7 +48,7 @@
   
 
   <h2>Key dates</h2>
-  <ul class="dates"><li><div class="k g">!</div><div class="w">Registration</div><div class="v g">Open now</div></li><li><div class="k g">!</div><div class="w">Entries close</div><div class="v ">Sat 19 Dec 2026 · in 2 days</div></li><li><div class="k gold">★</div><div class="w">Race day</div><div class="v ">Sat 19 Dec 2026</div></li></ul>
+  <ul class="dates"><li><div class="k g">!</div><div class="w">Registration</div><div class="v g">Open now</div></li><li><div class="k g">!</div><div class="w">Entries close</div><div class="v ">Sat 19 Dec 2026 · tomorrow</div></li><li><div class="k gold">★</div><div class="w">Race day</div><div class="v ">Sat 19 Dec 2026</div></li></ul>
   <div class="trust"><span class="dot"></span>Date confirmed with the organiser · entry window checked by RunCalendar</div>
 
   <h2>About</h2><p>A festive night run at Dubai&#x27;s Winter City from 7 in the evening: 10 km, 5 km, 3 km and a 1 km for the youngest, flat and fast, from the Super Sports winter series.</p>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ae-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/7d5f4626-31c0-4c68-b0a1-f1cf7525e926";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

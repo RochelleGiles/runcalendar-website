@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bf624ea6-1c68-4320-bce8-6900495d9ad9.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Cairo Half Marathon", "sport": "Running", "url": "https://runcalendar.com/race/cairo-half-marathon/", "startDate": "2027-04-02", "endDate": "2027-04-02", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "A 6am start through the streets of Heliopolis", "location": {"@type": "Place", "name": "Cairo", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressRegion": "Cairo", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 30.047558, "longitude": 31.241106}}, "alternateName": "Cairo Half Marathon (Cairo Marathon)", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bf624ea6-1c68-4320-bce8-6900495d9ad9.jpg", "organizer": {"@type": "Organization", "name": "Cairo Half Marathon (Cairo Marathon)", "url": "https://cairohalfmarathon.com/marathon-2026"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://cairohalfmarathon.com/marathon-2026", "validThrough": "2027-03-26"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/eg/">Egypt</a><span>›</span><a href="/races/eg/cairo/">Cairo</a><span>›</span>Cairo Half Marathon</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/bf624ea6-1c68-4320-bce8-6900495d9ad9.jpg" alt="Cairo, seen from above"></div>
   <div class="racehead">
     <div class="when">Friday 2 April 2027</div>
@@ -71,6 +72,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-eg-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/bf624ea6-1c68-4320-bce8-6900495d9ad9";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

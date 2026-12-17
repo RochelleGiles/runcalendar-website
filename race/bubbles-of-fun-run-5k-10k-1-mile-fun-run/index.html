@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/827c2f8f-4426-4850-9a28-e056f95bb960.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Bubbles of Fun Run", "sport": "Running", "url": "https://runcalendar.com/race/bubbles-of-fun-run-5k-10k-1-mile-fun-run/", "startDate": "2027-02-27", "endDate": "2027-02-27", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Join the Austin Hatcher Foundation for a morning of movement and purpose! Choose from a timed 5K or 10K or enjoy the one-mile Fun Run, perfect for families and walkers. Your registration supports comp", "location": {"@type": "Place", "name": "Chattanooga, TN", "address": {"@type": "PostalAddress", "addressLocality": "Chattanooga", "addressRegion": "Tennessee", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.045767, "longitude": -85.308281}}, "alternateName": "Bubbles of Fun Run - 5K, 10K, 1 Mile Fun Run", "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/827c2f8f-4426-4850-9a28-e056f95bb960.jpg", "organizer": {"@type": "Organization", "name": "Bubbles of Fun Run - 5K, 10K, 1 Mile Fun Run", "url": "https://www.hatcherfoundation.org/events/bubbles-of-fun-run"}, "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://www.hatcherfoundation.org/events/bubbles-of-fun-run"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/tennessee/">Tennessee</a><span>›</span>Bubbles of Fun Run</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/827c2f8f-4426-4850-9a28-e056f95bb960.jpg" alt="Chattanooga, TN, seen from above"></div>
   <div class="racehead">
     <div class="when">Saturday 27 February 2027</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/827c2f8f-4426-4850-9a28-e056f95bb960";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

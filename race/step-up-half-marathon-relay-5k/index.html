@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b62e1609-8367-4dd7-8184-2bf6e8380030.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Step Up Half Marathon, Relay & 5k", "sport": "Running", "url": "https://runcalendar.com/race/step-up-half-marathon-relay-5k/", "startDate": "2027-09-04", "endDate": "2027-09-04", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Half marathon hugs Storm Lake's shoreline", "location": {"@type": "Place", "name": "Storm Lake, IA", "address": {"@type": "PostalAddress", "addressLocality": "Storm Lake", "addressRegion": "Iowa", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 42.83, "longitude": -95.21}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b62e1609-8367-4dd7-8184-2bf6e8380030.jpg", "organizer": {"@type": "Organization", "name": "Step Up Half Marathon, Relay & 5k", "url": "https://www.stepupstormlake.com"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/us/">United States</a><span>›</span><a href="/races/us/iowa/">Iowa</a><span>›</span>Step Up Half Marathon, Relay &amp; 5k</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/b62e1609-8367-4dd7-8184-2bf6e8380030.jpg" alt="Storm Lake, IA, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-us-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/b62e1609-8367-4dd7-8184-2bf6e8380030";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

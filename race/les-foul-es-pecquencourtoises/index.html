@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21ce3aac-a3a8-46a3-8a75-2acd9c863f8b.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Les Foulées Pecquencourtoises", "sport": "Running", "url": "https://runcalendar.com/race/les-foul-es-pecquencourtoises/", "startDate": "2027-09-21", "endDate": "2027-09-21", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Les Foulées Pecquencourtoises is a road race held in Pecquencourt that has become a highlight of the town's community calendar, drawing a large turnout each year. The event is accompanied by entertain", "location": {"@type": "Place", "name": "Pecquencourt, Hauts-de-France", "address": {"@type": "PostalAddress", "addressLocality": "Pecquencourt", "addressRegion": "Hauts-de-France", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.3717, "longitude": 3.2306}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21ce3aac-a3a8-46a3-8a75-2acd9c863f8b.jpg", "organizer": {"@type": "Organization", "name": "Les Foulées Pecquencourtoises", "url": "https://lesfouleespecquencourtoises.fr/foulees.php"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/fr/">France</a><span>›</span><a href="/races/fr/hauts-de-france/">Hauts-de-France</a><span>›</span>Les Foulées Pecquencourtoises</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/21ce3aac-a3a8-46a3-8a75-2acd9c863f8b.jpg" alt="Pecquencourt, Hauts-de-France, seen from above"></div>
   <div class="racehead">
     <div class="when">September 2027 · date to be announced</div>
@@ -71,6 +72,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-fr-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/21ce3aac-a3a8-46a3-8a75-2acd9c863f8b";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){

@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b2a6475-4e5b-4c02-8e1c-df0ec771dce4.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_shared.css">
-<link rel="stylesheet" href="/_catalogue.css?v=4bb4c2e5">
+<link rel="stylesheet" href="/_catalogue.css?v=ce12f0f8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Pasqua Peaks Trail Race", "sport": "Running", "url": "https://runcalendar.com/race/pasqua-peaks-trail-race/", "startDate": "2027-10-03", "endDate": "2027-10-03", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Climbs the Qu'Appelle Valley above Echo Lake", "location": {"@type": "Place", "name": "Fort Qu'Appelle, SK", "address": {"@type": "PostalAddress", "addressLocality": "Fort Qu'Appelle", "addressRegion": "Saskatchewan", "addressCountry": "CA"}, "geo": {"@type": "GeoCoordinates", "latitude": 50.77, "longitude": -103.79}}, "image": "https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b2a6475-4e5b-4c02-8e1c-df0ec771dce4.jpg", "organizer": {"@type": "Organization", "name": "Pasqua Peaks Trail Race", "url": "https://pasquapeaks.wixsite.com/info"}}</script>
 </head>
 <body>
@@ -28,6 +28,7 @@
 
 <div class="wrap">
   <div class="crumbs"><a href="/races/">Races</a><span>›</span><a href="/races/ca/">Canada</a><span>›</span><a href="/races/ca/saskatchewan/">Saskatchewan</a><span>›</span>Pasqua Peaks Trail Race</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero"><img src="https://rteqvslwxgsgvccrgtzg.supabase.co/storage/v1/object/public/web-assets/sat/7b2a6475-4e5b-4c02-8e1c-df0ec771dce4.jpg" alt="Fort Qu&#x27;Appelle, SK, seen from above"></div>
   <div class="racehead">
     <div class="when">October 2027 · date to be announced</div>
@@ -87,6 +88,7 @@
 (function(){
   var from = new URLSearchParams(location.search).get('from');
   var store = "https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&mt=8&ct=" + (from ? from : "web-ca-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/7b2a6475-4e5b-4c02-8e1c-df0ec771dce4";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){
