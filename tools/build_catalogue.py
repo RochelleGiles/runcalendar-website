@@ -697,6 +697,7 @@ def race_page(e, manifest, siblings, cols_for_event):
     body = head(title, meta_desc, path, lang, ld=ld, og_image=img, noindex=not indexable(e)) + f"""
 <div class="wrap">
   <div class="crumbs">{crumbs}</div>
+  <div class="friend" id="friend" hidden>A friend wants to run this one with you</div>
   <div class="hero{'' if img else ' nopic'}">{f'<img src="{esc(img)}" alt="{esc(place_short(e) or cname)}, seen from above">' if img else '<span class="grad"></span>'}</div>
   <div class="racehead">
     <div class="when">{esc(date_txt)}</div>
@@ -737,6 +738,7 @@ def race_page(e, manifest, siblings, cols_for_event):
 (function(){{
   var from = new URLSearchParams(location.search).get('from');
   var store = "{STORE}" + (from ? from : "web-{cc}-race");
+  if (from === 'friend') document.getElementById('friend').hidden = false;   // the app's "Run it with me" link (17 Dec 2026)
   var btn = document.getElementById('open'); btn.href = store;
   var deep = "runcalendar://event/{e['id']}";
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) btn.addEventListener('click', function(ev){{
