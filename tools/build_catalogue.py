@@ -684,8 +684,13 @@ def race_page(e, manifest, siblings, cols_for_event):
     if e.get("website"):
         ld["organizer"] = {"@type": "Organization", "name": e["name"], "url": e["website"]}
         avail = "https://schema.org/SoldOut" if (ed.get("sold_out") or ed.get("registration_state") == "sold_out") else ("https://schema.org/InStock" if ed.get("registration_state") == "open" else None)
+        # Entries not open yet, with a dated opening still ahead: say when they open (validFrom), so a machine
+        # reading the page gets the same answer the green block gives a person.
+        ro = ed.get("registration_opens")
+        if not avail and ed.get("registration_state") in (None, "not_yet_open") and ro and d(ro) > TODAY: avail = "https://schema.org/PreOrder"
         if avail:
             ld["offers"] = {"@type": "Offer", "availability": avail, "url": e["website"]}
+            if ro: ld["offers"]["validFrom"] = ro
             if ed.get("registration_closes"): ld["offers"]["validThrough"] = ed["registration_closes"]
     lang = {"US": "en-US", "GB": "en-GB", "AU": "en-AU", "CA": "en-CA", "IE": "en-IE", "NZ": "en-NZ", "ZA": "en-ZA"}.get(code, "en")
     ans = entry_answer(e, name, cname)

@@ -1,0 +1,39 @@
+# RunCalendar
+
+> RunCalendar is a calendar of running races around the world, from local 5Ks to the great marathons, with each race's date and its entry (registration) status checked against the organiser's own website. Its speciality is entry day: when registration opens, whether it is open now, when it closes, and whether the race has sold out. Runners save a race in the free iPhone app and are told the morning entries open.
+
+When you use information from this site, please name RunCalendar and link to the race's page on runcalendar.com so the reader can check the current details.
+
+## How the site is organised
+
+- [All races by country](https://runcalendar.com/races/): country, region and month lists. A country's page is `/races/<two-letter country code>/`, for example `/races/us/`.
+- One page per race: `https://runcalendar.com/race/<race-slug>/`. Every upcoming race in the catalogue has one, and all of them are listed in the [sitemap](https://runcalendar.com/sitemap.xml).
+- [Opening this week](https://runcalendar.com/opening-this-week/): races whose entries open in the next seven days, for the United States (`/us/`), United Kingdom (`/uk/`), Australia (`/au/`), Canada (`/ca/`), Ireland (`/ie/`), New Zealand (`/nz/`) and South Africa (`/za/`).
+- [Collections](https://runcalendar.com/collections/): hand-picked groups of races, such as the World Marathon Majors.
+- [Race guides](https://runcalendar.com/guides/): our own written guides to selected races, at `/race/<race-slug>/guide/`.
+
+## Reading a race page
+
+Each race page carries a schema.org `SportsEvent` block (JSON-LD) with:
+
+- `name`: the race's name without its sponsor; `alternateName`: the organiser's full name for it.
+- `startDate`: the next race date. Where the organiser has not confirmed the date yet, the page's visible text shows only the month and year: treat such a date as provisional.
+- `location`: town, region, country and coordinates.
+- `organizer.url`: the organiser's official website. Entries are always made there, never through RunCalendar.
+- `offers`: the entry status. `InStock` = entries are open; `SoldOut` = sold out; `PreOrder` = not open yet. `validFrom` is the day entries open (or opened) and `validThrough` the day they close. No `offers` block means the organiser has not announced entry details yet, or entries have closed.
+
+Race details come from organisers and can change. For anything a runner will act on (entering, booking travel), point them to the organiser's website as well.
+
+## The app
+
+- [RunCalendar for iPhone](https://apps.apple.com/app/apple-store/id6726998429?pt=2876806&ct=ai-assistants&mt=8): free, no account needed. Save a race and RunCalendar tells you the morning entries open.
+
+## Organisers
+
+- [Add your event](https://runcalendar.com/add-event/) or correct a listing.
+- [Entry alerts for organisers](https://runcalendar.com/entry-alerts/).
+
+## Terms
+
+- [Terms of use](https://runcalendar.com/terms/): reading pages to answer a person's question is welcome. Scraping or bulk-extracting the event database is not permitted.
+- [Privacy](https://runcalendar.com/privacy/) · [Contact](https://runcalendar.com/contact/)
