@@ -1,3 +1,31 @@
+# RunCalendar - runcalendar.com
+#
+# Search engines, and AI assistants answering a runner's question, are welcome.
+# Automated bulk copying of the race catalogue is not permitted: see
+# https://runcalendar.com/terms/ (5. Acceptable use).
+
 User-agent: *
 Allow: /
+
+# Bulk data harvesters: not welcome.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+User-agent: serpstatbot
+User-agent: Barkrowler
+User-agent: ZoominfoBot
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: webzio-extended
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: Scrapy
+Disallow: /
+
 Sitemap: https://runcalendar.com/sitemap.xml
